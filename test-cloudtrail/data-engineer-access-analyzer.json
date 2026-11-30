@@ -1,0 +1,12 @@
+{
+  "findings": [
+    {
+      "findingType": "UnusedPermission",
+      "resource": "arn:aws:iam::123456789012:role/data-engineer",
+      "resourceType": "AWS::IAM::Role",
+      "findingDetails": [
+        { "unusedPermissionDetails": { "serviceNamespace": "iam", "actions": [ {"action": "iam:CreateAccessKey"}, {"action": "iam:CreateLoginProfile"} ], "lastAccessed": null } }
+      ]
+    }
+  ]
+}

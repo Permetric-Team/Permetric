@@ -1,0 +1,163 @@
+{
+  "schema": "iacsec.report/v1",
+  "repo": "terraform-aws-iam",
+  "stats": {
+    "principals": 4,
+    "findings_total": 0,
+    "confirmed": 0,
+    "potential": 0,
+    "critical": 0,
+    "high": 0,
+    "chokepoints": [],
+    "catalog_version": "2026.07-pin1"
+  },
+  "ingestion_manifest": {
+    "files": [
+      "examples\\iam-account\\main.tf",
+      "examples\\iam-account\\outputs.tf",
+      "examples\\iam-account\\variables.tf",
+      "examples\\iam-account\\versions.tf",
+      "examples\\iam-group\\main.tf",
+      "examples\\iam-group\\outputs.tf",
+      "examples\\iam-group\\variables.tf",
+      "examples\\iam-group\\versions.tf",
+      "examples\\iam-oidc-provider\\main.tf",
+      "examples\\iam-oidc-provider\\outputs.tf",
+      "examples\\iam-oidc-provider\\variables.tf",
+      "examples\\iam-oidc-provider\\versions.tf",
+      "examples\\iam-policy\\main.tf",
+      "examples\\iam-policy\\outputs.tf",
+      "examples\\iam-policy\\variables.tf",
+      "examples\\iam-policy\\versions.tf",
+      "examples\\iam-read-only-policy\\main.tf",
+      "examples\\iam-read-only-policy\\outputs.tf",
+      "examples\\iam-read-only-policy\\variables.tf",
+      "examples\\iam-read-only-policy\\versions.tf",
+      "examples\\iam-role-for-service-accounts\\main.tf",
+      "examples\\iam-role-for-service-accounts\\outputs.tf",
+      "examples\\iam-role-for-service-accounts\\variables.tf",
+      "examples\\iam-role-for-service-accounts\\versions.tf",
+      "examples\\iam-role\\main.tf",
+      "examples\\iam-role\\outputs.tf",
+      "examples\\iam-role\\variables.tf",
+      "examples\\iam-role\\versions.tf",
+      "examples\\iam-user\\main.tf",
+      "examples\\iam-user\\outputs.tf",
+      "examples\\iam-user\\variables.tf",
+      "examples\\iam-user\\versions.tf",
+      "modules\\iam-account\\main.tf",
+      "modules\\iam-account\\outputs.tf",
+      "modules\\iam-account\\variables.tf",
+      "modules\\iam-account\\versions.tf",
+      "modules\\iam-group\\main.tf",
+      "modules\\iam-group\\migrations.tf",
+      "modules\\iam-group\\outputs.tf",
+      "modules\\iam-group\\variables.tf",
+      "modules\\iam-group\\versions.tf",
+      "modules\\iam-oidc-provider\\main.tf",
+      "modules\\iam-oidc-provider\\outputs.tf",
+      "modules\\iam-oidc-provider\\variables.tf",
+      "modules\\iam-oidc-provider\\versions.tf",
+      "modules\\iam-policy\\main.tf",
+      "modules\\iam-policy\\outputs.tf",
+      "modules\\iam-policy\\variables.tf",
+      "modules\\iam-policy\\versions.tf",
+      "modules\\iam-read-only-policy\\main.tf",
+      "modules\\iam-read-only-policy\\outputs.tf",
+      "modules\\iam-read-only-policy\\variables.tf",
+      "modules\\iam-read-only-policy\\versions.tf",
+      "modules\\iam-role-for-service-accounts\\main.tf",
+      "modules\\iam-role-for-service-accounts\\outputs.tf",
+      "modules\\iam-role-for-service-accounts\\policies.tf",
+      "modules\\iam-role-for-service-accounts\\variables.tf",
+      "modules\\iam-role-for-service-accounts\\versions.tf",
+      "modules\\iam-role\\main.tf",
+      "modules\\iam-role\\outputs.tf",
+      "modules\\iam-role\\variables.tf",
+      "modules\\iam-role\\versions.tf",
+      "modules\\iam-user\\main.tf",
+      "modules\\iam-user\\migrations.tf",
+      "modules\\iam-user\\outputs.tf",
+      "modules\\iam-user\\variables.tf",
+      "modules\\iam-user\\versions.tf",
+      "wrappers\\iam-account\\main.tf",
+      "wrappers\\iam-account\\outputs.tf",
+      "wrappers\\iam-account\\variables.tf",
+      "wrappers\\iam-account\\versions.tf",
+      "wrappers\\iam-group\\main.tf",
+      "wrappers\\iam-group\\outputs.tf",
+      "wrappers\\iam-group\\variables.tf",
+      "wrappers\\iam-group\\versions.tf",
+      "wrappers\\iam-oidc-provider\\main.tf",
+      "wrappers\\iam-oidc-provider\\outputs.tf",
+      "wrappers\\iam-oidc-provider\\variables.tf",
+      "wrappers\\iam-oidc-provider\\versions.tf",
+      "wrappers\\iam-policy\\main.tf",
+      "wrappers\\iam-policy\\outputs.tf",
+      "wrappers\\iam-policy\\variables.tf",
+      "wrappers\\iam-policy\\versions.tf",
+      "wrappers\\iam-read-only-policy\\main.tf",
+      "wrappers\\iam-read-only-policy\\outputs.tf",
+      "wrappers\\iam-read-only-policy\\variables.tf",
+      "wrappers\\iam-read-only-policy\\versions.tf",
+      "wrappers\\iam-role-for-service-accounts\\main.tf",
+      "wrappers\\iam-role-for-service-accounts\\outputs.tf",
+      "wrappers\\iam-role-for-service-accounts\\variables.tf",
+      "wrappers\\iam-role-for-service-accounts\\versions.tf",
+      "wrappers\\iam-role\\main.tf",
+      "wrappers\\iam-role\\outputs.tf",
+      "wrappers\\iam-role\\variables.tf",
+      "wrappers\\iam-role\\versions.tf",
+      "wrappers\\iam-user\\main.tf",
+      "wrappers\\iam-user\\outputs.tf",
+      "wrappers\\iam-user\\variables.tf",
+      "wrappers\\iam-user\\versions.tf"
+    ],
+    "excluded": [],
+    "parse_errors": [],
+    "counts": {
+      "attachment": 5,
+      "policy": 10,
+      "role": 2,
+      "user": 1
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "aws_iam_role.this",
+        "kind": "principal",
+        "label": "this",
+        "meta": {
+          "addr": "aws_iam_role.this"
+        }
+      },
+      {
+        "id": "aws_iam_role.this[0]",
+        "kind": "principal",
+        "label": "this[0]",
+        "meta": {
+          "addr": "aws_iam_role.this[0]"
+        }
+      },
+      {
+        "id": "aws_iam_user.this",
+        "kind": "principal",
+        "label": "this",
+        "meta": {
+          "addr": "aws_iam_user.this"
+        }
+      },
+      {
+        "id": "aws_iam_user.this[0]",
+        "kind": "principal",
+        "label": "this[0]",
+        "meta": {
+          "addr": "aws_iam_user.this[0]"
+        }
+      }
+    ],
+    "edges": []
+  },
+  "findings": []
+}

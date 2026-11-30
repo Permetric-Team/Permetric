@@ -1,0 +1,887 @@
+{
+  "graph": {
+    "nodes": [
+      {
+        "id": "aws_iam_role.analytics_etl",
+        "kind": "principal",
+        "label": "analytics_etl",
+        "meta": {
+          "addr": "aws_iam_role.analytics_etl"
+        }
+      },
+      {
+        "id": "aws_iam_role.batch_runner",
+        "kind": "principal",
+        "label": "batch_runner",
+        "meta": {
+          "addr": "aws_iam_role.batch_runner"
+        }
+      },
+      {
+        "id": "aws_iam_role.billing_export",
+        "kind": "principal",
+        "label": "billing_export",
+        "meta": {
+          "addr": "aws_iam_role.billing_export"
+        }
+      },
+      {
+        "id": "aws_iam_role.ci_deploy",
+        "kind": "principal",
+        "label": "ci_deploy",
+        "meta": {
+          "addr": "aws_iam_role.ci_deploy"
+        }
+      },
+      {
+        "id": "aws_iam_role.ecs_api",
+        "kind": "principal",
+        "label": "ecs_api",
+        "meta": {
+          "addr": "aws_iam_role.ecs_api"
+        }
+      },
+      {
+        "id": "aws_iam_role.lambda_thumbnail",
+        "kind": "principal",
+        "label": "lambda_thumbnail",
+        "meta": {
+          "addr": "aws_iam_role.lambda_thumbnail"
+        }
+      },
+      {
+        "id": "aws_iam_role.legacy_migration",
+        "kind": "principal",
+        "label": "legacy_migration",
+        "meta": {
+          "addr": "aws_iam_role.legacy_migration"
+        }
+      },
+      {
+        "id": "aws_iam_role.onboarding",
+        "kind": "principal",
+        "label": "onboarding",
+        "meta": {
+          "addr": "aws_iam_role.onboarding"
+        }
+      },
+      {
+        "id": "aws_iam_role.oncall_escalation",
+        "kind": "principal",
+        "label": "oncall_escalation",
+        "meta": {
+          "addr": "aws_iam_role.oncall_escalation"
+        }
+      },
+      {
+        "id": "aws_iam_role.ops_bastion",
+        "kind": "principal",
+        "label": "ops_bastion",
+        "meta": {
+          "addr": "aws_iam_role.ops_bastion"
+        }
+      },
+      {
+        "id": "aws_iam_role.partner_sync",
+        "kind": "principal",
+        "label": "partner_sync",
+        "meta": {
+          "addr": "aws_iam_role.partner_sync"
+        }
+      },
+      {
+        "id": "aws_iam_role.readonly_dashboard",
+        "kind": "principal",
+        "label": "readonly_dashboard",
+        "meta": {
+          "addr": "aws_iam_role.readonly_dashboard"
+        }
+      },
+      {
+        "id": "aws_iam_role.support",
+        "kind": "principal",
+        "label": "support",
+        "meta": {
+          "addr": "aws_iam_role.support"
+        }
+      },
+      {
+        "id": "aws_iam_role.vendor_audit",
+        "kind": "principal",
+        "label": "vendor_audit",
+        "meta": {
+          "addr": "aws_iam_role.vendor_audit"
+        }
+      },
+      {
+        "id": "aws_s3_bucket_policy.public_assets",
+        "kind": "principal",
+        "label": "public_assets",
+        "meta": {
+          "addr": "aws_s3_bucket_policy.public_assets"
+        }
+      },
+      {
+        "id": "aws_s3_bucket_policy.user_uploads",
+        "kind": "principal",
+        "label": "user_uploads",
+        "meta": {
+          "addr": "aws_s3_bucket_policy.user_uploads"
+        }
+      },
+      {
+        "id": "res:*",
+        "kind": "resource",
+        "label": "*",
+        "meta": {}
+      },
+      {
+        "id": "res:arn:aws:s3:::flowdesk-public-assets",
+        "kind": "resource",
+        "label": "arn:aws:s3:::flowdesk-public-assets",
+        "meta": {}
+      },
+      {
+        "id": "res:arn:aws:s3:::flowdesk-public-assets/*",
+        "kind": "resource",
+        "label": "arn:aws:s3:::flowdesk-public-assets/*",
+        "meta": {}
+      },
+      {
+        "id": "res:arn:aws:s3:::flowdesk-user-uploads/*",
+        "kind": "resource",
+        "label": "arn:aws:s3:::flowdesk-user-uploads/*",
+        "meta": {}
+      },
+      {
+        "id": "svc:*",
+        "kind": "service",
+        "label": "*",
+        "meta": {}
+      },
+      {
+        "id": "svc:cloudformation",
+        "kind": "service",
+        "label": "cloudformation",
+        "meta": {}
+      },
+      {
+        "id": "svc:ec2",
+        "kind": "service",
+        "label": "ec2",
+        "meta": {}
+      },
+      {
+        "id": "svc:ecs",
+        "kind": "service",
+        "label": "ecs",
+        "meta": {}
+      },
+      {
+        "id": "svc:glue",
+        "kind": "service",
+        "label": "glue",
+        "meta": {}
+      },
+      {
+        "id": "svc:iam",
+        "kind": "service",
+        "label": "iam",
+        "meta": {}
+      },
+      {
+        "id": "svc:s3",
+        "kind": "service",
+        "label": "s3",
+        "meta": {}
+      },
+      {
+        "id": "svc:sts",
+        "kind": "service",
+        "label": "sts",
+        "meta": {}
+      }
+    ],
+    "edges": [
+      {
+        "src": "aws_iam_role.analytics_etl",
+        "dst": "res:*",
+        "kind": "ALLOWS",
+        "justification": "SERVICE-ADMIN:CONFIRMED"
+      },
+      {
+        "src": "aws_iam_role.batch_runner",
+        "dst": "res:*",
+        "kind": "ESCALATES_TO",
+        "justification": "PRIVESC-PASSROLE:POTENTIAL"
+      },
+      {
+        "src": "aws_iam_role.billing_export",
+        "dst": "res:*",
+        "kind": "ALLOWS",
+        "justification": "SERVICE-ADMIN:POTENTIAL"
+      },
+      {
+        "src": "aws_iam_role.billing_export",
+        "dst": "res:*",
+        "kind": "ESCALATES_TO",
+        "justification": "PRIVESC-PASSROLE:POTENTIAL"
+      },
+      {
+        "src": "aws_iam_role.ci_deploy",
+        "dst": "res:*",
+        "kind": "ESCALATES_TO",
+        "justification": "PRIVESC-PASSROLE:CONFIRMED"
+      },
+      {
+        "src": "aws_iam_role.legacy_migration",
+        "dst": "res:*",
+        "kind": "ESCALATES_TO",
+        "justification": "ADMIN-WILDCARD:CONFIRMED"
+      },
+      {
+        "src": "aws_iam_role.onboarding",
+        "dst": "res:*",
+        "kind": "ALLOWS",
+        "justification": "CRED-THEFT:CONFIRMED"
+      },
+      {
+        "src": "aws_iam_role.onboarding",
+        "dst": "res:*",
+        "kind": "ESCALATES_TO",
+        "justification": "PRIVESC-POLICY:CONFIRMED"
+      },
+      {
+        "src": "aws_iam_role.ops_bastion",
+        "dst": "res:*",
+        "kind": "ALLOWS",
+        "justification": "SERVICE-ADMIN:CONFIRMED"
+      },
+      {
+        "src": "aws_iam_role.partner_sync",
+        "dst": "res:*",
+        "kind": "ALLOWS",
+        "justification": "TRUST-PUBLIC:CONFIRMED"
+      },
+      {
+        "src": "aws_iam_role.support",
+        "dst": "res:*",
+        "kind": "ESCALATES_TO",
+        "justification": "PRIVESC-POLICY:CONFIRMED"
+      },
+      {
+        "src": "aws_iam_role.vendor_audit",
+        "dst": "res:*",
+        "kind": "ALLOWS",
+        "justification": "TRUST-PUBLIC:POTENTIAL"
+      },
+      {
+        "src": "aws_s3_bucket_policy.public_assets",
+        "dst": "res:arn:aws:s3:::flowdesk-public-assets",
+        "kind": "ALLOWS",
+        "justification": "S3-PUBLIC:CONFIRMED"
+      },
+      {
+        "src": "aws_s3_bucket_policy.public_assets",
+        "dst": "res:arn:aws:s3:::flowdesk-public-assets/*",
+        "kind": "ALLOWS",
+        "justification": "S3-PUBLIC:CONFIRMED"
+      },
+      {
+        "src": "aws_s3_bucket_policy.user_uploads",
+        "dst": "res:arn:aws:s3:::flowdesk-user-uploads/*",
+        "kind": "ALLOWS",
+        "justification": "S3-PUBLIC:POTENTIAL"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:*",
+        "kind": "ON",
+        "justification": "*"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:cloudformation",
+        "kind": "ON",
+        "justification": "cloudformation"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:ec2",
+        "kind": "ON",
+        "justification": "ec2"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:ecs",
+        "kind": "ON",
+        "justification": "ecs"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:glue",
+        "kind": "ON",
+        "justification": "glue"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:iam",
+        "kind": "ON",
+        "justification": "iam"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:s3",
+        "kind": "ON",
+        "justification": "s3"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:sts",
+        "kind": "ON",
+        "justification": "sts"
+      },
+      {
+        "src": "res:arn:aws:s3:::flowdesk-public-assets",
+        "dst": "svc:s3",
+        "kind": "ON",
+        "justification": "s3"
+      },
+      {
+        "src": "res:arn:aws:s3:::flowdesk-public-assets/*",
+        "dst": "svc:s3",
+        "kind": "ON",
+        "justification": "s3"
+      },
+      {
+        "src": "res:arn:aws:s3:::flowdesk-user-uploads/*",
+        "dst": "svc:s3",
+        "kind": "ON",
+        "justification": "s3"
+      }
+    ]
+  },
+  "stats": {
+    "principals": 14,
+    "findings_total": 14,
+    "confirmed": 9,
+    "potential": 5,
+    "critical": 7,
+    "high": 7,
+    "chokepoints": [
+      "aws_iam_role.batch_runner",
+      "aws_iam_role.billing_export",
+      "aws_iam_role.ci_deploy",
+      "aws_iam_role.legacy_migration",
+      "aws_iam_role.onboarding",
+      "aws_iam_role.support"
+    ],
+    "catalog_version": "2026.07-pin1-fix2"
+  },
+  "findings": [
+    {
+      "id": "ADMIN-WILDCARD-4e429e15",
+      "rule": "ADMIN-WILDCARD",
+      "tier": "CONFIRMED",
+      "principal": "aws_iam_role.legacy_migration",
+      "resources": [
+        "*"
+      ],
+      "chokepoint": true,
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "Action:* \u00b7 Resource:*"
+      },
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": "Sid=FullAccessForMigration"
+        },
+        {
+          "check": "Action\uc5d0 '*' \ud3ec\ud568",
+          "passed": true,
+          "detail": "\uc804\uccb4 \uc561\uc158 \ud5c8\uc6a9"
+        },
+        {
+          "check": "Resource='*'",
+          "passed": true,
+          "detail": "\uc804\uccb4 \ub9ac\uc18c\uc2a4"
+        },
+        {
+          "check": "Deny/Boundary\ub85c \ucd95\uc18c\ub418\ub294\uac00",
+          "passed": true,
+          "detail": "\ucd95\uc18c \uc5c6\uc74c"
+        }
+      ]
+    },
+    {
+      "id": "CRED-THEFT-310c2e7d",
+      "rule": "CRED-THEFT",
+      "tier": "CONFIRMED",
+      "principal": "aws_iam_role.onboarding",
+      "resources": [
+        "*"
+      ],
+      "chokepoint": false,
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "\uc790\uaca9\uc99d\uba85 \uc0dd\uc131 \uc561\uc158 ['iam:CreateAccessKey', 'iam:CreateLoginProfile']"
+      },
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "\uc790\uaca9\uc99d\uba85 \uc0dd\uc131/\ubcc0\uacbd \uc561\uc158",
+          "passed": true,
+          "detail": "iam:CreateAccessKey,iam:CreateLoginProfile"
+        },
+        {
+          "check": "\ub300\uc0c1\uc774 \ubcf8\uc778\uc73c\ub85c \ud55c\uc815\ub418\uc9c0 \uc54a\uc74c",
+          "passed": true,
+          "detail": "*"
+        }
+      ]
+    },
+    {
+      "id": "PRIVESC-PASSROLE-8b8b44cb",
+      "rule": "PRIVESC-PASSROLE",
+      "tier": "CONFIRMED",
+      "principal": "aws_iam_role.ci_deploy",
+      "resources": [
+        "*"
+      ],
+      "chokepoint": true,
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "iam:PassRole=True\u00b7\uc11c\ube44\uc2a4\uc0dd\uc131['lambda:CreateFunction', 'ecs:RunTask']"
+      },
+      "decision_trace": [
+        {
+          "check": "iam:PassRole \ubcf4\uc720",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "\uc11c\ube44\uc2a4 \uc0dd\uc131 \uc561\uc158 \ubcf4\uc720",
+          "passed": true,
+          "detail": "ecs:RunTask,lambda:CreateFunction"
+        },
+        {
+          "check": "\uc804\ub2ec \uc5ed\ud560\ub85c \uad8c\ud55c \uc2b9\uacc4 \uac00\ub2a5",
+          "passed": true,
+          "detail": "\uc0dd\uc131 \ub9ac\uc18c\uc2a4\uac00 PassRole \ub300\uc0c1 \uc5ed\ud560\ub85c \uc2e4\ud589"
+        },
+        {
+          "check": "\ubbf8\uacb0 \uc694\uc18c \uc5c6\uc74c",
+          "passed": true,
+          "detail": "\uc5c6\uc74c"
+        }
+      ]
+    },
+    {
+      "id": "PRIVESC-POLICY-b880a2d8",
+      "rule": "PRIVESC-POLICY",
+      "tier": "CONFIRMED",
+      "principal": "aws_iam_role.onboarding",
+      "resources": [
+        "*"
+      ],
+      "chokepoint": true,
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "\uc815\ucc45 \uc870\uc791 \uc561\uc158 ['iam:AddUserToGroup']"
+      },
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "\uc815\ucc45 \uc5f0\uacb0/\uc218\uc815 \uc561\uc158",
+          "passed": true,
+          "detail": "iam:AddUserToGroup"
+        },
+        {
+          "check": "\uc790\uae30 \uad8c\ud55c \uc0c1\uc2b9 \uacbd\ub85c",
+          "passed": true,
+          "detail": "\uad00\ub9ac\uc790 \uc815\ucc45\uc744 \uc790\uc2e0/\uc5ed\ud560\uc5d0 \ubd80\ucc29 \uac00\ub2a5"
+        }
+      ]
+    },
+    {
+      "id": "PRIVESC-POLICY-007152cc",
+      "rule": "PRIVESC-POLICY",
+      "tier": "CONFIRMED",
+      "principal": "aws_iam_role.support",
+      "resources": [
+        "*"
+      ],
+      "chokepoint": true,
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "\uc815\ucc45 \uc870\uc791 \uc561\uc158 ['iam:AttachRolePolicy', 'iam:PutRolePolicy']"
+      },
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "\uc815\ucc45 \uc5f0\uacb0/\uc218\uc815 \uc561\uc158",
+          "passed": true,
+          "detail": "iam:AttachRolePolicy,iam:PutRolePolicy"
+        },
+        {
+          "check": "\uc790\uae30 \uad8c\ud55c \uc0c1\uc2b9 \uacbd\ub85c",
+          "passed": true,
+          "detail": "\uad00\ub9ac\uc790 \uc815\ucc45\uc744 \uc790\uc2e0/\uc5ed\ud560\uc5d0 \ubd80\ucc29 \uac00\ub2a5"
+        }
+      ]
+    },
+    {
+      "id": "S3-PUBLIC-762fe07d",
+      "rule": "S3-PUBLIC",
+      "tier": "CONFIRMED",
+      "principal": "aws_s3_bucket_policy.public_assets",
+      "resources": [
+        "arn:aws:s3:::flowdesk-public-assets",
+        "arn:aws:s3:::flowdesk-public-assets/*"
+      ],
+      "chokepoint": false,
+      "verification": {
+        "status": "UNVERIFIED",
+        "method": "NONE",
+        "detail": "\ubd80\uc5ec \uc561\uc158 \uae30\ubc18 \ud615\uc2dd\uac80\uc99d \ub300\uc0c1 \uc544\ub2d8(\uadf8\ub798\ud504\u00b7\uc2e0\ub8b0 \uaddc\uce59)"
+      },
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "\uacf5\uac1c \uc8fc\uccb4 \ubc94\uc704",
+          "passed": true,
+          "detail": "Principal='*'"
+        },
+        {
+          "check": "\uac1d\uccb4 \uc77d\uae30 \uc561\uc158",
+          "passed": true,
+          "detail": "s3:GetObject,s3:ListBucket"
+        },
+        {
+          "check": "\ubbf8\uacb0 \uc694\uc18c \uc5c6\uc74c",
+          "passed": true,
+          "detail": "\uc5c6\uc74c"
+        }
+      ]
+    },
+    {
+      "id": "SERVICE-ADMIN-0cb6cbcd",
+      "rule": "SERVICE-ADMIN",
+      "tier": "CONFIRMED",
+      "principal": "aws_iam_role.analytics_etl",
+      "resources": [
+        "*"
+      ],
+      "chokepoint": false,
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "\uc11c\ube44\uc2a4 \uad00\ub9ac\uc790 \uc561\uc158 ['s3:*']"
+      },
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "\uc11c\ube44\uc2a4 \uc640\uc77c\ub4dc\uce74\ub4dc \uc561\uc158",
+          "passed": true,
+          "detail": "s3:*"
+        },
+        {
+          "check": "Resource='*'",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "\ubbf8\uacb0 \uc694\uc18c \uc5c6\uc74c",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "SERVICE-ADMIN-2ff9dc10",
+      "rule": "SERVICE-ADMIN",
+      "tier": "CONFIRMED",
+      "principal": "aws_iam_role.ops_bastion",
+      "resources": [
+        "*"
+      ],
+      "chokepoint": false,
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "\uc11c\ube44\uc2a4 \uad00\ub9ac\uc790 \uc561\uc158 ['ec2:*']"
+      },
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "\uc11c\ube44\uc2a4 \uc640\uc77c\ub4dc\uce74\ub4dc \uc561\uc158",
+          "passed": true,
+          "detail": "ec2:*"
+        },
+        {
+          "check": "Resource='*'",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "\ubbf8\uacb0 \uc694\uc18c \uc5c6\uc74c",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "TRUST-PUBLIC-aed1daa8",
+      "rule": "TRUST-PUBLIC",
+      "tier": "CONFIRMED",
+      "principal": "aws_iam_role.partner_sync",
+      "resources": [
+        "*"
+      ],
+      "chokepoint": false,
+      "verification": {
+        "status": "UNVERIFIED",
+        "method": "NONE",
+        "detail": "\ubd80\uc5ec \uc561\uc158 \uae30\ubc18 \ud615\uc2dd\uac80\uc99d \ub300\uc0c1 \uc544\ub2d8(\uadf8\ub798\ud504\u00b7\uc2e0\ub8b0 \uaddc\uce59)"
+      },
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "\uacf5\uac1c \uc8fc\uccb4 \ubc94\uc704",
+          "passed": true,
+          "detail": "*"
+        },
+        {
+          "check": "\uc5ed\ud560 \uc704\uc784 \uc561\uc158 \ud5c8\uc6a9",
+          "passed": true,
+          "detail": "sts:AssumeRole"
+        },
+        {
+          "check": "\ubbf8\uacb0 \uc694\uc18c \uc5c6\uc74c",
+          "passed": true,
+          "detail": "\uc5c6\uc74c"
+        }
+      ]
+    },
+    {
+      "id": "PRIVESC-PASSROLE-2282632b",
+      "rule": "PRIVESC-PASSROLE",
+      "tier": "POTENTIAL",
+      "principal": "aws_iam_role.batch_runner",
+      "resources": [
+        "*"
+      ],
+      "chokepoint": true,
+      "verification": {
+        "status": "UNVERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "iam:PassRole=True\u00b7\uc11c\ube44\uc2a4\uc0dd\uc131['glue:CreateJob']"
+      },
+      "decision_trace": [
+        {
+          "check": "iam:PassRole \ubcf4\uc720",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "\uc11c\ube44\uc2a4 \uc0dd\uc131 \uc561\uc158 \ubcf4\uc720",
+          "passed": true,
+          "detail": "glue:CreateJob"
+        },
+        {
+          "check": "\uc804\ub2ec \uc5ed\ud560\ub85c \uad8c\ud55c \uc2b9\uacc4 \uac00\ub2a5",
+          "passed": true,
+          "detail": "\uc0dd\uc131 \ub9ac\uc18c\uc2a4\uac00 PassRole \ub300\uc0c1 \uc5ed\ud560\ub85c \uc2e4\ud589"
+        },
+        {
+          "check": "\ubbf8\uacb0 \uc694\uc18c \uc5c6\uc74c",
+          "passed": false,
+          "detail": "\uad00\ub828 \ubb38\uc7a5\uc5d0 Condition/NotX \uc874\uc7ac"
+        }
+      ]
+    },
+    {
+      "id": "PRIVESC-PASSROLE-c6e56f87",
+      "rule": "PRIVESC-PASSROLE",
+      "tier": "POTENTIAL",
+      "principal": "aws_iam_role.billing_export",
+      "resources": [
+        "*"
+      ],
+      "chokepoint": true,
+      "verification": {
+        "status": "UNVERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "iam:PassRole=False\u00b7\uc11c\ube44\uc2a4\uc0dd\uc131[]"
+      },
+      "decision_trace": [
+        {
+          "check": "iam:PassRole \ubcf4\uc720",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "\uc11c\ube44\uc2a4 \uc0dd\uc131 \uc561\uc158 \ubcf4\uc720",
+          "passed": true,
+          "detail": "cloudformation:CreateStack,codebuild:CreateProject,datapipeline:CreatePipeline,ec2:RunInstances,ecs:RunTask,glue:CreateDevEndpoint,glue:CreateJob,lambda:CreateFunction,sagemaker:CreateNotebookInstance"
+        },
+        {
+          "check": "\uc804\ub2ec \uc5ed\ud560\ub85c \uad8c\ud55c \uc2b9\uacc4 \uac00\ub2a5",
+          "passed": true,
+          "detail": "\uc0dd\uc131 \ub9ac\uc18c\uc2a4\uac00 PassRole \ub300\uc0c1 \uc5ed\ud560\ub85c \uc2e4\ud589"
+        },
+        {
+          "check": "\ubbf8\uacb0 \uc694\uc18c \uc5c6\uc74c",
+          "passed": false,
+          "detail": "\uad00\ub828 \ubb38\uc7a5\uc5d0 Condition/NotX \uc874\uc7ac"
+        }
+      ]
+    },
+    {
+      "id": "S3-PUBLIC-3d16dfaf",
+      "rule": "S3-PUBLIC",
+      "tier": "POTENTIAL",
+      "principal": "aws_s3_bucket_policy.user_uploads",
+      "resources": [
+        "arn:aws:s3:::flowdesk-user-uploads/*"
+      ],
+      "chokepoint": false,
+      "verification": {
+        "status": "UNVERIFIED",
+        "method": "NONE",
+        "detail": "\ubd80\uc5ec \uc561\uc158 \uae30\ubc18 \ud615\uc2dd\uac80\uc99d \ub300\uc0c1 \uc544\ub2d8(\uadf8\ub798\ud504\u00b7\uc2e0\ub8b0 \uaddc\uce59)"
+      },
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "\uacf5\uac1c \uc8fc\uccb4 \ubc94\uc704",
+          "passed": true,
+          "detail": "Principal='*'"
+        },
+        {
+          "check": "\uac1d\uccb4 \uc77d\uae30 \uc561\uc158",
+          "passed": true,
+          "detail": "s3:GetObject"
+        },
+        {
+          "check": "\ubbf8\uacb0 \uc694\uc18c \uc5c6\uc74c",
+          "passed": false,
+          "detail": "Condition\uc774 \uc874\uc7ac\ud558\uc5ec \ub85c\uceec \uc2dc\ubbac\ub808\uc774\ud130\ub85c \ud310\uc815 \ubd88\uac00(3\uce58)"
+        }
+      ]
+    },
+    {
+      "id": "SERVICE-ADMIN-1aceabb6",
+      "rule": "SERVICE-ADMIN",
+      "tier": "POTENTIAL",
+      "principal": "aws_iam_role.billing_export",
+      "resources": [
+        "*"
+      ],
+      "chokepoint": false,
+      "verification": {
+        "status": "UNVERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "\uc11c\ube44\uc2a4 \uad00\ub9ac\uc790 \uc561\uc158 []"
+      },
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "\uc11c\ube44\uc2a4 \uc640\uc77c\ub4dc\uce74\ub4dc \uc561\uc158",
+          "passed": true,
+          "detail": "ec2:*,iam:*,lambda:*,s3:*,sts:*"
+        },
+        {
+          "check": "Resource='*'",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "\ubbf8\uacb0 \uc694\uc18c \uc5c6\uc74c",
+          "passed": false,
+          "detail": "NotAction\uc740 \uc5ec\uc9d1\ud569 \ud5c8\uc6a9\uc774\ub77c \uc815\ud655 \ud310\uc815 \ubd88\uac00"
+        }
+      ]
+    },
+    {
+      "id": "TRUST-PUBLIC-6ce03c67",
+      "rule": "TRUST-PUBLIC",
+      "tier": "POTENTIAL",
+      "principal": "aws_iam_role.vendor_audit",
+      "resources": [
+        "*"
+      ],
+      "chokepoint": false,
+      "verification": {
+        "status": "UNVERIFIED",
+        "method": "NONE",
+        "detail": "\ubd80\uc5ec \uc561\uc158 \uae30\ubc18 \ud615\uc2dd\uac80\uc99d \ub300\uc0c1 \uc544\ub2d8(\uadf8\ub798\ud504\u00b7\uc2e0\ub8b0 \uaddc\uce59)"
+      },
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "\uacf5\uac1c \uc8fc\uccb4 \ubc94\uc704",
+          "passed": true,
+          "detail": "*"
+        },
+        {
+          "check": "\uc5ed\ud560 \uc704\uc784 \uc561\uc158 \ud5c8\uc6a9",
+          "passed": true,
+          "detail": "sts:AssumeRole"
+        },
+        {
+          "check": "\ubbf8\uacb0 \uc694\uc18c \uc5c6\uc74c",
+          "passed": false,
+          "detail": "Condition\uc774 \uc874\uc7ac\ud558\uc5ec \ub85c\uceec \uc2dc\ubbac\ub808\uc774\ud130\ub85c \ud310\uc815 \ubd88\uac00(3\uce58)"
+        }
+      ]
+    }
+  ]
+}

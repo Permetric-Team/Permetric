@@ -1,0 +1,325 @@
+# 답변 형태 골든셋 — "질문에 실제로 답했는가"
+#
+# 검색 골든셋(`chat_goldenset.yaml`)과 목적이 다르다.
+#   검색 골든셋: 올바른 근거를 **찾았는가**
+#   여기:        찾은 근거로 질문에 **답했는가**
+#
+# 이 파일이 생긴 이유:
+#   도구가 정확히 호출되고 근거도 다 모였는데, 앞에 선 문장이 질문에
+#   답하지 않는 실패가 네 번 반복됐다.
+#
+#     "어떻게 고쳐?"        → "고칠 게 8개인데 첫 번째는 …" (방법이 없음)
+#     "그 8개 나열"         → "관련 정의가 usage.py 에 있어요"
+#     "몇 건이야?"          → 파이썬 docstring
+#     "isms-p 로 뭘 검증?"  → "ISMS-P 인증기준 개요 항목이에요"
+#
+#   전부 첫 문장을 **사다리 실행 순서**가 정했기 때문이다. 이제는 질문
+#   의도가 정한다(`detect_intents`). 그 규약을 여기서 고정한다.
+#
+# 항목 규약:
+#   q        질문
+#   intent   기대하는 답의 종류 (`chat_agent.INTENTS`)
+#   lead     첫 문장에 반드시 들어갈 문자열 (하나라도 포함되면 통과)
+#   forbid   첫 문장에 있으면 안 되는 문자열
+#   tool     호출되어야 하는 도구 (선택)
+#   also     **어느 문장에든** 있어야 하는 것들 (복합 질문용, 선택)
+#            항목마다 후보 목록을 주고, 하나라도 포함되면 그 조각은 답해진 것.
+#
+# `also` 가 왜 필요한가:
+#   "가장 위험한 게 뭐고 어디 파일에 있고 어떻게 고쳐?" 는 **세 가지**를
+#   묻는다. 첫 문장만 검사하면 나머지 둘이 통째로 사라져도 시험은 통과한다.
+#   실제로 그렇게 나갔다 — 순위·위치·조치 중 조치 하나만 답해졌다.
+#
+# `lead` 는 값이 아니라 **말투·형태**를 검사한다. 값(건수·항목명)은 분석마다
+# 달라지므로 여기서 단정하면 픽스처가 바뀔 때마다 깨진다.
+
+version: "answer-shapes/1"
+
+cases:
+  # ── 조치 방법 — "어떻게" 를 물으면 방법이 첫 문장 ──────────────
+  - q: "어떻게 고쳐?"
+    intent: fix
+    lead: ["고치시면", "조치"]
+    forbid: ["고칠 게"]
+    tool: get_fix_guidance
+  - q: "이거 어떻게 수정해?"
+    intent: fix
+    lead: ["고치시면", "조치"]
+    forbid: ["고칠 게"]
+  - q: "해결하는 방법은?"
+    intent: fix
+    lead: ["고치시면", "조치"]
+    forbid: ["고칠 게"]
+  - q: "코드 어떻게 바꿔야 돼?"
+    intent: fix
+    lead: ["고치시면", "조치"]
+  - q: "가장 심각한 문제 해결법"
+    intent: fix
+    lead: ["고치시면", "조치"]
+  - q: "제일 위험한거 어떻게 고쳐?"
+    intent: fix
+    lead: ["고치시면", "조치"]
+  - q: "이 문제 완화하려면?"
+    intent: fix
+    lead: ["고치시면", "조치"]
+
+  # ── 조치 순서 — "뭐부터" 를 물으면 계획이 첫 문장 ──────────────
+  - q: "조치 계획 알려줘"
+    intent: plan
+    lead: ["고칠 게", "순서"]
+    tool: get_remediation_plan
+  - q: "뭐부터 고쳐야 해?"
+    intent: plan
+    lead: ["고칠 게", "순서"]
+  - q: "수정 순서 알려줘"
+    intent: plan
+    lead: ["고칠 게", "순서"]
+  - q: "어떤 순서로 조치해?"
+    intent: plan
+    lead: ["고칠 게", "순서"]
+
+  # ── 나열 — 개수가 아니라 항목을 요구한다 ──────────────────────
+  - q: "그 8개 나열"
+    intent: list
+    lead: ["1.", "2."]
+    forbid: [".py", ".md"]
+    tool: top_findings
+  - q: "전부 보여줘"
+    intent: list
+    lead: ["1.", "2."]
+  - q: "목록 줘"
+    intent: list
+    lead: ["1.", "2."]
+  - q: "하나씩 알려줘"
+    intent: list
+    lead: ["1.", "2."]
+  - q: "뭐뭐 있어?"
+    intent: list
+    lead: ["1.", "2."]
+
+  # ── 순위 — 1위가 무엇인지 ────────────────────────────────────
+  - q: "가장 위험한 위반이 뭐야?"
+    intent: rank
+    lead: ["제일 먼저 볼 건"]
+    tool: top_findings
+  - q: "제일 시급한 항목"
+    intent: rank
+    lead: ["제일 먼저 볼 건"]
+  - q: "top 3 알려줘"
+    intent: rank
+    lead: ["제일 먼저 볼 건"]
+  - q: "제일 위험한거 어디파일에 있어"
+    intent: rank
+    lead: ["제일 먼저 볼 건"]
+
+  # ── 화면 읽는 법 — 값이 아니라 보는 법 ───────────────────────
+  - q: "그래프 해석하는 방법"
+    intent: explain_view
+    lead: ["권한 경로 그래프"]
+    forbid: ["항목이에요"]
+    tool: explain_view
+  - q: "저 그래프 어떻게 읽어?"
+    intent: explain_view
+    lead: ["권한 경로 그래프"]
+  - q: "ISMS-P 보고서 어떻게 읽어?"
+    intent: explain_view
+    lead: ["ISMS-P 리포트"]
+  - q: "근거 카드 어떻게 보는거야?"
+    intent: explain_view
+    lead: ["근거 카드"]
+  - q: "미사용 권한 화면 어떻게 봐?"
+    intent: explain_view
+    lead: ["미사용 권한"]
+
+  # ── 용어 ────────────────────────────────────────────────────
+  - q: "CONFIRMED 가 무슨 뜻이야?"
+    intent: explain_term
+    lead: ["CONFIRMED"]
+    tool: explain_term
+  - q: "chokepoint 가 뭐야?"
+    intent: explain_term
+    lead: ["chokepoint", "차단"]
+  - q: "blastRadius 설명해줘"
+    intent: explain_term
+    lead: ["blastRadius", "영향"]
+  - q: "removalPriority 가 뭐야?"
+    intent: explain_term
+    lead: ["removalPriority", "순서"]
+
+  # ── 일반 용어 — 우리 사전에 **없는** 말도 뜻은 답한다 ────────────
+  #
+  # `explain_term` 과 다르다. 저쪽은 우리 용어 사전(14개, 전부 내부 필드명)
+  # 에 있는 말이고 이쪽은 없는 말이다. '증적' 은 ISMS-P 핵심 용어인데
+  # 사전에 없어서 의도가 잡히지 않았고, 검색이 시험 코드를 첫 문장으로
+  # 내보냈다. 정작 맞는 답(일반 지식 + 출처 문구)은 맨 뒤에 붙어 있었다.
+  #
+  # LLM 이 없으면 일반 지식 문장 자체가 없으므로 `lead` 에 결정론 경로의
+  # 답도 함께 허용한다. **의도가 잡히는 것** 이 이 묶음의 핵심이다.
+  - q: "증적이 뭐야"
+    intent: define
+    forbid: ["expect(", ".test.", ".spec."]
+  - q: "최소권한이 뭐야"
+    intent: define
+    forbid: ["expect(", ".test.", ".spec."]
+  - q: "컴플라이언스가 뭐야"
+    intent: define
+    forbid: ["expect(", ".test.", ".spec."]
+
+  # ── 집계 ────────────────────────────────────────────────────
+  - q: "규칙별로 몇 건이야?"
+    intent: aggregate
+    lead: ["규칙별로"]
+    tool: aggregate
+  - q: "심각도별로 정리해줘"
+    intent: aggregate
+    lead: ["건", "문제"]
+  - q: "판정 등급별로 나눠줘"
+    intent: aggregate
+    lead: ["판정 등급별로", "건"]
+  - q: "isms-p로 어떤거 검증해서 정리한거야?"
+    intent: aggregate
+    lead: ["ISMS-P"]
+    forbid: ["인증기준 개요"]
+  - q: "ISMS-P 조치 필요한거 몇 개야?"
+    intent: aggregate
+    lead: ["ISMS-P"]
+
+  # ── 개수·요약 — 개요가 곧 답이다 ─────────────────────────────
+  - q: "몇 건이야?"
+    intent: aggregate
+    lead: ["건", "문제"]
+    forbid: [".py", ".md"]
+  - q: "결론만 간단히"
+    intent: aggregate
+    lead: ["건", "문제"]
+    forbid: [".py", ".md"]
+  - q: "요약해줘"
+    intent: aggregate
+    lead: ["건", "문제"]
+    forbid: [".py", ".md"]
+  - q: "총 몇 개야?"
+    intent: aggregate
+    lead: ["건", "문제"]
+    forbid: [".py", ".md"]
+
+  # ── 권한 경로 값 ────────────────────────────────────────────
+  - q: "권한 경로 보여줘"
+    intent: graph
+    lead: ["권한 경로에", "지점"]
+    tool: get_graph
+  - q: "차단 지점 어디야?"
+    intent: graph
+    lead: ["권한 경로에", "막을 곳"]
+  - q: "누가 어디까지 갈 수 있어?"
+    intent: graph
+    lead: ["권한 경로에", "지점"]
+
+  # ── 분석 범위 ───────────────────────────────────────────────
+  - q: "뭘 봤고 뭘 안 봤어?"
+    intent: scope
+    lead: ["모드로 봤고", "ISMS-P"]
+    tool: get_analyzed_scope
+  - q: "분석 범위가 어떻게 돼?"
+    intent: scope
+    lead: ["모드로 봤고", "ISMS-P"]
+
+  # ── 능력 ────────────────────────────────────────────────────
+  - q: "뭘 할 수 있어?"
+    intent: capability
+    lead: ["물어보실 수 있어요"]
+    tool: list_capabilities
+  - q: "어떤 걸 물어보면 돼?"
+    intent: capability
+    lead: ["물어보실 수 있어요"]
+  - q: "못 하는 건 뭐야?"
+    intent: capability
+    lead: ["물어보실 수 있어요", "못 해요"]
+
+  # ── 지식 범위 ───────────────────────────────────────────────
+  - q: "무슨 문서를 보고 있어?"
+    intent: source_scope
+    lead: ["문서", "파일"]
+    tool: get_source_scope
+
+  # ── 항목 설명 — "왜 위험한지" 를 물으면 이유가 첫 문장 ─────────
+  #
+  # 이 의도가 없어서 "그 위협에 대해 설명해" 가 아무 의도에도 걸리지 않았고,
+  # 검색이 낱말만 보고 ISMS-P 3.5.3(정보주체에 대한 통지)을 답으로 냈다.
+  # 정작 근거에는 `evidence.explainKo` 라는 딱 그 답이 들어 있었다.
+  - q: "이거 왜 위험해?"
+    intent: why
+    lead: ["이런 게 문제예요"]
+    forbid: ["ISMS-P"]
+    tool: get_finding
+  - q: "그 위협에 대해 설명해"
+    intent: why
+    lead: ["이런 게 문제예요"]
+    forbid: ["ISMS-P"]
+  - q: "이 문제 왜 심각해?"
+    intent: why
+    lead: ["이런 게 문제예요"]
+  - q: "그거 무슨 문제야?"
+    intent: why
+    lead: ["이런 게 문제예요"]
+
+  # ── 확인 — "~라는 건가?" 는 예/아니오가 필요한 자리 ────────────
+  #
+  # 개수 요약("문제 8건이 나왔어요")으로 답하면 질문에 답한 것이 아니다.
+  # 판정을 지어내지 않고, **엔진이 실제로 확인한 것**을 보여준다.
+  - q: "public_trust가 iam에 대해서 와일드 카드로 열려있다는건가?"
+    intent: confirm
+    lead: ["확인해보니"]
+    forbid: ["건이 나왔어요"]
+    tool: get_finding
+  - q: "이거 진짜 위반 맞아?"
+    intent: confirm
+    lead: ["확인해보니"]
+  - q: "그게 공개되어 있다는 건가?"
+    intent: confirm
+    lead: ["확인해보니"]
+
+  # ── 위치 ────────────────────────────────────────────────────
+  # 순위 질문에 위치가 붙으면 1위 소개가 위치를 달고 나간다. 위치만 따로
+  # 물으면 위치 문장이 선다.
+  - q: "그거 어느 파일에 있어?"
+    intent: locate
+    lead: ["에 있어요", "안 담겨 있어요"]
+  - q: "몇 번째 줄이야?"
+    intent: locate
+    lead: ["에 있어요", "안 담겨 있어요"]
+
+  # ── 복합 질문 — 여러 개를 물으면 여러 개를 답한다 ─────────────
+  #
+  # 이 묶음이 이 파일에서 가장 중요하다. 첫 문장만 맞추는 것으로는 부족한
+  # 유일한 경우이고, 실제로 여기서 뚫렸다.
+  - q: "너가 생각하기에 가장 위험한게 뭐고 그게 어디파일에 있고 어떻게 수정하면 돼?"
+    intent: rank
+    lead: ["제일 먼저 볼 건"]
+    also:
+      - ["에 있어요", "안 담겨 있어요", ".tf"]      # 어디
+      - ["고치시면", "조치"]                        # 어떻게
+    tool: top_findings
+  - q: "가장 위험한게 뭐고 어떻게 고쳐?"
+    intent: rank
+    lead: ["제일 먼저 볼 건"]
+    also:
+      - ["고치시면", "조치"]
+  - q: "제일 심각한 게 뭐고 몇 건이나 있어?"
+    intent: rank
+    lead: ["제일 먼저 볼 건"]
+    also:
+      - ["건", "개"]
+  - q: "그 문제 어디 있고 어떻게 고쳐?"
+    intent: locate
+    lead: ["에 있어요", "안 담겨 있어요"]
+    also:
+      - ["고치시면", "조치"]
+
+  # ── 미사용 권한 ─────────────────────────────────────────────
+  - q: "안 쓰는 권한 있어?"
+    intent: unused
+    lead: ["사용 이력", "안 쓰는 권한"]
+    tool: get_unused_permissions
+  - q: "미사용 권한 알려줘"
+    intent: unused
+    lead: ["사용 이력", "안 쓰는 권한"]

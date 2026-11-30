@@ -1,0 +1,290 @@
+{
+  "schema": "iacsec.report/v1",
+  "repo": "repo3-trust",
+  "stats": {
+    "principals": 3,
+    "findings_total": 2,
+    "confirmed": 2,
+    "potential": 0,
+    "critical": 1,
+    "high": 1,
+    "chokepoints": [
+      "aws_iam_user.esc"
+    ],
+    "catalog_version": "2026.07-pin1"
+  },
+  "ingestion_manifest": {
+    "detectedRoots": [
+      "."
+    ],
+    "analyzedRoot": ".",
+    "filesRead": [
+      {
+        "path": "iam.tf",
+        "type": "tf",
+        "bytes": 1249
+      }
+    ],
+    "filesSkipped": [],
+    "unresolvedRefs": 0,
+    "secretsFlagged": [],
+    "unsupportedDetected": [],
+    "counts": {
+      "policy": 3,
+      "role": 2,
+      "user": 1
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "aws_iam_role.passonly",
+        "kind": "principal",
+        "label": "passonly",
+        "meta": {
+          "addr": "aws_iam_role.passonly"
+        }
+      },
+      {
+        "id": "aws_iam_role.public_trust",
+        "kind": "principal",
+        "label": "public_trust",
+        "meta": {
+          "addr": "aws_iam_role.public_trust"
+        }
+      },
+      {
+        "id": "aws_iam_user.esc",
+        "kind": "principal",
+        "label": "esc",
+        "meta": {
+          "addr": "aws_iam_user.esc"
+        }
+      },
+      {
+        "id": "res:*",
+        "kind": "resource",
+        "label": "*",
+        "meta": {}
+      },
+      {
+        "id": "svc:iam",
+        "kind": "service",
+        "label": "iam",
+        "meta": {}
+      },
+      {
+        "id": "svc:sts",
+        "kind": "service",
+        "label": "sts",
+        "meta": {}
+      }
+    ],
+    "edges": [
+      {
+        "src": "aws_iam_role.public_trust",
+        "dst": "res:*",
+        "kind": "ALLOWS",
+        "justification": "TRUST-PUBLIC:CONFIRMED"
+      },
+      {
+        "src": "aws_iam_user.esc",
+        "dst": "res:*",
+        "kind": "ESCALATES_TO",
+        "justification": "PRIVESC-POLICY:CONFIRMED"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:iam",
+        "kind": "ON",
+        "justification": "iam"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:sts",
+        "kind": "ON",
+        "justification": "sts"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "PRIVESC-POLICY-4330c074",
+      "rule": "PRIVESC-POLICY",
+      "title": "정책 조작 권한상승(iam:AttachUserPolicy,iam:PutUserPolicy)",
+      "tier": "CONFIRMED",
+      "severity": "critical",
+      "principal": "aws_iam_user.esc",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "iam:AttachUserPolicy",
+        "iam:PutUserPolicy"
+      ],
+      "chokepoint": true,
+      "reason_potential": "",
+      "source_file": "iam.tf",
+      "source_line": 14,
+      "source_snippet": [
+        {
+          "line": 14,
+          "text": "resource \"aws_iam_user\" \"esc\" { name = \"esc-user\" }"
+        },
+        {
+          "line": 15,
+          "text": "resource \"aws_iam_user_policy\" \"esc_p\" {"
+        },
+        {
+          "line": 16,
+          "text": "  name = \"esc-inline\""
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "정책 연결/수정 액션",
+          "passed": true,
+          "detail": "iam:AttachUserPolicy,iam:PutUserPolicy"
+        },
+        {
+          "check": "자기 권한 상승 경로",
+          "passed": true,
+          "detail": "관리자 정책을 자신/역할에 부착 가능"
+        }
+      ],
+      "evidence": {
+        "standard": "Rhino iam_attach / iam_put_policy",
+        "technique": "정책 조작 자기-권한상승",
+        "explain_ko": "정책 부착/수정 권한으로 관리자 정책을 자신 또는 자신이 통제하는 역할에 붙여 권한을 스스로 승격할 수 있습니다.",
+        "remediation_ko": "정책 부착/버전 관리 액션을 관리자에게만 허용하고, 대상 리소스를 제한하세요.",
+        "suggested_fix": "# 정책 부착/수정 액션은 대상 리소스를 제한(자기 자신 부착 차단)\nstatement {\n  effect    = \"Allow\"\n  actions   = [\"iam:AttachRolePolicy\"]\n  resources = [\"arn:aws:iam::<ACCOUNT>:role/app-*\"]  # 관리 대상만, 자기 역할 제외\n  condition {\n    test     = \"ArnEquals\"\n    variable = \"iam:PolicyARN\"\n    values   = [\"arn:aws:iam::<ACCOUNT>:policy/app-scoped\"]  # 관리자 정책 부착 차단\n  }\n}",
+        "refs": [],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "정책 조작 액션 ['iam:AttachUserPolicy', 'iam:PutUserPolicy']"
+      }
+    },
+    {
+      "id": "TRUST-PUBLIC-fa31a4a8",
+      "rule": "TRUST-PUBLIC",
+      "title": "신뢰정책 공개(임의 주체가 역할 위임 가능)",
+      "tier": "CONFIRMED",
+      "severity": "high",
+      "principal": "aws_iam_role.public_trust",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "sts:AssumeRole"
+      ],
+      "chokepoint": false,
+      "reason_potential": "",
+      "source_file": "iam.tf",
+      "source_line": 1,
+      "source_snippet": [
+        {
+          "line": 1,
+          "text": "resource \"aws_iam_role\" \"public_trust\" {"
+        },
+        {
+          "line": 2,
+          "text": "  name = \"public-trust\""
+        },
+        {
+          "line": 3,
+          "text": "  assume_role_policy = <<TRUST"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "Principal 공개(*/root 와일드카드)",
+          "passed": true,
+          "detail": "*"
+        },
+        {
+          "check": "Condition 제한",
+          "passed": true,
+          "detail": "없음"
+        }
+      ],
+      "evidence": {
+        "standard": "CIS AWS / Confused Deputy",
+        "technique": "공개 신뢰정책(과대 위임)",
+        "explain_ko": "신뢰정책 Principal 이 '*' 또는 임의 계정으로 열려 있어, 외부 주체가 이 역할을 위임받을 수 있습니다.",
+        "remediation_ko": "신뢰 주체를 특정 계정/역할로 좁히고 sts:ExternalId 조건을 추가하세요.",
+        "suggested_fix": "# 신뢰 주체를 특정 계정/역할로 좁히고 ExternalId로 혼동된 대리인 방지\nassume_role_policy = jsonencode({\n  Version = \"2012-10-17\"\n  Statement = [{\n    Effect    = \"Allow\"\n    Principal = { AWS = \"arn:aws:iam::<TRUSTED_ACCOUNT>:root\" }  # * 금지\n    Action    = \"sts:AssumeRole\"\n    Condition = { StringEquals = { \"sts:ExternalId\" = \"<UNIQUE_ID>\" } }\n  }]\n})",
+        "refs": [],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "method": "NONE",
+        "detail": "부여 액션 기반 형식검증 대상 아님(그래프·신뢰 규칙)"
+      }
+    }
+  ],
+  "verification_summary": {
+    "method": "CROSS_CHECK",
+    "verified": 1,
+    "disagreements": 0,
+    "unverified": 1,
+    "z3": false
+  },
+  "inventory": {
+    "aws_iam_role.passonly": {
+      "roleName": "passonly",
+      "services": [
+        "iam"
+      ],
+      "allServices": false,
+      "actions": [
+        "iam:PassRole"
+      ],
+      "resources": [
+        "arn:aws:iam::111:role/specific"
+      ]
+    },
+    "aws_iam_role.public_trust": {
+      "roleName": "public-trust",
+      "services": [
+        "s3"
+      ],
+      "allServices": false,
+      "actions": [
+        "s3:GetObject"
+      ],
+      "resources": [
+        "arn:aws:s3:::x/*"
+      ]
+    },
+    "aws_iam_user.esc": {
+      "roleName": "esc-user",
+      "services": [
+        "iam"
+      ],
+      "allServices": false,
+      "actions": [
+        "iam:AttachUserPolicy",
+        "iam:PutUserPolicy"
+      ],
+      "resources": [
+        "*"
+      ]
+    }
+  },
+  "unused_permissions": [],
+  "usage_manifest": null
+}

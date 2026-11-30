@@ -1,0 +1,2693 @@
+openapi: 3.1.0
+info:
+  title: Permetric API
+  version: 1.10.0
+  description: |
+    Permetric — IaC(Terraform) 보안 분석 자동화 플랫폼 API 계약.
+    결정론 판정 엔진 + GraphRAG 근거 부착. 자동 수정/PR 없음(읽기 전용 권장 조치만).
+    이 파일이 프론트/백엔드 타입의 단일 진실 원천(Single Source of Truth).
+  contact:
+    name: Permetric Team
+  license:
+    name: MIT
+
+servers:
+  - url: http://localhost:8080
+    description: Local development
+  - url: https://api.{env}.iac-sec.example
+    description: Deployed environment
+    variables:
+      env:
+        default: dev
+        enum: [dev, staging, prod]
+
+# ──────────────────────────────────────────────────────────
+# Security
+# ──────────────────────────────────────────────────────────
+security:
+  - sessionCookie: []
+
+components:
+
+  # ════════════════════════════════════════════════════════
+  # Security Schemes
+  # ════════════════════════════════════════════════════════
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: sid
+      description: BFF httpOnly session cookie (F-1). Token never exposed to browser JS.
+
+  # ════════════════════════════════════════════════════════
+  # Parameters
+  # ════════════════════════════════════════════════════════
+  parameters:
+    RepositoryId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+      description: Repository ID (repo_...)
+    AnalysisId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+      description: Analysis ID (anl_...)
+    FindingId:
+      name: fid
+      in: path
+      required: true
+      schema:
+        type: string
+      description: Finding ID (fnd_...)
+    UploadId:
+      name: uploadId
+      in: path
+      required: true
+      schema:
+        type: string
+      description: Upload ID (upl_...)
+    CsrfToken:
+      name: X-CSRF-Token
+      in: header
+      required: true
+      schema:
+        type: string
+      description: Per-session CSRF token (double submit). Required for non-GET requests.
+    Limit:
+      name: limit
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    Cursor:
+      name: cursor
+      in: query
+      schema:
+        type: string
+        nullable: true
+
+  # ════════════════════════════════════════════════════════
+  # Headers
+  # ════════════════════════════════════════════════════════
+  headers:
+    X-Request-Id:
+      description: Correlation ID for error tracking
+      schema:
+        type: string
+    Retry-After:
+      description: Seconds to wait before retrying (429/503)
+      schema:
+        type: integer
+
+  # ════════════════════════════════════════════════════════
+  # Schemas
+  # ════════════════════════════════════════════════════════
+  schemas:
+
+    # ── Enums (Section 8.1 Registry) ─────────────────────
+
+    AnalysisMode:
+      type: string
+      enum: [STATIC, RUNTIME_ENHANCED]
+
+    AnalysisStatus:
+      type: string
+      enum: [FETCHING, PARSING, LOG_INGEST, GRAPH_BUILD, DETECTION, EVIDENCE, COMPLETED, FAILED, UNSUPPORTED, CANCELED]
+
+    FindingTier:
+      type: string
+      enum: [CONFIRMED, POTENTIAL]
+
+    RiskLevel:
+      type: string
+      enum: [Critical, High, Medium, Low]
+
+    TriageStatus:
+      type: string
+      enum: [none, reviewed, snoozed, dismissed]
+
+    IsAnalyzable:
+      type: string
+      enum: ["true", "false", "unknown"]
+
+    LastAnalysisStatus:
+      type: string
+      enum: [SAFE, REVIEW, VULNERABLE, DISCONNECTED, NONE]
+
+    InstallState:
+      type: string
+      enum: [installed, none, selected_partial]
+
+    FailedReason:
+      type: string
+      enum: [CLONE_FAILED, SIZE_LIMIT, TOKEN_EXPIRED]
+
+    SourceType:
+      type: string
+      enum: [RHINO, BISHOP_FOX, CIS, WELL_ARCHITECTED]
+
+    SourceRelevance:
+      type: string
+      enum: [primary, related]
+
+    ExplanationStatus:
+      type: string
+      enum: [READY, GENERATING, FAILED]
+
+    SourcesStatus:
+      type: string
+      enum: [READY, KB_MISS]
+
+    RemediationStatus:
+      type: string
+      enum: [READY, GENERATING, FAILED, NONE]
+
+    UploadStatus:
+      type: string
+      enum: [AWAITING_UPLOAD, VALIDATING, PARSING, PARSED, REJECTED]
+
+    Verification:
+      type: string
+      enum: [verified, unverified]
+
+    TierBasisReason:
+      type: string
+      nullable: true
+      enum: [null, unevaluable_condition, unresolved_var, not_principal_unresolved, cross_account, out_of_scope]
+
+    DecisionTraceExplicitDeny:
+      type: string
+      enum: [none, blocked]
+
+    DecisionTracePermissionBoundary:
+      type: string
+      enum: [within, excluded, na]
+
+    DecisionTraceScp:
+      type: string
+      enum: [allowed, denied, na]
+
+    DecisionTraceCondition:
+      type: string
+      enum: ["true", "false", unevaluable]
+
+    UserRole:
+      type: string
+      enum: [ADMIN, REVIEWER, VIEWER]
+
+    NodeKind:
+      type: string
+      enum: [Principal, Policy, Statement, Action, Resource, Service, Boundary]
+
+    EdgeCapability:
+      type: string
+      enum: ["HAS_POLICY", "DECLARES", "ALLOWS", "ON", "CAN_ASSUME", "CAN_PASS_ROLE", "CAN_ATTACH_POLICY", "ESCALATES_TO"]
+
+    ErrorCode:
+      type: string
+      enum:
+        - VALIDATION_FAILED
+        - UNAUTHENTICATED
+        - FORBIDDEN
+        - NOT_FOUND
+        - CONFLICT
+        - ROOT_SELECTION_REQUIRED
+        - GITHUB_TOKEN_EXPIRED
+        - UNSUPPORTED_IAC
+        - REPO_ACCESS_REVOKED
+        - REPO_NOT_FOUND
+        - BRANCH_NOT_FOUND
+        - RATE_LIMITED
+        - CAPABILITY_LOCKED
+        - INTERNAL
+        - ANALYSIS_CAPACITY
+
+    CloudTrailRetention:
+      type: string
+      enum: [IMMEDIATE_PURGE, DAYS_7, DAYS_30]
+
+    RepoSelection:
+      type: string
+      enum: [all, selected]
+
+    # ── Auth / User ──────────────────────────────────────
+
+    GitHubConnection:
+      type: object
+      required: [loginConnected, appInstalled]
+      properties:
+        loginConnected:
+          type: boolean
+          description: OAuth login connected
+        appInstalled:
+          type: boolean
+          description: GitHub App installed
+        installationId:
+          type: integer
+          nullable: true
+        repoSelection:
+          $ref: "#/components/schemas/RepoSelection"
+        installedRepoCount:
+          type: integer
+          nullable: true
+
+    User:
+      type: object
+      required: [id, githubLogin, name, role, github, createdAt]
+      properties:
+        id:
+          type: string
+          description: User ID (usr_...)
+        githubLogin:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+          nullable: true
+        role:
+          $ref: "#/components/schemas/UserRole"
+        github:
+          $ref: "#/components/schemas/GitHubConnection"
+        createdAt:
+          type: string
+          format: date-time
+
+    SessionResponse:
+      type: object
+      required: [user, csrfToken, expiresIn]
+      properties:
+        user:
+          $ref: "#/components/schemas/User"
+        csrfToken:
+          type: string
+          description: Per-session CSRF token for non-GET requests
+        expiresIn:
+          type: integer
+          description: Session TTL in seconds
+
+    # ── Repository ───────────────────────────────────────
+
+    LastAnalysis:
+      type: object
+      required: [status]
+      properties:
+        status:
+          $ref: "#/components/schemas/LastAnalysisStatus"
+        analyzedAt:
+          type: string
+          format: date-time
+          nullable: true
+
+    Repository:
+      type: object
+      required: [id, fullName, defaultBranch, updatedAt, isAnalyzable, lastAnalysis]
+      properties:
+        id:
+          type: string
+        fullName:
+          type: string
+          description: "owner/repo format"
+        defaultBranch:
+          type: string
+        updatedAt:
+          type: string
+          format: date-time
+        isAnalyzable:
+          $ref: "#/components/schemas/IsAnalyzable"
+        analyzabilityCheckedAt:
+          type: string
+          format: date-time
+          nullable: true
+        lastAnalysis:
+          $ref: "#/components/schemas/LastAnalysis"
+
+    RepositoryList:
+      type: object
+      required: [items, nextCursor, installState]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Repository"
+        nextCursor:
+          type: string
+          nullable: true
+        installState:
+          $ref: "#/components/schemas/InstallState"
+
+    Branch:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+        isDefault:
+          type: boolean
+
+    BranchList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Branch"
+
+    IacRoot:
+      type: object
+      required: [path, fileCount, hasBackend]
+      properties:
+        path:
+          type: string
+        fileCount:
+          type: integer
+        hasBackend:
+          type: boolean
+
+    IacRootsResponse:
+      type: object
+      required: [roots, unsupportedDetected, single]
+      properties:
+        roots:
+          type: array
+          items:
+            $ref: "#/components/schemas/IacRoot"
+        unsupportedDetected:
+          type: array
+          items:
+            type: string
+        single:
+          type: boolean
+          description: "true: rootPath omittable"
+
+    # ── CloudTrail ───────────────────────────────────────
+
+    CloudTrailConsentRequest:
+      type: object
+      required: [purposeAcknowledged, retention, maskAccountId]
+      properties:
+        purposeAcknowledged:
+          type: boolean
+          description: Must be true
+        retention:
+          $ref: "#/components/schemas/CloudTrailRetention"
+        maskAccountId:
+          type: boolean
+
+    CloudTrailConsentResponse:
+      type: object
+      required: [consentId, grantedAt, expiresAt]
+      properties:
+        consentId:
+          type: string
+        grantedAt:
+          type: string
+          format: date-time
+        expiresAt:
+          type: string
+          format: date-time
+
+    UploadIntentRequest:
+      type: object
+      required: [consentId, fileName, contentType, sizeBytes]
+      properties:
+        consentId:
+          type: string
+        fileName:
+          type: string
+        contentType:
+          type: string
+        sizeBytes:
+          type: integer
+          maximum: 524288000
+        source:
+          $ref: "#/components/schemas/UsageSource"
+
+    UploadIntentResponse:
+      type: object
+      required: [uploadId, status, presignedUrl, expiresIn]
+      properties:
+        uploadId:
+          type: string
+        status:
+          $ref: "#/components/schemas/UploadStatus"
+        presignedUrl:
+          type: string
+          format: uri
+        expiresIn:
+          type: integer
+          description: Presigned URL TTL in seconds
+
+    UploadDetail:
+      type: object
+      required: [uploadId, status]
+      properties:
+        uploadId:
+          type: string
+        status:
+          $ref: "#/components/schemas/UploadStatus"
+        fileName:
+          type: string
+        sizeBytes:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+        retentionExpiresAt:
+          type: string
+          format: date-time
+          nullable: true
+
+    # ── Analysis ─────────────────────────────────────────
+
+    AnalysisRequest:
+      type: object
+      required: [repositoryId, branch, mode]
+      properties:
+        repositoryId:
+          type: string
+        branch:
+          type: string
+        commitSha:
+          type: string
+          nullable: true
+          description: Omit for branch HEAD
+        mode:
+          $ref: "#/components/schemas/AnalysisMode"
+        rootPath:
+          type: string
+          nullable: true
+          description: Required when multiple roots
+        cloudtrailUploadId:
+          type: string
+          nullable: true
+          description: Required for RUNTIME_ENHANCED
+
+    AnalysisCreatedResponse:
+      type: object
+      required: [analysisId, status, resolvedCommitSha, idempotent]
+      properties:
+        analysisId:
+          type: string
+        status:
+          $ref: "#/components/schemas/AnalysisStatus"
+        resolvedCommitSha:
+          type: string
+        idempotent:
+          type: boolean
+
+    AnalysisSummary:
+      type: object
+      properties:
+        totalPermissions:
+          type: integer
+        overPrivilegedCount:
+          type: integer
+        unusedPermissionCount:
+          type: integer
+          nullable: true
+          description: "null when STATIC mode"
+        overPrivilegedRoleCount:
+          type: integer
+        privEscPathCount:
+          type: integer
+        confirmedCount:
+          type: integer
+        potentialCount:
+          type: integer
+
+    Capabilities:
+      type: object
+      required:
+        - unusedPermissionDetection
+        - blastRadiusActualUsage
+        - usageWeightedRiskScore
+        - staticOverPrivilegeEstimate
+      properties:
+        unusedPermissionDetection:
+          type: boolean
+        blastRadiusActualUsage:
+          type: boolean
+        usageWeightedRiskScore:
+          type: boolean
+        staticOverPrivilegeEstimate:
+          type: boolean
+
+    Staleness:
+      description: |
+        분석 시점과 레포 현재 상태의 차이.
+
+        **`checked` 를 먼저 보라.** `false` 면 `isStale` 은 판정이 아니라
+        **모름**이다. 예전에는 이 구분이 없어서, 확인조차 하지 못한 분석이
+        `isStale: false` 로 나가 최신인 것처럼 보였다. 검사하지 않은 것을
+        안전하다고 보고하지 않는다(CONFIRMED 는 증명된 것만).
+      type: object
+      required: [analyzedCommit, repoCurrentCommit, isStale, checked, reason]
+      properties:
+        analyzedCommit:
+          type: string
+        repoCurrentCommit:
+          type: string
+          nullable: true
+        isStale:
+          type: boolean
+          description: "`checked: true` 일 때만 의미가 있다."
+        commitsBehind:
+          type: integer
+          nullable: true
+        checked:
+          type: boolean
+          description: 레포 현재 상태를 실제로 확인했는가.
+        reason:
+          type: string
+          enum: [OK, NOT_COMPLETED, NO_COMMIT, NO_INSTALLATION, LOOKUP_FAILED]
+          description: |
+            OK: 확인함 · NOT_COMPLETED: 분석이 아직 끝나지 않음 ·
+            NO_COMMIT: 분석 시점 커밋 미기록 ·
+            NO_INSTALLATION: GitHub App 미연결(개발 모드 포함) ·
+            LOOKUP_FAILED: 토큰 만료·네트워크 등 조회 실패
+
+    AnalysisDetail:
+      type: object
+      required: [id, repository, branch, commitSha, mode, status, progress, summary, capabilities, staleness]
+      properties:
+        id:
+          type: string
+        repository:
+          type: string
+        branch:
+          type: string
+        commitSha:
+          type: string
+        mode:
+          $ref: "#/components/schemas/AnalysisMode"
+        status:
+          $ref: "#/components/schemas/AnalysisStatus"
+        progress:
+          type: number
+          minimum: 0
+          maximum: 1
+        summary:
+          $ref: "#/components/schemas/AnalysisSummary"
+        capabilities:
+          $ref: "#/components/schemas/Capabilities"
+        capabilityNotice:
+          type: string
+          nullable: true
+        failedStage:
+          $ref: "#/components/schemas/AnalysisStatus"
+          nullable: true
+        failedReason:
+          $ref: "#/components/schemas/FailedReason"
+          nullable: true
+        staleness:
+          $ref: "#/components/schemas/Staleness"
+
+    # ── Findings ─────────────────────────────────────────
+
+    FindingItem:
+      type: object
+      required: [findingId, file, riskType, riskLevel, tier, summary, techniqueId, hasRemediation, triage]
+      properties:
+        findingId:
+          type: string
+        file:
+          type: string
+        lineNo:
+          type: integer
+          nullable: true
+        principal:
+          type: string
+          description: Terraform 주소(예 aws_iam_role.app)
+        riskType:
+          type: string
+        riskLevel:
+          $ref: "#/components/schemas/RiskLevel"
+        tier:
+          $ref: "#/components/schemas/FindingTier"
+        tierReason:
+          type: string
+          nullable: true
+          description: Reason when POTENTIAL
+        summary:
+          type: string
+        keywords:
+          type: array
+          items:
+            type: string
+        techniqueId:
+          type: string
+        hasRemediation:
+          type: boolean
+        triage:
+          $ref: "#/components/schemas/TriageStatus"
+
+    FindingList:
+      type: object
+      required: [items, nextCursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/FindingItem"
+        nextCursor:
+          type: string
+          nullable: true
+
+    # ── Evidence ─────────────────────────────────────────
+
+    EvidenceSource:
+      type: object
+      required: [type, ref, excerpt, relevance]
+      properties:
+        type:
+          $ref: "#/components/schemas/SourceType"
+        ref:
+          type: string
+        excerpt:
+          type: string
+        relevance:
+          $ref: "#/components/schemas/SourceRelevance"
+
+    Citation:
+      type: object
+      required: [sentenceIdx, filePath]
+      properties:
+        sentenceIdx:
+          type: integer
+        filePath:
+          type: string
+        lineNo:
+          type: integer
+          nullable: true
+        statementArn:
+          type: string
+          nullable: true
+
+    SuggestedFix:
+      type: object
+      required: [language, afterExample]
+      properties:
+        language:
+          type: string
+        afterExample:
+          type: string
+
+    Remediation:
+      type: object
+      required: [mitigationKo]
+      properties:
+        mitigationKo:
+          type: string
+        suggestedFix:
+          $ref: "#/components/schemas/SuggestedFix"
+          nullable: true
+
+    Evidence:
+      type: object
+      required: [findingId, techniqueId, tier, kbVersion, sourcesStatus, sources, explanationStatus, citations]
+      properties:
+        findingId:
+          type: string
+        techniqueId:
+          type: string
+        tier:
+          $ref: "#/components/schemas/FindingTier"
+        kbVersion:
+          type: string
+        sourcesStatus:
+          $ref: "#/components/schemas/SourcesStatus"
+        sources:
+          type: array
+          items:
+            $ref: "#/components/schemas/EvidenceSource"
+        explanationStatus:
+          $ref: "#/components/schemas/ExplanationStatus"
+        explanationKo:
+          type: string
+          nullable: true
+        citations:
+          type: array
+          items:
+            $ref: "#/components/schemas/Citation"
+        remediation:
+          $ref: "#/components/schemas/Remediation"
+          nullable: true
+        sourceFile:
+          type: string
+          nullable: true
+          description: 주체 선언부 소스 파일(3.4)
+        sourceLine:
+          type: integer
+          nullable: true
+        sourceSnippet:
+          type: array
+          description: 선언부 코드뷰(시크릿 마스킹됨)
+          items:
+            $ref: "#/components/schemas/SourceSnippetLine"
+        verification:
+          $ref: "#/components/schemas/IndependentVerification"
+          nullable: true
+
+    IndependentVerification:
+      type: object
+      description: 독립 검증(D-24) — 판정과 분리된 경로(SMT/교차검증)의 재검증 결과
+      required: [status, method, detail]
+      properties:
+        status:
+          type: string
+          enum: [VERIFIED, DISAGREEMENT, UNVERIFIED]
+        method:
+          type: string
+          enum: [SMT, CROSS_CHECK, NONE]
+        detail:
+          type: string
+
+    SourceSnippetLine:
+      type: object
+      required: [line, text]
+      properties:
+        line:
+          type: integer
+        text:
+          type: string
+
+    # ── Graph (Proof Objects) ────────────────────────────
+
+    GraphNode:
+      type: object
+      required: [id, kind, label]
+      properties:
+        id:
+          type: string
+        kind:
+          $ref: "#/components/schemas/NodeKind"
+        label:
+          type: string
+        adminEquivalent:
+          type: boolean
+          nullable: true
+
+    EdgeJustification:
+      type: object
+      properties:
+        statementArn:
+          type: string
+          nullable: true
+        effect:
+          type: string
+        action:
+          type: string
+        resource:
+          type: string
+        condition:
+          type: string
+          nullable: true
+        unresolved:
+          type: boolean
+
+    EdgeDecisionTrace:
+      type: object
+      required: [explicitDeny, permissionBoundary, scp, condition, pathContextIdentity]
+      properties:
+        explicitDeny:
+          $ref: "#/components/schemas/DecisionTraceExplicitDeny"
+        permissionBoundary:
+          $ref: "#/components/schemas/DecisionTracePermissionBoundary"
+        scp:
+          $ref: "#/components/schemas/DecisionTraceScp"
+        condition:
+          $ref: "#/components/schemas/DecisionTraceCondition"
+        pathContextIdentity:
+          type: string
+
+    GraphEdge:
+      type: object
+      required: [id, from, to, capability]
+      properties:
+        id:
+          type: string
+        from:
+          type: string
+        to:
+          type: string
+        capability:
+          $ref: "#/components/schemas/EdgeCapability"
+        justification:
+          $ref: "#/components/schemas/EdgeJustification"
+        decisionTrace:
+          $ref: "#/components/schemas/EdgeDecisionTrace"
+
+    TierBasis:
+      type: object
+      required: [confirmed, allEdgesSimPassed, hasUnresolved]
+      properties:
+        confirmed:
+          type: boolean
+        allEdgesSimPassed:
+          type: boolean
+        hasUnresolved:
+          type: boolean
+        reason:
+          $ref: "#/components/schemas/TierBasisReason"
+
+    BlastRadius:
+      type: object
+      properties:
+        theoretical:
+          type: array
+          items:
+            type: string
+        actuallyUsed:
+          type: array
+          items:
+            type: string
+          nullable: true
+
+    GraphPath:
+      type: object
+      description: >-
+        A unique engine technique/source/target route backed by graph edges.
+        Includes CONFIRMED and POTENTIAL; ADMIN-WILDCARD possession is excluded.
+        A finding may yield multiple fan-out routes. Finding verification alone
+        does not verify a complete path. The scope is bounded technique routes,
+        not exhaustive multi-hop AWS exploit chains.
+      required: [pathId, tier, tierBasis, verification, sequence]
+      properties:
+        pathId:
+          type: string
+          description: Stable identifier for the technique/source/target route.
+        techniqueId:
+          type: string
+        findingIds:
+          type: array
+          items:
+            type: string
+        edgeIds:
+          type: array
+          items:
+            type: string
+        tier:
+          $ref: "#/components/schemas/FindingTier"
+        tierBasis:
+          $ref: "#/components/schemas/TierBasis"
+        verification:
+          $ref: "#/components/schemas/Verification"
+        sequence:
+          type: array
+          description: Ordered graph node IDs; every adjacent pair is connected by a listed edge.
+          items:
+            type: string
+        chokePoint:
+          type: string
+          nullable: true
+        chokePointLeverage:
+          type: integer
+          nullable: true
+        blastRadius:
+          $ref: "#/components/schemas/BlastRadius"
+
+    Provenance:
+      type: object
+      required: [actionCatalogVer, simulatorRuleVer, kbVer, analyzedCommit]
+      properties:
+        actionCatalogVer:
+          type: string
+        simulatorRuleVer:
+          type: string
+        pathDefinitionVer:
+          type: string
+        kbVer:
+          type: string
+        analyzedCommit:
+          type: string
+
+    GraphResponse:
+      type: object
+      required: [nodes, edges, paths, provenance, integrityHash]
+      properties:
+        nodes:
+          type: array
+          items:
+            $ref: "#/components/schemas/GraphNode"
+        edges:
+          type: array
+          items:
+            $ref: "#/components/schemas/GraphEdge"
+        paths:
+          type: array
+          items:
+            $ref: "#/components/schemas/GraphPath"
+        provenance:
+          $ref: "#/components/schemas/Provenance"
+        integrityHash:
+          type: string
+          description: "sha256:... tamper detection"
+
+    # ── Chokepoints ──────────────────────────────────────
+
+    Chokepoint:
+      type: object
+      description: >-
+        A source-principal control point. Broken path counts apply to controlling
+        the node's complete edgeIds cut set, not deleting the representative edgeId alone.
+      required: [edgeId, capability, brokenConfirmedPaths, brokenPotentialPaths, relatedFindingIds]
+      properties:
+        nodeId:
+          type: string
+        edgeIds:
+          type: array
+          items:
+            type: string
+        relatedPathIds:
+          type: array
+          items:
+            type: string
+        edgeId:
+          type: string
+          description: Representative member of edgeIds, retained for compatibility.
+        capability:
+          $ref: "#/components/schemas/EdgeCapability"
+        brokenConfirmedPaths:
+          type: integer
+        brokenPotentialPaths:
+          type: integer
+        relatedFindingIds:
+          type: array
+          items:
+            type: string
+        justificationRef:
+          type: string
+          nullable: true
+        remediationFindingId:
+          type: string
+          nullable: true
+
+    ChokepointList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Chokepoint"
+
+    # ── Manifest ─────────────────────────────────────────
+
+    ManifestFileRead:
+      type: object
+      required: [path, type, bytes]
+      properties:
+        path:
+          type: string
+        type:
+          type: string
+          description: "tf | tfvars | lock"
+        bytes:
+          type: integer
+
+    ManifestFileSkipped:
+      type: object
+      required: [path, reason]
+      properties:
+        path:
+          type: string
+        reason:
+          type: string
+          description: "STATE_EXCLUDED | PROVIDER_CACHE | NON_IAC | SYMLINK"
+
+    ManifestSecretFlag:
+      type: object
+      required: [path, line, kind, value]
+      properties:
+        path:
+          type: string
+        line:
+          type: integer
+        kind:
+          type: string
+        value:
+          type: string
+          description: "Masked, e.g. AKIA****REDACTED"
+
+    ManifestResponse:
+      type: object
+      required: [detectedRoots, analyzedRoot, filesRead, filesSkipped, unresolvedRefs, secretsFlagged, unsupportedDetected]
+      properties:
+        detectedRoots:
+          type: array
+          items:
+            type: string
+        analyzedRoot:
+          type: string
+        filesRead:
+          type: array
+          items:
+            $ref: "#/components/schemas/ManifestFileRead"
+        filesSkipped:
+          type: array
+          items:
+            $ref: "#/components/schemas/ManifestFileSkipped"
+        unresolvedRefs:
+          type: integer
+        secretsFlagged:
+          type: array
+          items:
+            $ref: "#/components/schemas/ManifestSecretFlag"
+        unsupportedDetected:
+          type: array
+          items:
+            type: string
+
+    # ── Unused Permissions ───────────────────────────────
+
+    UnusedPermissionGrade:
+      type: string
+      enum: [Unused, Low, Medium, High]
+
+    UsageSource:
+      type: string
+      enum: [CLOUDTRAIL, ACCESS_ADVISOR, ACCESS_ANALYZER]
+    UsageSignal:
+      type: string
+      enum: [FREQUENCY, RECENCY, PRESENCE]
+    PermissionState:
+      type: string
+      enum: [USED, UNUSED]
+    MatchConfidence:
+      type: string
+      enum: [EXACT, NAME, NONE]
+    RemovalPriority:
+      type: string
+      enum: [CRITICAL_REMOVE, SCOPE_DOWN, REVIEW, KEEP]
+    RiskFinding:
+      type: object
+      properties:
+        rule: { type: string }
+        tier: { type: string }
+        severity: { type: string }
+    UsageManifest:
+      type: object
+      properties:
+        source: { $ref: "#/components/schemas/UsageSource" }
+        signalType: { $ref: "#/components/schemas/UsageSignal" }
+        asOf: { type: string, format: date-time, nullable: true }
+        gradeVer: { type: string }
+        matched: { type: array, items: { type: string } }
+        unmatched: { type: array, items: { type: string } }
+    UnusedPermission:
+      type: object
+      required: [principal, service, resource, state, grade, source, removalPriority]
+      properties:
+        principal:
+          type: string
+        service:
+          type: string
+        action:
+          type: string
+          nullable: true
+        resource:
+          type: string
+        state:
+          $ref: "#/components/schemas/PermissionState"
+        usageCount:
+          type: integer
+          nullable: true
+          description: null when the source provides no call count (Advisor/Analyzer)
+        lastUsed:
+          type: string
+          format: date-time
+          nullable: true
+        grade:
+          $ref: "#/components/schemas/UnusedPermissionGrade"
+        signalType:
+          $ref: "#/components/schemas/UsageSignal"
+        source:
+          $ref: "#/components/schemas/UsageSource"
+        matchConfidence:
+          $ref: "#/components/schemas/MatchConfidence"
+        removalPriority:
+          $ref: "#/components/schemas/RemovalPriority"
+        riskFinding:
+          allOf: [ { $ref: "#/components/schemas/RiskFinding" } ]
+          nullable: true
+        usageMatched:
+          type: boolean
+        description:
+          type: string
+
+    UnusedPermissionList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/UnusedPermission"
+        manifest:
+          allOf: [ { $ref: "#/components/schemas/UsageManifest" } ]
+          nullable: true
+
+    # ── Triage ───────────────────────────────────────────
+
+    TriageRequest:
+      type: object
+      required: [triage]
+      properties:
+        triage:
+          $ref: "#/components/schemas/TriageStatus"
+
+    TriageResponse:
+      type: object
+      required: [findingId, triage, updatedAt]
+      properties:
+        findingId:
+          type: string
+        triage:
+          $ref: "#/components/schemas/TriageStatus"
+        updatedAt:
+          type: string
+          format: date-time
+
+    # ── SSE Events ───────────────────────────────────────
+
+    SseStageEvent:
+      type: object
+      required: [stage, progress, message]
+      properties:
+        stage:
+          $ref: "#/components/schemas/AnalysisStatus"
+        progress:
+          type: number
+        message:
+          type: string
+
+    SseLogEvent:
+      type: object
+      required: [line]
+      properties:
+        line:
+          type: string
+
+    SseWarningEvent:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+
+    SseEvidenceEvent:
+      type: object
+      required: [findingId, status]
+      properties:
+        findingId:
+          type: string
+        status:
+          type: string
+          enum: [READY, FAILED]
+
+    SseDoneEvent:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [COMPLETED]
+
+    SseErrorEvent:
+      type: object
+      required: [failedStage, code, message]
+      properties:
+        failedStage:
+          $ref: "#/components/schemas/AnalysisStatus"
+        code:
+          type: string
+        message:
+          type: string
+
+    # ── Internal Report (iacsec.report/v1) ───────────────
+    # Maps to analyzer/report.py + analyzer/core/model.py
+
+    InternalTraceStep:
+      type: object
+      required: [check, passed, detail]
+      description: "Maps to model.py TraceStep"
+      properties:
+        check:
+          type: string
+        passed:
+          type: boolean
+        detail:
+          type: string
+
+    InternalFinding:
+      type: object
+      required: [id, rule, title, tier, severity, principal, resources, actions, chokepoint, reason_potential, decision_trace, evidence]
+      description: "Maps to model.py Finding + report.py serialization"
+      properties:
+        id:
+          type: string
+        rule:
+          type: string
+          description: "e.g. ADMIN-WILDCARD, PRIVESC-PASSROLE"
+        title:
+          type: string
+        tier:
+          $ref: "#/components/schemas/FindingTier"
+        severity:
+          type: string
+          enum: [critical, high, medium, low]
+          description: "Lowercase in internal schema; mapped to RiskLevel (capitalized) in API"
+        principal:
+          type: string
+          description: "Terraform address, e.g. aws_iam_role.admin"
+        resources:
+          type: array
+          items:
+            type: string
+        actions:
+          type: array
+          items:
+            type: string
+        chokepoint:
+          type: boolean
+        reason_potential:
+          type: string
+          description: "Why POTENTIAL (empty if CONFIRMED)"
+        decision_trace:
+          type: array
+          items:
+            $ref: "#/components/schemas/InternalTraceStep"
+        evidence:
+          type: object
+          description: "Populated by evidence layer; never affects judgment"
+
+    InternalGraphNode:
+      type: object
+      required: [id, kind, label]
+      description: "Maps to model.py Node"
+      properties:
+        id:
+          type: string
+        kind:
+          type: string
+          description: "principal | policy | statement | action | resource | service | boundary"
+        label:
+          type: string
+        meta:
+          type: object
+
+    InternalGraphEdge:
+      type: object
+      required: [src, dst, kind]
+      description: "Maps to model.py Edge"
+      properties:
+        src:
+          type: string
+        dst:
+          type: string
+        kind:
+          type: string
+          description: "HAS_POLICY | DECLARES | ALLOWS | ON | CAN_ASSUME | CAN_PASS_ROLE | ESCALATES_TO"
+        justification:
+          type: string
+
+    InternalReport:
+      type: object
+      required: [schema, repo, stats, ingestion_manifest, graph, findings]
+      description: "iacsec.report/v1 — output of analyzer/report.py to_dict()"
+      properties:
+        schema:
+          type: string
+          const: "iacsec.report/v1"
+        repo:
+          type: string
+        stats:
+          type: object
+          properties:
+            principals:
+              type: integer
+            findings_total:
+              type: integer
+            confirmed:
+              type: integer
+            potential:
+              type: integer
+            critical:
+              type: integer
+            high:
+              type: integer
+            chokepoints:
+              type: array
+              items:
+                type: string
+            catalog_version:
+              type: string
+        ingestion_manifest:
+          type: object
+          properties:
+            files:
+              type: array
+              items:
+                type: string
+            excluded:
+              type: array
+              items:
+                type: string
+            parse_errors:
+              type: array
+              items:
+                type: object
+                properties:
+                  file:
+                    type: string
+                  error:
+                    type: string
+            counts:
+              type: object
+        graph:
+          type: object
+          required: [nodes, edges]
+          properties:
+            nodes:
+              type: array
+              items:
+                $ref: "#/components/schemas/InternalGraphNode"
+            edges:
+              type: array
+              items:
+                $ref: "#/components/schemas/InternalGraphEdge"
+        findings:
+          type: array
+          items:
+            $ref: "#/components/schemas/InternalFinding"
+
+    # ── Error (RFC 9457) ─────────────────────────────────
+
+    FieldError:
+      type: object
+      required: [field, message]
+      properties:
+        field:
+          type: string
+        message:
+          type: string
+
+    ErrorResponse:
+      type: object
+      required: [type, title, status, code, detail, requestId]
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+        code:
+          $ref: "#/components/schemas/ErrorCode"
+        detail:
+          type: string
+        requestId:
+          type: string
+        errors:
+          type: array
+          items:
+            $ref: "#/components/schemas/FieldError"
+
+
+    # ════════════════════════════════════════════════════════
+    # 대화형 RAG v5 (ADR D-28 v5)
+    # ════════════════════════════════════════════════════════
+
+    ChatViewContext:
+      type: object
+      description: |
+        현재 화면 상태. **근거로는 쓰이지 않는다** — 화면에 보인다는 사실은
+        근거가 아니기 때문이다. 지시 대상("저 그래프", "지금 보이는 거")을
+        좁히는 데만 쓴다. 다만 `activeFilters` 가 걸려 있으면 응답이 그 범위를
+        명시해야 한다. 부분 집계를 전체처럼 말하는 것은 사실상 허위 진술이다.
+      properties:
+        route:
+          type: string
+          maxLength: 200
+          example: /analyses/ana_01/graph
+        activeView:
+          type: string
+          enum: [graph, ismsp_report, threats, evidence_card, unused, overview]
+        selectedNodeId:
+          type: string
+          maxLength: 200
+        selectedPathId:
+          type: string
+          maxLength: 200
+        visibleFindingIds:
+          type: array
+          items: { type: string }
+        visibleControlIds:
+          type: array
+          items: { type: string }
+        activeFilters:
+          type: object
+          additionalProperties:
+            type: array
+            items: { type: string }
+
+    ChatRequest:
+      type: object
+      required: [question]
+      description: |
+        ⚠ 서버는 `ValidationPipe({ whitelist: true })` 를 쓴다. DTO 에 선언되지
+        않은 필드는 **조용히 제거된다.** v1 에서 대화 이력이 서버에 도달조차
+        못 한 원인이 이것이다. 이 스키마의 필드명과 `chat.dto.ts` 의 필드명은
+        반드시 일치해야 한다.
+      properties:
+        question:
+          type: string
+          minLength: 1
+          maxLength: 2000
+          description: 사용자가 입력한 자연어 질문. 형식 제약은 없다.
+          example: "S3 버킷이 왜 위험한가요?"
+        conversationId:
+          type: string
+          format: uuid
+          description: |
+            대화 식별자. **이 값이 없으면 후속 질문이 해소되지 않는다.**
+            ("그거 어떻게 고쳐?" → 직전 턴의 대상으로 다시 쓰기)
+        focusFindingId:
+          type: string
+          maxLength: 200
+          description: 사용자가 특정 카드를 열어둔 채 물을 때의 명시적 대상.
+        level:
+          type: string
+          enum: [EASY, NORMAL, EXPERT]
+          description: |
+            읽기 수준. **표시 문장(`text`)만 바꾸며 검증에 쓰인
+            `canonicalText` 는 불변이다(G-8).** 즉 쉬운 말로 바꿔도 사실이
+            바뀌지 않는다.
+        shape:
+          type: string
+          enum: [BRIEF, STANDARD, TABLE, WALKTHROUGH, REPORT, COMPARISON]
+          description: 응답 형태 힌트. 사실 내용에는 영향을 주지 않는다.
+        viewContext:
+          $ref: "#/components/schemas/ChatViewContext"
+        stream:
+          type: boolean
+          description: true 면 진행 이벤트를 SSE 로 흘린다(`/chat/stream` 전용).
+
+    ChatSource:
+      type: object
+      required: [source, id, title, exhaustive]
+      properties:
+        source:
+          type: string
+          description: 근거 계열(E1 분석결과 · E2 제품문서 · E3 런타임 · E4 일반지식)
+          example: threats
+        id:
+          type: string
+          example: T-001
+        title:
+          type: string
+          example: S3 버킷 공개 노출
+        exhaustive:
+          type: boolean
+          description: |
+            **전수조사 결과인가.** true 인 근거만 "그런 것은 없다"는 결론을
+            뒷받침할 수 있다. top-k 검색(`search_*`)은 항상 false 이며,
+            점검하지 않은 것을 안전하다고 보고하지 않기 위한 장치다.
+
+    ChatClaim:
+      type: object
+      required: [kind, text, evidenceIds]
+      properties:
+        kind:
+          type: string
+          enum: [FACT, ABSENCE, GENERAL, META]
+        text:
+          type: string
+          description: 사용자에게 보여줄 문장. `level` 이 적용된다.
+        canonicalText:
+          type: string
+          description: 검증에 쓰인 정확한 문장. `level` 과 무관하게 동일하다(G-8).
+        evidenceIds:
+          type: array
+          items: { type: string }
+          description: |
+            근거 ID. **FACT·ABSENCE 는 비어 있을 수 없다(G0).**
+            빈 채로 도착한 문장은 응답에서 제거된다.
+        absenceType:
+          type: string
+          nullable: true
+          enum: [CONFIRMED, UNKNOWN]
+          description: |
+            CONFIRMED = 전수조사했고 없음. UNKNOWN = 이번 조사에서 확인되지
+            않음(있을 수도 있음). 둘을 섞지 않는 것이 v5 의 핵심이다.
+        level:
+          type: string
+          enum: [EASY, NORMAL, EXPERT]
+
+    ChatTrust:
+      type: object
+      required: [hr, degraded, toolCalls]
+      properties:
+        hr:
+          type: number
+          format: float
+          description: |
+            검증에서 제거된 문장 비율(hallucination rate). 결정론 경로만으로
+            만든 답변은 구조상 0 이다. 도구·코퍼스 품질의 선행 지표.
+        degraded:
+          type: integer
+          description: 0 정상 · 1 문장제거 · 2 답변강등 · 3 FALLBACK
+        toolCalls:
+          type: integer
+        citedCount:
+          type: integer
+        notes:
+          type: array
+          items: { type: string }
+
+    ChatResolution:
+      type: object
+      description: |
+        지시대명사 해소 결과. **사용자에게 노출한다** — 잘못 읽었을 때
+        즉시 교정할 수 있어야 하기 때문이다.
+      required: [question, rewritten, isFollowUp, ambiguous, resolvedReferences]
+      properties:
+        question:
+          type: string
+        rewritten:
+          type: string
+        isFollowUp:
+          type: boolean
+        ambiguous:
+          type: boolean
+        resolvedReferences:
+          type: array
+          items:
+            type: object
+            properties:
+              surface: { type: string, example: "그거" }
+              resolved: { type: string, example: "T-001" }
+
+    ChatResponse:
+      type: object
+      required: [answer, status, sources, claims, trust]
+      properties:
+        answer:
+          type: string
+          description: 검증을 통과한 문장만으로 구성된 한국어 답변.
+        status:
+          type: string
+          enum: [LLM, FALLBACK, BLOCKED]
+          description: |
+            LLM: 정상 생성 · FALLBACK: LLM 미연결·실패 시 결정론 경로로 응답 ·
+            BLOCKED: 차단 대상(자격증명·인젝션·공격절차·명백한 무관).
+
+            **v1 의 `NO_CONTEXT` 는 삭제됐다.** 근거를 찾지 못해도 분석 요약
+            (응답 사다리 L6)은 항상 반환되므로 막다른 골목이 없다.
+        sources:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChatSource"
+        claims:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChatClaim"
+        staleness:
+          allOf:
+            - $ref: "#/components/schemas/Staleness"
+          description: |
+            **이 답변의 근거가 언제 것인가.** 답변은 저장된 분석 결과만 보고
+            만들어지므로, 그 사이 레포가 바뀌었으면 답도 옛것이다. 배너가
+            결과 화면에만 있던 동안 채팅은 그 사실을 말하지 않았다.
+        blocks:
+          type: array
+          description: 표·목록 등 구조화 출력 블록.
+          items:
+            type: object
+            additionalProperties: true
+        suggestions:
+          type: array
+          description: 다음 질문 후보. **항상 비어 있지 않다** — 대화가 끊기지 않도록.
+          items: { type: string }
+        trust:
+          $ref: "#/components/schemas/ChatTrust"
+        ladder:
+          type: array
+          description: 어떤 응답 경로(L1–L7)를 밟았는지. 디버깅·감사용.
+          items: { type: string }
+        resolution:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/ChatResolution"
+        level:
+          type: string
+          enum: [EASY, NORMAL, EXPERT]
+        glossary:
+          type: array
+          description: 답변에 등장한 용어 풀이. EASY 수준에서 특히 채워진다.
+          items:
+            type: object
+            properties:
+              term: { type: string }
+              nameKo: { type: string }
+              definitionKo: { type: string }
+              easyKo: { type: string }
+        awaitingChoice:
+          type: boolean
+          description: 되물음이 필요한 상태(선택지를 제시하고 답을 기다림).
+        blocked:
+          type: object
+          nullable: true
+          description: |
+            차단 사유. **반드시 `alternativeKo` 를 함께 준다** —
+            거절로 대화가 끝나지 않게 하기 위해서다.
+          properties:
+            code:
+              type: string
+              enum: [SECRET, INJECTION, MISUSE, OFF_TOPIC]
+            reasonKo: { type: string }
+            alternativeKo: { type: string }
+        latencyMs:
+          type: integer
+
+    # ════════════════════════════════════════════════════════
+    # ISMS-P Report (F-ISMSP)
+    # ════════════════════════════════════════════════════════
+
+    # ── ISMS-P Enums ─────────────────────────────────────
+    IsmsPCoverageLevel:
+      type: string
+      description: |
+        항목의 자동화 범위(정적 매핑, 런타임 불변).
+        FULL=완전 자동 판정, PARTIAL=부분 자동(항목 전체 SATISFIED 금지),
+        REFERENCE_ONLY=참고 증적만, NONE=자동 판정 대상 아님.
+      enum: [FULL, PARTIAL, REFERENCE_ONLY, NONE]
+
+    IsmsPStatus:
+      type: string
+      description: |
+        통제항목 판정 결과(런타임). SATISFIED는 coverageLevel=FULL에서만 가능.
+      enum: [SATISFIED, NEEDS_REVIEW, INSUFFICIENT_EVIDENCE]
+
+    IsmsPInputState:
+      type: string
+      description: |
+        판정에 필요한 입력의 가용성.
+        AVAILABLE=입력 갖춰짐, MISSING=필요 입력 없어 판정 불가(fail-closed),
+        NOT_APPLICABLE=이 항목은 자동 판정 대상이 아님(NONE).
+      enum: [AVAILABLE, MISSING, NOT_APPLICABLE]
+
+    IsmsPFindingRole:
+      type: string
+      description: PRIMARY=판정 근거, REFERENCE=참고 신호.
+      enum: [PRIMARY, REFERENCE]
+
+    IsmsPExplanationSource:
+      type: string
+      description: |
+        explanationKo 생성 방식.
+        LLM=RAG가 생성, TEMPLATE=고정 템플릿으로 생성(자동 판정 대상 아닌 항목 등),
+        FALLBACK=LLM 생성 실패로 기본 문구 대체.
+      enum: [LLM, TEMPLATE, FALLBACK]
+
+    # ── ISMS-P Sub-objects ───────────────────────────────
+    IsmsPInputAssessment:
+      type: object
+      description: 판정 입력 가용성 평가.
+      required: [state, missingInputs]
+      properties:
+        state:
+          $ref: "#/components/schemas/IsmsPInputState"
+        missingInputs:
+          type: array
+          description: state=MISSING일 때 부족한 입력 목록(예 CloudTrail).
+          items:
+            type: string
+
+    IsmsPAutoScope:
+      type: object
+      description: 자동 확인분 요약(FULL/PARTIAL에서만 non-null). UI 편의 필드.
+      required: [checkedKo, detectorsUsed, resultKo]
+      properties:
+        checkedKo:
+          type: string
+          description: 자동으로 점검한 관점 설명.
+        detectorsUsed:
+          type: array
+          items:
+            type: string
+          description: 사용된 detector rule ID 목록.
+        resultKo:
+          type: string
+          description: |
+            자동 점검 결과. "위반 N건 탐지" / "위반 없음" /
+            "입력 부족으로 미실행"(state=MISSING) 중 하나.
+
+    IsmsPDecisionTraceStep:
+      type: object
+      required: [check, passed]
+      properties:
+        check:
+          type: string
+        passed:
+          type: boolean
+        detail:
+          type: string
+
+    IsmsPEvidence:
+      type: object
+      description: finding에 부착된 표준 근거(정적 KB). finding마다 다름.
+      required: [standard, sourceType]
+      properties:
+        standard:
+          type: string
+          description: 표준 매핑(예 "CIS AWS 1.16 / AWS Well-Architected SEC03").
+        technique:
+          type: string
+          nullable: true
+        sourceType:
+          type: string
+          description: 근거 출처 유형(예 static-kb).
+
+    IsmsPFinding:
+      type: object
+      description: ISMS-P 항목에 연결된 finding(role로 근거/참고 구분).
+      required: [role, id, rule, titleKo, tier, severity, principal, resources, actions, evidence]
+      properties:
+        role:
+          $ref: "#/components/schemas/IsmsPFindingRole"
+        id:
+          type: string
+        rule:
+          type: string
+          description: 엔진 detector rule ID(8종 또는 특수 식별자).
+        titleKo:
+          type: string
+        tier:
+          $ref: "#/components/schemas/FindingTier"
+        severity:
+          type: string
+        principal:
+          type: string
+          description: Terraform 주소(예 aws_iam_role.app).
+        resources:
+          type: array
+          items:
+            type: string
+        actions:
+          type: array
+          items:
+            type: string
+        decisionTrace:
+          type: array
+          description: 판정 단계 추적. REFERENCE role은 빈 배열일 수 있음.
+          items:
+            $ref: "#/components/schemas/IsmsPDecisionTraceStep"
+        evidence:
+          $ref: "#/components/schemas/IsmsPEvidence"
+
+    # ── ISMS-P Control Result ────────────────────────────
+    IsmsPControlResult:
+      type: object
+      description: |
+        ISMS-P 통제항목 1개의 판정 결과. 101개 전체가 동일 스키마(단일 스키마).
+        coverageLevel은 정적 매핑, status/relatedRiskDetected/inputAssessment는 런타임 산출.
+      required:
+        [controlId, controlNameKo, coverageLevel, status, relatedRiskDetected,
+         inputAssessment, findings, riskCount, judgmentReasonKo, manualCheckpoints,
+         requiredEvidence, explanationKo, explanationSource]
+      properties:
+        controlId:
+          type: string
+          description: ISMS-P 통제항목 번호(예 "2.5.5").
+        controlNameKo:
+          type: string
+          description: 별표7 원본 항목명.
+        coverageLevel:
+          $ref: "#/components/schemas/IsmsPCoverageLevel"
+        status:
+          $ref: "#/components/schemas/IsmsPStatus"
+        relatedRiskDetected:
+          type: boolean
+          nullable: true
+          description: |
+            위험 신호 탐지 여부. true=탐지, false=탐지했으나 없음,
+            null=탐지 자체 미수행(NONE·입력누락).
+        inputAssessment:
+          $ref: "#/components/schemas/IsmsPInputAssessment"
+        autoScope:
+          anyOf:
+            - $ref: "#/components/schemas/IsmsPAutoScope"
+            - type: "null"
+          description: FULL/PARTIAL만 non-null. 그 외 null.
+        findings:
+          type: array
+          description: 연결된 finding 목록(role로 PRIMARY/REFERENCE 구분).
+          items:
+            $ref: "#/components/schemas/IsmsPFinding"
+        riskCount:
+          type: integer
+          nullable: true
+          description: |
+            판정에 사용된 위반/위험 신호 건수(예 D27-USAGE 기반 CloudTrail 미사용 위험).
+            findings에 담기지 않는 위험(예 D27-USAGE)까지 포함한 정확한 건수의
+            단일 소스이며, autoScope.resultKo·judgmentReasonKo·explanationKo가
+            모두 이 값을 참조한다. 해당 없는 통제(D27-USAGE 미사용)는 null.
+        judgmentReasonKo:
+          type: string
+          description: 룰 기반 판정 이유(결정론, 엔진이 생성).
+        remediationKo:
+          type: string
+          nullable: true
+          description: 개선 권고. SATISFIED/NONE이면 null.
+        manualCheckpoints:
+          type: array
+          description: 담당자 확인 체크포인트(KISA 인증기준 안내서 문구).
+          items:
+            type: string
+        requiredEvidence:
+          type: array
+          description: 필요 증적 목록(KISA 인증기준 안내서 문구).
+          items:
+            type: string
+        relatedRegulations:
+          type: array
+          nullable: true
+          description: |
+            근거 법령. 배열=원문 명시, 빈 배열=원문 확인했으나 미기재,
+            null=미확인/해당없음.
+          items:
+            type: string
+        explanationKo:
+          type: string
+          nullable: true
+          description: RAG가 채우는 서술. 엔진은 null로 생성.
+        explanationSource:
+          anyOf:
+            - $ref: "#/components/schemas/IsmsPExplanationSource"
+            - type: "null"
+          description: |
+            explanationKo를 무엇으로 채웠는지. 엔진은 null로 생성하며,
+            RAG/템플릿 처리 단계에서 explanationKo와 함께 채운다.
+            explanationKo가 null이면 이 값도 null.
+
+    # ── ISMS-P Report Metadata & Envelope ────────────────
+    IsmsPReportMetadata:
+      type: object
+      description: 보고서 메타데이터(판정과 분리, 결정론 보존).
+      required: [analyzedAt, targetRepo, commitHash]
+      properties:
+        analyzedAt:
+          type: string
+          format: date-time
+        targetRepo:
+          type: string
+        commitHash:
+          type: string
+
+    IsmsPReport:
+      type: object
+      description: ISMS-P 보고서 전체(메타데이터 + 101개 통제항목 결과).
+      required: [metadata, controls]
+      properties:
+        metadata:
+          $ref: "#/components/schemas/IsmsPReportMetadata"
+        controls:
+          type: array
+          description: 101개 통제항목 결과(controlId 오름차순).
+          items:
+            $ref: "#/components/schemas/IsmsPControlResult"
+
+# ──────────────────────────────────────────────────────────
+# Paths
+# ──────────────────────────────────────────────────────────
+paths:
+
+  # ── Auth ─────────────────────────────────────────────
+
+  /v1/auth/github:
+    get:
+      operationId: authGitHub
+      summary: GitHub OAuth start
+      description: Redirect to GitHub OAuth authorization URL
+      tags: [auth]
+      security: []
+      responses:
+        "302":
+          description: Redirect to GitHub
+          headers:
+            Location:
+              schema:
+                type: string
+                format: uri
+
+  /v1/auth/github/callback:
+    get:
+      operationId: authGitHubCallback
+      summary: GitHub OAuth callback
+      description: Exchange code, create session, set httpOnly cookie, redirect to app
+      tags: [auth]
+      security: []
+      parameters:
+        - name: code
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: state
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "302":
+          description: Redirect to app /auth/return
+          headers:
+            Set-Cookie:
+              schema:
+                type: string
+                description: "sid=<opaque>; HttpOnly; Secure; SameSite=Lax; Path=/"
+            Location:
+              schema:
+                type: string
+
+  /v1/auth/github/app/install:
+    get:
+      operationId: authGitHubAppInstall
+      summary: GitHub App install start
+      description: Redirect to GitHub App installation URL
+      tags: [auth]
+      responses:
+        "302":
+          description: Redirect to GitHub App install
+
+  /v1/auth/github/app/callback:
+    get:
+      operationId: authGitHubAppCallback
+      summary: GitHub App install callback
+      description: Map installationId to user
+      tags: [auth]
+      security: []
+      parameters:
+        - name: installation_id
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        "302":
+          description: Redirect to app repo list
+
+  /v1/auth/session:
+    get:
+      operationId: getSession
+      summary: SPA bootstrap session
+      description: Returns user profile and CSRF token. No access token exposed.
+      tags: [auth]
+      responses:
+        "200":
+          description: Session info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionResponse"
+        "401":
+          description: Session invalid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /v1/auth/logout:
+    post:
+      operationId: logout
+      summary: Logout
+      description: Invalidate session, clear cookie
+      tags: [auth]
+      parameters:
+        - $ref: "#/components/parameters/CsrfToken"
+      responses:
+        "204":
+          description: Logged out
+
+  /v1/webhooks/github:
+    post:
+      operationId: githubWebhook
+      summary: GitHub App webhook receiver
+      description: "Receives push/installation_repositories events. Signature verified."
+      tags: [webhooks]
+      security: []
+      responses:
+        "200":
+          description: Accepted
+
+  # ── User ─────────────────────────────────────────────
+
+  /v1/users/me:
+    get:
+      operationId: getMe
+      summary: Get current user profile
+      tags: [users]
+      responses:
+        "200":
+          description: User profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteMe
+      summary: Delete account
+      description: Revoke connections, purge all data
+      tags: [users]
+      parameters:
+        - $ref: "#/components/parameters/CsrfToken"
+      responses:
+        "204":
+          description: Account deleted
+        "401":
+          description: Unauthenticated
+
+  # ── Repositories ─────────────────────────────────────
+
+  /v1/repositories:
+    get:
+      operationId: listRepositories
+      summary: List installed repositories
+      tags: [repositories]
+      parameters:
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [updatedAt, name]
+            default: updatedAt
+        - name: q
+          in: query
+          schema:
+            type: string
+          description: Search by repo name
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Cursor"
+      responses:
+        "200":
+          description: Repository list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RepositoryList"
+
+  /v1/repositories/{id}/branches:
+    get:
+      operationId: listBranches
+      summary: List branches for a repository
+      tags: [repositories]
+      parameters:
+        - $ref: "#/components/parameters/RepositoryId"
+      responses:
+        "200":
+          description: Branch list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BranchList"
+
+  /v1/repositories/{id}/iac-roots:
+    get:
+      operationId: listIacRoots
+      summary: Detect Terraform roots
+      description: Returns candidate roots for analysis. D-14.
+      tags: [repositories]
+      parameters:
+        - $ref: "#/components/parameters/RepositoryId"
+      responses:
+        "200":
+          description: IaC roots
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IacRootsResponse"
+
+  # ── CloudTrail ───────────────────────────────────────
+
+  /v1/repositories/{id}/cloudtrail/consent:
+    post:
+      operationId: createCloudTrailConsent
+      summary: Create CloudTrail collection consent
+      tags: [cloudtrail]
+      parameters:
+        - $ref: "#/components/parameters/RepositoryId"
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CloudTrailConsentRequest"
+      responses:
+        "201":
+          description: Consent created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CloudTrailConsentResponse"
+
+  /v1/repositories/{id}/cloudtrail/uploads:
+    post:
+      operationId: createUploadIntent
+      summary: Create upload intent (get presigned URL)
+      tags: [cloudtrail]
+      parameters:
+        - $ref: "#/components/parameters/RepositoryId"
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UploadIntentRequest"
+      responses:
+        "201":
+          description: Upload intent with presigned URL
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadIntentResponse"
+
+  /v1/repositories/{id}/cloudtrail/uploads/{uploadId}/complete:
+    post:
+      operationId: completeUpload
+      summary: Notify upload completion
+      description: Server validates and starts parsing
+      tags: [cloudtrail]
+      parameters:
+        - $ref: "#/components/parameters/RepositoryId"
+        - $ref: "#/components/parameters/UploadId"
+        - $ref: "#/components/parameters/CsrfToken"
+      responses:
+        "202":
+          description: Validation started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadDetail"
+
+  /v1/repositories/{id}/cloudtrail/uploads/{uploadId}:
+    get:
+      operationId: getUpload
+      summary: Get upload status
+      tags: [cloudtrail]
+      parameters:
+        - $ref: "#/components/parameters/RepositoryId"
+        - $ref: "#/components/parameters/UploadId"
+      responses:
+        "200":
+          description: Upload detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadDetail"
+    delete:
+      operationId: deleteUpload
+      summary: Purge upload data
+      description: Immediately destroy original and derived data
+      tags: [cloudtrail]
+      parameters:
+        - $ref: "#/components/parameters/RepositoryId"
+        - $ref: "#/components/parameters/UploadId"
+        - $ref: "#/components/parameters/CsrfToken"
+      responses:
+        "204":
+          description: Purged
+
+  # ── Analyses ─────────────────────────────────────────
+
+  /v1/analyses:
+    post:
+      operationId: createAnalysis
+      summary: Start analysis
+      description: |
+        Synchronous pre-validation (repo access, branch, root, IaC).
+        On success returns 202 with analysisId and FETCHING status.
+      tags: [analyses]
+      parameters:
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalysisRequest"
+      responses:
+        "202":
+          description: Analysis started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisCreatedResponse"
+        "403":
+          description: REPO_ACCESS_REVOKED
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: REPO_NOT_FOUND
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: ROOT_SELECTION_REQUIRED
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: BRANCH_NOT_FOUND or UNSUPPORTED_IAC
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /v1/analyses/{id}:
+    get:
+      operationId: getAnalysis
+      summary: Get analysis status and summary
+      tags: [analyses]
+      parameters:
+        - $ref: "#/components/parameters/AnalysisId"
+      responses:
+        "200":
+          description: Analysis detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalysisDetail"
+    delete:
+      operationId: cancelAnalysis
+      summary: Cancel an in-progress analysis (3.3)
+      description: |
+        진행 중인 분석을 취소한다. 실행 중 analyzer 프로세스를 중단하고
+        상태를 CANCELED로 전이한다. 이미 종료된 분석에는 멱등(현재 상태 반환).
+      tags: [analyses]
+      parameters:
+        - $ref: "#/components/parameters/AnalysisId"
+      responses:
+        "200":
+          description: Cancel result
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, status]
+                properties:
+                  id:
+                    type: string
+                  status:
+                    $ref: "#/components/schemas/AnalysisStatus"
+                  alreadyFinished:
+                    type: boolean
+
+  /v1/analyses/{id}/stream:
+    get:
+      operationId: streamAnalysis
+      summary: SSE progress stream
+      description: |
+        text/event-stream. Events: stage, log, warning, evidence, done, error.
+        Reconnect with Last-Event-ID.
+      tags: [analyses]
+      parameters:
+        - $ref: "#/components/parameters/AnalysisId"
+        - name: Last-Event-ID
+          in: header
+          schema:
+            type: string
+      responses:
+        "200":
+          description: SSE event stream
+          content:
+            text/event-stream: {}
+
+  /v1/analyses/{id}/findings:
+    get:
+      operationId: listFindings
+      summary: List findings for an analysis
+      tags: [analyses]
+      parameters:
+        - $ref: "#/components/parameters/AnalysisId"
+        - name: tier
+          in: query
+          schema:
+            $ref: "#/components/schemas/FindingTier"
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Cursor"
+      responses:
+        "200":
+          description: Finding list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FindingList"
+
+  /v1/analyses/{id}/findings/{fid}/evidence:
+    get:
+      operationId: getFindingEvidence
+      summary: Get evidence for a finding
+      description: |
+        2-plane: judgment (immediate) + evidence (incremental).
+        Always 200; degradation via status fields (Section 8.2).
+      tags: [analyses]
+      parameters:
+        - $ref: "#/components/parameters/AnalysisId"
+        - $ref: "#/components/parameters/FindingId"
+      responses:
+        "200":
+          description: Evidence with degradation status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Evidence"
+
+  /v1/analyses/{id}/graph:
+    get:
+      operationId: getGraph
+      summary: Get proof object graph
+      description: |
+        Nodes, edges with justification/decisionTrace, paths with tierBasis/verification,
+        provenance, integrityHash. D-23/D-24/D-25.
+      tags: [analyses]
+      parameters:
+        - $ref: "#/components/parameters/AnalysisId"
+      responses:
+        "200":
+          description: Graph with proof objects
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GraphResponse"
+
+  /v1/analyses/{id}/chokepoints:
+    get:
+      operationId: listChokepoints
+      summary: Highest-leverage chokepoints
+      description: Ranked by broken confirmed paths descending. D-20.
+      tags: [analyses]
+      parameters:
+        - $ref: "#/components/parameters/AnalysisId"
+      responses:
+        "200":
+          description: Chokepoint ranking
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChokepointList"
+
+  /v1/analyses/{id}/unused-permissions:
+    get:
+      operationId: listUnusedPermissions
+      summary: Unused permissions (mode-gated)
+      description: RUNTIME_ENHANCED returns data; STATIC returns 423 CAPABILITY_LOCKED.
+      tags: [analyses]
+      parameters:
+        - $ref: "#/components/parameters/AnalysisId"
+      responses:
+        "200":
+          description: Unused permissions (RUNTIME_ENHANCED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnusedPermissionList"
+        "423":
+          description: CAPABILITY_LOCKED (STATIC mode)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /v1/analyses/{id}/manifest:
+    get:
+      operationId: getManifest
+      summary: Ingestion manifest
+      description: |
+        Transparency: what files were read, skipped, why. D-14.
+        Secret values are masked.
+      tags: [analyses]
+      parameters:
+        - $ref: "#/components/parameters/AnalysisId"
+      responses:
+        "200":
+          description: Manifest
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ManifestResponse"
+
+  # ── Triage ───────────────────────────────────────────
+
+  /v1/analyses/{id}/findings/{fid}/triage:
+    patch:
+      operationId: updateTriage
+      summary: Update finding triage status
+      description: Personal status only. No code changes. No GitHub calls.
+      tags: [triage]
+      parameters:
+        - $ref: "#/components/parameters/AnalysisId"
+        - $ref: "#/components/parameters/FindingId"
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TriageRequest"
+      responses:
+        "200":
+          description: Triage updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TriageResponse"
+        "403":
+          description: VIEWER role cannot triage
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /v1/analyses/{id}/reports/isms-p:
+    get:
+      operationId: getIsmsPReport
+      summary: ISMS-P 보고서 조회
+      description: |
+        완료된 분석 결과를 ISMS-P 통제항목 축으로 재구성한 보고서를 반환한다.
+        기존 finding/evidence/usage 데이터를 정적 매핑(isms_p_2023.yaml)으로
+        재집계하며, 새 판정 엔진이 아니다. 101개 항목 전체를 포함하되
+        자동 판정은 스코프 항목(FULL/PARTIAL/REFERENCE_ONLY)에 한정된다.
+      tags: [reports]
+      parameters:
+        - $ref: "#/components/parameters/AnalysisId"
+      responses:
+        "200":
+          description: ISMS-P 보고서
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IsmsPReport"
+        "404":
+          description: 분석을 찾을 수 없음
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: 분석이 아직 완료되지 않음(보고서 생성 불가)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+
+  /v1/analyses/{id}/chat:
+    post:
+      operationId: chatWithAnalysis
+      summary: 분석 결과 기반 대화형 RAG 질의 (v5)
+      description: |
+        완료된 IaC 보안 분석 결과를 기반으로 사용자의 자연어 질문에 답변한다.
+        기존 보안 판정을 변경하거나 새로운 판정을 생성하지 않는다.
+
+        ## v5 에서 달라진 계약 (ADR D-28 v5)
+
+        1. **`NO_CONTEXT` 를 없앴다.** v1 은 검색이 실패하면 "관련 근거를 찾지
+           못했습니다"로 끝났다. v5 는 근거가 없어도 최소한 분석 요약(응답
+           사다리 L6)을 돌려주므로 막다른 골목이 없다. 차단 대상(자격증명·
+           프롬프트 인젝션·공격 절차·명백한 무관)일 때만 `BLOCKED` 가 된다.
+
+        2. **모든 문장은 근거를 인용한다.** `claims[]` 의 `FACT`·`ABSENCE` 는
+           `evidenceIds` 가 비어 있을 수 없다. 검증(G0–G9)을 통과하지 못한
+           문장은 응답에서 제거되며 그 비율이 `trust.hr` 로 보고된다.
+
+        3. **"없다"는 전수조사로만 말한다.** `sources[].exhaustive` 가 true 인
+           근거만 부재 주장(`ABSENCE`, `absenceType: CONFIRMED`)을 뒷받침할 수
+           있다. top-k 검색 결과는 "확인되지 않음"(`UNKNOWN`)까지만 말한다.
+           점검하지 않은 것을 안전하다고 보고하는 것이 보안 도구에서 가장
+           위험한 거짓이기 때문이다.
+
+        4. **`conversationId` 가 필수적으로 중요하다.** 이 값이 없으면 후속
+           질문("그거 어떻게 고쳐?")이 맥락 없는 첫 질문으로 처리된다.
+           서버의 `ValidationPipe({whitelist:true})` 는 DTO 에 선언되지 않은
+           필드를 **조용히 제거**하므로, 이 스펙의 필드명과 DTO 필드명은
+           정확히 일치해야 한다.
+      tags: [analyses]
+
+      parameters:
+        - $ref: "#/components/parameters/AnalysisId"
+        - $ref: "#/components/parameters/CsrfToken"
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatRequest"
+
+      responses:
+        "200":
+          description: 대화형 RAG 응답
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatResponse"
+
+        "400":
+          description: 질문 형식이 올바르지 않음
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+        "401":
+          description: 인증되지 않은 요청
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+        "404":
+          description: 분석을 찾을 수 없음
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+        "409":
+          description: 분석이 아직 완료되지 않아 대화형 RAG를 사용할 수 없음
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+        "502":
+          description: 워커 호출 실패(CHAT_FAILED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+        "504":
+          description: |
+            제한 시간 초과(CHAT_TIMEOUT). v1 에는 타임아웃이 없어 응답이
+            영원히 매달릴 수 있었다. v5 는 워커를 회수하고 504 를 반환한다.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+
+  /v1/analyses/{id}/chat/stream:
+    post:
+      operationId: chatWithAnalysisStream
+      summary: 대화형 RAG 질의(SSE 스트리밍)
+      description: |
+        `/chat` 과 **완전히 같은 질의**를 수행하되 진행 상황을 SSE 로 흘린다.
+        요청 본문과 최종 결과의 스키마는 `/chat` 과 동일하다.
+
+        `@Sse()` 는 GET 전용이라 질문 본문을 실을 수 없으므로 POST 로 받아
+        `text/event-stream` 을 직접 기록한다. 따라서 브라우저 `EventSource`
+        대신 `fetch` + `ReadableStream` 으로 읽어야 한다.
+
+        이벤트 순서:
+
+        | event | 의미 | payload |
+        |---|---|---|
+        | `resolved` | 지시대명사 해소 완료 | `{ rewritten, isFollowUp, resolvedReferences }` |
+        | `tool_start` | 도구 조회 시작 | `{ tool, labelKo }` |
+        | `deterministic` | 도구 결과로 확정 문장 생성 | `{ count }` |
+        | `claim` | 검증을 통과한 문장 1개 | `{ kind, text, evidenceIds }` |
+        | `done` | **최종 응답 전체** | `ChatResponse` |
+        | `error` | 실패 | `{ code, detail }` |
+
+        **`done` 하나로 응답이 완결된다.** 중간 이벤트를 전부 놓쳐도 답변은
+        온전하다 — 진행 이벤트는 표시용이며 계약의 일부가 아니다.
+      tags: [analyses]
+
+      parameters:
+        - $ref: "#/components/parameters/AnalysisId"
+        - $ref: "#/components/parameters/CsrfToken"
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatRequest"
+
+      responses:
+        "200":
+          description: SSE 스트림
+          content:
+            text/event-stream:
+              schema:
+                type: string
+                description: |
+                  `event: <name>\ndata: <json>\n\n` 프레임의 연속.
+                  마지막 `done` 프레임의 data 가 ChatResponse 이다.
+
+        "401":
+          description: 인증되지 않은 요청
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+        "404":
+          description: 분석을 찾을 수 없음
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+        "409":
+          description: 분석이 아직 완료되지 않음
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"

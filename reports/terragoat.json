@@ -1,0 +1,238 @@
+{
+  "schema": "iacsec.report/v1",
+  "repo": "terragoat",
+  "stats": {
+    "principals": 4,
+    "findings_total": 2,
+    "confirmed": 2,
+    "potential": 0,
+    "critical": 0,
+    "high": 2,
+    "chokepoints": [],
+    "catalog_version": "2026.07-pin1"
+  },
+  "ingestion_manifest": {
+    "files": [
+      "terraform\\alicloud\\bucket.tf",
+      "terraform\\alicloud\\provider.tf",
+      "terraform\\alicloud\\rds.tf",
+      "terraform\\alicloud\\trail.tf",
+      "terraform\\aws\\consts.tf",
+      "terraform\\aws\\db-app.tf",
+      "terraform\\aws\\ec2.tf",
+      "terraform\\aws\\ecr.tf",
+      "terraform\\aws\\eks.tf",
+      "terraform\\aws\\elb.tf",
+      "terraform\\aws\\es.tf",
+      "terraform\\aws\\iam.tf",
+      "terraform\\aws\\kms.tf",
+      "terraform\\aws\\lambda.tf",
+      "terraform\\aws\\neptune.tf",
+      "terraform\\aws\\providers.tf",
+      "terraform\\aws\\rds.tf",
+      "terraform\\aws\\s3.tf",
+      "terraform\\azure\\aks.tf",
+      "terraform\\azure\\app_service.tf",
+      "terraform\\azure\\application_gateway.tf",
+      "terraform\\azure\\instance.tf",
+      "terraform\\azure\\key_vault.tf",
+      "terraform\\azure\\logging.tf",
+      "terraform\\azure\\mssql.tf",
+      "terraform\\azure\\networking.tf",
+      "terraform\\azure\\policies.tf",
+      "terraform\\azure\\provider.tf",
+      "terraform\\azure\\random.tf",
+      "terraform\\azure\\resource_group.tf",
+      "terraform\\azure\\roles.tf",
+      "terraform\\azure\\security_center.tf",
+      "terraform\\azure\\sql.tf",
+      "terraform\\azure\\storage.tf",
+      "terraform\\azure\\variables.tf",
+      "terraform\\gcp\\big_data.tf",
+      "terraform\\gcp\\gcs.tf",
+      "terraform\\gcp\\gke.tf",
+      "terraform\\gcp\\instances.tf",
+      "terraform\\gcp\\networks.tf",
+      "terraform\\gcp\\provider.tf",
+      "terraform\\gcp\\variables.tf",
+      "terraform\\oracle\\bucket.tf",
+      "terraform\\oracle\\compartment.tf",
+      "terraform\\oracle\\data.tf",
+      "terraform\\oracle\\provider.tf",
+      "terraform\\oracle\\variables.tf"
+    ],
+    "excluded": [],
+    "parse_errors": [],
+    "counts": {
+      "attachment": 2,
+      "policy": 2,
+      "role": 3,
+      "user": 1
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "aws_iam_role.ec2role",
+        "kind": "principal",
+        "label": "ec2role",
+        "meta": {
+          "addr": "aws_iam_role.ec2role"
+        }
+      },
+      {
+        "id": "aws_iam_role.iam_for_eks",
+        "kind": "principal",
+        "label": "iam_for_eks",
+        "meta": {
+          "addr": "aws_iam_role.iam_for_eks"
+        }
+      },
+      {
+        "id": "aws_iam_role.iam_for_lambda",
+        "kind": "principal",
+        "label": "iam_for_lambda",
+        "meta": {
+          "addr": "aws_iam_role.iam_for_lambda"
+        }
+      },
+      {
+        "id": "aws_iam_user.user",
+        "kind": "principal",
+        "label": "user",
+        "meta": {
+          "addr": "aws_iam_user.user"
+        }
+      },
+      {
+        "id": "res:*",
+        "kind": "resource",
+        "label": "*",
+        "meta": {}
+      },
+      {
+        "id": "svc:ec2",
+        "kind": "service",
+        "label": "ec2",
+        "meta": {}
+      }
+    ],
+    "edges": [
+      {
+        "src": "aws_iam_role.ec2role",
+        "dst": "res:*",
+        "kind": "ALLOWS",
+        "justification": "SERVICE-ADMIN:CONFIRMED"
+      },
+      {
+        "src": "aws_iam_user.user",
+        "dst": "res:*",
+        "kind": "ALLOWS",
+        "justification": "SERVICE-ADMIN:CONFIRMED"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:ec2",
+        "kind": "ON",
+        "justification": "ec2"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "SERVICE-ADMIN-039ce562",
+      "rule": "SERVICE-ADMIN",
+      "title": "서비스 관리자 권한(ec2:*,s3:*)",
+      "tier": "CONFIRMED",
+      "severity": "high",
+      "principal": "aws_iam_role.ec2role",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "ec2:*",
+        "s3:*"
+      ],
+      "chokepoint": false,
+      "reason_potential": "",
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "서비스 와일드카드 액션",
+          "passed": true,
+          "detail": "ec2:*,s3:*"
+        },
+        {
+          "check": "Resource='*'",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "evidence": {
+        "standard": "AWS Well-Architected SEC03",
+        "technique": "Service-wide Admin (서비스 전체 관리자)",
+        "explain_ko": "특정 서비스 전체(iam:* 등)에 대한 관리 권한은 권한 상승·자원 조작의 발판이 됩니다.",
+        "remediation_ko": "와일드카드 액션을 구체 액션 목록으로 대체하고 리소스 ARN을 명시하세요.",
+        "refs": [],
+        "source": "static-kb"
+      }
+    },
+    {
+      "id": "SERVICE-ADMIN-162449d4",
+      "rule": "SERVICE-ADMIN",
+      "title": "서비스 관리자 권한(ec2:*,lambda:*,s3:*)",
+      "tier": "CONFIRMED",
+      "severity": "high",
+      "principal": "aws_iam_user.user",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "ec2:*",
+        "lambda:*",
+        "s3:*"
+      ],
+      "chokepoint": false,
+      "reason_potential": "",
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "서비스 와일드카드 액션",
+          "passed": true,
+          "detail": "ec2:*,lambda:*,s3:*"
+        },
+        {
+          "check": "Resource='*'",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "evidence": {
+        "standard": "AWS Well-Architected SEC03",
+        "technique": "Service-wide Admin (서비스 전체 관리자)",
+        "explain_ko": "특정 서비스 전체(iam:* 등)에 대한 관리 권한은 권한 상승·자원 조작의 발판이 됩니다.",
+        "remediation_ko": "와일드카드 액션을 구체 액션 목록으로 대체하고 리소스 ARN을 명시하세요.",
+        "refs": [],
+        "source": "static-kb"
+      }
+    }
+  ]
+}

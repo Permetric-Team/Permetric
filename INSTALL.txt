@@ -1,0 +1,20 @@
+[설치]
+1) 이 폴더의 내용을 레포 루트에 복사
+   (CLAUDE.md, .claude/, apps/*/CLAUDE.md, workers/analyzer/pyproject.toml,
+    docs/, scripts/, .github/, .pre-commit-config.yaml, .mcp.json.example)
+2) chmod +x .claude/hooks/*.sh scripts/checks/*.sh
+3) cp .claude/settings.local.json.example .claude/settings.local.json  (개인 설정)
+4) cp .mcp.json.example .mcp.json  (필요 시, 시크릿은 환경변수로)
+5) .gitignore에 .gitignore.snippet 내용 추가
+6) jq 설치 필요(훅용):  brew install jq / apt install jq
+
+[강제 계층 — 원천은 CI/pre-commit, Claude 훅은 미러 (README 4.5절)]
+7) pipx install pre-commit && pre-commit install && pre-commit install --hook-type commit-msg
+   (코드 커밋 게이트 + 커밋 메시지 컨벤션 게이트)  ※ 또는 간단히: make hooks
+8) CI: .github/workflows/ci.yml 의 guardrails 잡은 지금 즉시 동작(코드 없어도 통과).
+       analyzer·web-api·contract·sca·image-scan 잡은 실제 소스·의존성이 생기면 활성(🔬).
+9) 규칙을 바꿀 땐 scripts/checks/*.sh 만 수정 → pre-commit·CI·Claude 훅이 동시에 갱신됨.
+
+[확인]
+10) 즉시 테스트:  bash scripts/checks/check-secrets.sh   /   bash scripts/checks/check-determinism.sh
+11) Claude Code 실행 → /verify-engine 등 슬래시 명령 확인

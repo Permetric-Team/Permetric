@@ -1,0 +1,213 @@
+{
+  "total": 662,
+  "elapsedMs": 21273.5,
+  "violations": 162,
+  "byCode": {
+    "I3-딴답": 107,
+    "I4-조각증발": 55
+  },
+  "intentMissing": 62,
+  "intentMissRate": 0.0937,
+  "samples": [
+    {
+      "code": "I3-딴답",
+      "q": "어떻게 수해?",
+      "detail": "기대 ('고치시면', '조치') · 실제 질문(\"그거 어떻게 고쳐?\")이 맥락 없는 첫 질문으로 처리된다. (packages/contracts/ope"
+    },
+    {
+      "code": "I3-딴답",
+      "q": "어떻게 조해야 해?",
+      "detail": "기대 ('고치시면', '조치') · 실제 질문(\"그거 어떻게 고쳐?\")이 맥락 없는 첫 질문으로 처리된다. (packages/contracts/ope"
+    },
+    {
+      "code": "I3-딴답",
+      "q": "어떤 식으로 손봐야 하나요?",
+      "detail": "기대 ('고치시면', '조치') · 실제 analyzer/ismsp/rag.py (analyzer/ismsp/glossary.yaml)"
+    },
+    {
+      "code": "I3-딴답",
+      "q": "그럼 어떤 식으로 손봐야 하나요?",
+      "detail": "기대 ('고치시면', '조치') · 실제 analyzer/ismsp/rag.py (analyzer/ismsp/glossary.yaml)"
+    },
+    {
+      "code": "I3-딴답",
+      "q": "어떤 식으로 손봐야 하나요 좀 알려줘",
+      "detail": "기대 ('고치시면', '조치') · 실제 analyzer/ismsp/rag.py (analyzer/ismsp/glossary.yaml)"
+    },
+    {
+      "code": "I3-딴답",
+      "q": "어떤 식으로 손봐 하나요?",
+      "detail": "기대 ('고치시면', '조치') · 실제 analyzer/ismsp/rag.py (analyzer/ismsp/glossary.yaml)"
+    },
+    {
+      "code": "I3-딴답",
+      "q": "뭐부터 고야 해?",
+      "detail": "기대 ('고칠 게', '순서') · 실제 미사용·과다 권한의 회수 시급도. 정적 위험과 실사용 신호를 조인해 산출한다. (analyzer/ismsp/"
+    },
+    {
+      "code": "I3-딴답",
+      "q": "우선순위 알려줘",
+      "detail": "기대 ('고칠 게', '순서') · 실제 제일 먼저 볼 건 전체 관리자 권한(Action:* Resource:*) 예요. (심각도 critical) "
+    },
+    {
+      "code": "I3-딴답",
+      "q": "우선순위 알려주세요",
+      "detail": "기대 ('고칠 게', '순서') · 실제 제일 먼저 볼 건 전체 관리자 권한(Action:* Resource:*) 예요. (심각도 critical) "
+    },
+    {
+      "code": "I3-딴답",
+      "q": "우선순위알려줘",
+      "detail": "기대 ('고칠 게', '순서') · 실제 제일 먼저 볼 건 전체 관리자 권한(Action:* Resource:*) 예요. (심각도 critical) "
+    },
+    {
+      "code": "I3-딴답",
+      "q": "그럼 우선순위 알려줘",
+      "detail": "기대 ('고칠 게', '순서') · 실제 제일 먼저 볼 건 전체 관리자 권한(Action:* Resource:*) 예요. (심각도 critical) "
+    },
+    {
+      "code": "I3-딴답",
+      "q": "우선순위 알려줘 좀 알려줘",
+      "detail": "기대 ('고칠 게', '순서') · 실제 제일 먼저 볼 건 전체 관리자 권한(Action:* Resource:*) 예요. (심각도 critical) "
+    },
+    {
+      "code": "I3-딴답",
+      "q": "우선순위 려줘",
+      "detail": "기대 ('고칠 게', '순서') · 실제 제일 먼저 볼 건 전체 관리자 권한(Action:* Resource:*) 예요. (심각도 critical) "
+    },
+    {
+      "code": "I3-딴답",
+      "q": "작업 순서 정해줘",
+      "detail": "기대 ('고칠 게', '순서') · 실제 제일 먼저 볼 건 전체 관리자 권한(Action:* Resource:*) 예요. (심각도 critical) "
+    },
+    {
+      "code": "I3-딴답",
+      "q": "작업 순서 정해주세요",
+      "detail": "기대 ('고칠 게', '순서') · 실제 제일 먼저 볼 건 전체 관리자 권한(Action:* Resource:*) 예요. (심각도 critical) "
+    },
+    {
+      "code": "I3-딴답",
+      "q": "작업순서정해줘",
+      "detail": "기대 ('고칠 게', '순서') · 실제 제일 먼저 볼 건 전체 관리자 권한(Action:* Resource:*) 예요. (심각도 critical) "
+    },
+    {
+      "code": "I3-딴답",
+      "q": "그럼 작업 순서 정해줘",
+      "detail": "기대 ('고칠 게', '순서') · 실제 제일 먼저 볼 건 전체 관리자 권한(Action:* Resource:*) 예요. (심각도 critical) "
+    },
+    {
+      "code": "I3-딴답",
+      "q": "작업 순서 정해줘 좀 알려줘",
+      "detail": "기대 ('고칠 게', '순서') · 실제 제일 먼저 볼 건 전체 관리자 권한(Action:* Resource:*) 예요. (심각도 critical) "
+    },
+    {
+      "code": "I3-딴답",
+      "q": "작업 순서 해줘",
+      "detail": "기대 ('고칠 게', '순서') · 실제 제일 먼저 볼 건 전체 관리자 권한(Action:* Resource:*) 예요. (심각도 critical) "
+    },
+    {
+      "code": "I3-딴답",
+      "q": "목 줘",
+      "detail": "기대 ('1.', '2.') · 실제 지금 분석에서 문제 7건이 나왔어요. (critical 6건 · high 1건)"
+    },
+    {
+      "code": "I3-딴답",
+      "q": "다 보줘",
+      "detail": "기대 ('1.', '2.') · 실제 지금 분석에서 문제 7건이 나왔어요. (critical 6건 · high 1건)"
+    },
+    {
+      "code": "I3-딴답",
+      "q": "항목 다 알줘",
+      "detail": "기대 ('1.', '2.') · 실제 ISMS-P 인증기준 개요 항목이에요."
+    },
+    {
+      "code": "I3-딴답",
+      "q": "왜 위해?",
+      "detail": "기대 ('이런 게 문제예요',) · 실제 \"\"\"위반/위험 신호 건수. (analyzer/ismsp/rag.py)"
+    },
+    {
+      "code": "I3-딴답",
+      "q": "이거 왜 문야?",
+      "detail": "기대 ('이런 게 문제예요',) · 실제 지금 분석에서 문제 7건이 나왔어요. (critical 6건 · high 1건)"
+    },
+    {
+      "code": "I3-딴답",
+      "q": "설명줘",
+      "detail": "기대 ('이런 게 문제예요',) · 실제 \"\"\"증거/설명 계층 — 판정 결과에 표준 근거·한국어 설명·읽기전용 권장을 부착. (analyzer/evi"
+    },
+    {
+      "code": "I3-딴답",
+      "q": "PRIVESC-POLICY 왜 심해?",
+      "detail": "기대 ('이런 게 문제예요',) · 실제 PRIVESC-POLICY 정책 조작 자기-권한상승 항목이에요."
+    },
+    {
+      "code": "I3-딴답",
+      "q": "위험한 이가 뭐야?",
+      "detail": "기대 ('이런 게 문제예요',) · 실제 용어 사전 — **선택 자산**(ADR D-28 v5 §3.5) (analyzer/ismsp/glossary"
+    },
+    {
+      "code": "I3-딴답",
+      "q": "이거 아?",
+      "detail": "기대 ('확인해보니',) · 실제 \"\"\"단일 항목 → explanationKo. 확정안 D-1~D-6 분기.\"\"\" (analyzer/ismsp"
+    },
+    {
+      "code": "I3-딴답",
+      "q": "진짜 위반 아?",
+      "detail": "기대 ('확인해보니',) · 실제 \"\"\"단일 항목 → explanationKo. 확정안 D-1~D-6 분기.\"\"\" (analyzer/ismsp"
+    },
+    {
+      "code": "I3-딴답",
+      "q": "aws_iam_role.worker 라는 가?",
+      "detail": "기대 ('확인해보니',) · 실제 worker 항목이에요."
+    },
+    {
+      "code": "I3-딴답",
+      "q": "위치가 어야?",
+      "detail": "기대 ('에 있어요', '안 담겨 있어요') · 실제 화면 읽는 법 — **선택 자산**(ADR D-28 v5 §3.5, v4 §4.4) (analyzer/ism"
+    },
+    {
+      "code": "I3-딴답",
+      "q": "소스 위치 알려주세요",
+      "detail": "기대 ('에 있어요', '안 담겨 있어요') · 실제 전체 관리자 권한(Action:* Resource:*) 항목이에요."
+    },
+    {
+      "code": "I3-딴답",
+      "q": "규칙별로  건이야?",
+      "detail": "기대 ('건', '문제', '규칙별로', '판정 등급별로') · 실제 \"\"\"규칙별 전제를 부여 인벤토리에서 독립 재도출. 반환 (충족여부|None, 근거).\"\"\" (analyze"
+    },
+    {
+      "code": "I3-딴답",
+      "q": "판정 등급별로 나줘",
+      "detail": "기대 ('건', '문제', '규칙별로', '판정 등급별로') · 실제 AssumeRole로 관리자 역할 도달(worker) 항목이에요."
+    },
+    {
+      "code": "I3-딴답",
+      "q": "어디까지 검사한 거야?",
+      "detail": "기대 ('모드로 봤고', 'ISMS-P') · 실제 권한 경로에 지점 8개, 연결 10개가 있어요. 먼저 막을 곳은 aws_iam_role.god_mode, a"
+    },
+    {
+      "code": "I3-딴답",
+      "q": "어디까지검사한거야?",
+      "detail": "기대 ('모드로 봤고', 'ISMS-P') · 실제 권한 경로에 지점 8개, 연결 10개가 있어요. 먼저 막을 곳은 aws_iam_role.god_mode, a"
+    },
+    {
+      "code": "I3-딴답",
+      "q": "그럼 어디까지 검사한 거야?",
+      "detail": "기대 ('모드로 봤고', 'ISMS-P') · 실제 권한 경로에 지점 8개, 연결 10개가 있어요. 먼저 막을 곳은 aws_iam_role.god_mode, a"
+    },
+    {
+      "code": "I3-딴답",
+      "q": "어디까지 검사한 거야 좀 알려줘",
+      "detail": "기대 ('모드로 봤고', 'ISMS-P') · 실제 권한 경로에 지점 8개, 연결 10개가 있어요. 먼저 막을 곳은 aws_iam_role.god_mode, a"
+    },
+    {
+      "code": "I3-딴답",
+      "q": "어디까지 검사한 야?",
+      "detail": "기대 ('모드로 봤고', 'ISMS-P') · 실제 권한 경로에 지점 8개, 연결 10개가 있어요. 먼저 막을 곳은 aws_iam_role.god_mode, a"
+    },
+    {
+      "code": "I3-딴답",
+      "q": "뭘 할  있어?",
+      "detail": "기대 ('물어보실 수 있어요', '못 해요') · 실제 CRED-THEFT 자격증명 생성·탈취 항목이에요."
+    }
+  ]
+}

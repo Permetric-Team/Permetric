@@ -1,0 +1,376 @@
+{
+  "schema": "iacsec.report/v1",
+  "repo": "repo12-groups-inline",
+  "stats": {
+    "principals": 3,
+    "findings_total": 3,
+    "confirmed": 3,
+    "potential": 0,
+    "critical": 2,
+    "high": 1,
+    "chokepoints": [
+      "aws_iam_group.admins",
+      "aws_iam_user.dev"
+    ],
+    "catalog_version": "2026.07-pin1"
+  },
+  "ingestion_manifest": {
+    "detectedRoots": [
+      "."
+    ],
+    "analyzedRoot": ".",
+    "filesRead": [
+      {
+        "path": "main.tf",
+        "type": "tf",
+        "bytes": 727
+      }
+    ],
+    "filesSkipped": [],
+    "unresolvedRefs": 0,
+    "secretsFlagged": [],
+    "unsupportedDetected": [],
+    "counts": {
+      "attachment": 2,
+      "group": 1,
+      "membership": 1,
+      "policy": 2,
+      "role": 1,
+      "user": 1
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "aws_iam_group.admins",
+        "kind": "principal",
+        "label": "admins",
+        "meta": {
+          "addr": "aws_iam_group.admins"
+        }
+      },
+      {
+        "id": "aws_iam_role.worker",
+        "kind": "principal",
+        "label": "worker",
+        "meta": {
+          "addr": "aws_iam_role.worker"
+        }
+      },
+      {
+        "id": "aws_iam_user.dev",
+        "kind": "principal",
+        "label": "dev",
+        "meta": {
+          "addr": "aws_iam_user.dev"
+        }
+      },
+      {
+        "id": "res:*",
+        "kind": "resource",
+        "label": "*",
+        "meta": {}
+      },
+      {
+        "id": "svc:*",
+        "kind": "service",
+        "label": "*",
+        "meta": {}
+      },
+      {
+        "id": "svc:iam",
+        "kind": "service",
+        "label": "iam",
+        "meta": {}
+      }
+    ],
+    "edges": [
+      {
+        "src": "aws_iam_group.admins",
+        "dst": "res:*",
+        "kind": "ESCALATES_TO",
+        "justification": "ADMIN-WILDCARD:CONFIRMED"
+      },
+      {
+        "src": "aws_iam_role.worker",
+        "dst": "res:*",
+        "kind": "ALLOWS",
+        "justification": "SERVICE-ADMIN:CONFIRMED"
+      },
+      {
+        "src": "aws_iam_user.dev",
+        "dst": "res:*",
+        "kind": "ESCALATES_TO",
+        "justification": "ADMIN-WILDCARD:CONFIRMED"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:*",
+        "kind": "ON",
+        "justification": "*"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:iam",
+        "kind": "ON",
+        "justification": "iam"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "ADMIN-WILDCARD-1130f31f",
+      "rule": "ADMIN-WILDCARD",
+      "title": "전체 관리자 권한(Action:* Resource:*)",
+      "tier": "CONFIRMED",
+      "severity": "critical",
+      "principal": "aws_iam_group.admins",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "*"
+      ],
+      "chokepoint": true,
+      "reason_potential": "",
+      "source_file": "main.tf",
+      "source_line": 3,
+      "source_snippet": [
+        {
+          "line": 3,
+          "text": "resource \"aws_iam_group\" \"admins\" { name = \"admins\" }"
+        },
+        {
+          "line": 4,
+          "text": "resource \"aws_iam_group_policy_attachment\" \"ga\" {"
+        },
+        {
+          "line": 5,
+          "text": "  group      = aws_iam_group.admins.name"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": "Sid=-"
+        },
+        {
+          "check": "Action에 '*' 포함",
+          "passed": true,
+          "detail": "전체 액션 허용"
+        },
+        {
+          "check": "Resource='*'",
+          "passed": true,
+          "detail": "전체 리소스"
+        },
+        {
+          "check": "Deny/Boundary로 축소되는가",
+          "passed": true,
+          "detail": "축소 없음"
+        }
+      ],
+      "evidence": {
+        "standard": "CIS AWS 1.16 / AWS Well-Architected SEC03",
+        "technique": "Excessive Privilege (전체 관리자)",
+        "explain_ko": "이 주체는 Action:* / Resource:* 를 부여받아 계정의 모든 리소스를 제어할 수 있습니다. 최소 권한 원칙에 정면으로 위배됩니다.",
+        "remediation_ko": "권한을 실제 필요한 액션·리소스로 축소하고, 관리 작업은 별도 승인 경계(Permissions Boundary)로 제한하세요.",
+        "suggested_fix": "# 와일드카드(*) 대신 실제 필요한 액션·리소스만 허용\nstatement {\n  effect    = \"Allow\"\n  actions   = [\"s3:GetObject\", \"s3:PutObject\"]   # 예시 — 실제 사용 액션으로 교체\n  resources = [\"arn:aws:s3:::my-bucket/*\"]        # 특정 ARN으로 제한\n}",
+        "refs": [
+          "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+        ],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "Action:* · Resource:*"
+      }
+    },
+    {
+      "id": "ADMIN-WILDCARD-0ef79a6f",
+      "rule": "ADMIN-WILDCARD",
+      "title": "전체 관리자 권한(Action:* Resource:*)",
+      "tier": "CONFIRMED",
+      "severity": "critical",
+      "principal": "aws_iam_user.dev",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "*"
+      ],
+      "chokepoint": true,
+      "reason_potential": "",
+      "source_file": "main.tf",
+      "source_line": 2,
+      "source_snippet": [
+        {
+          "line": 2,
+          "text": "resource \"aws_iam_user\" \"dev\" { name = \"dev\" }"
+        },
+        {
+          "line": 3,
+          "text": "resource \"aws_iam_group\" \"admins\" { name = \"admins\" }"
+        },
+        {
+          "line": 4,
+          "text": "resource \"aws_iam_group_policy_attachment\" \"ga\" {"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": "Sid=-"
+        },
+        {
+          "check": "Action에 '*' 포함",
+          "passed": true,
+          "detail": "전체 액션 허용"
+        },
+        {
+          "check": "Resource='*'",
+          "passed": true,
+          "detail": "전체 리소스"
+        },
+        {
+          "check": "Deny/Boundary로 축소되는가",
+          "passed": true,
+          "detail": "축소 없음"
+        }
+      ],
+      "evidence": {
+        "standard": "CIS AWS 1.16 / AWS Well-Architected SEC03",
+        "technique": "Excessive Privilege (전체 관리자)",
+        "explain_ko": "이 주체는 Action:* / Resource:* 를 부여받아 계정의 모든 리소스를 제어할 수 있습니다. 최소 권한 원칙에 정면으로 위배됩니다.",
+        "remediation_ko": "권한을 실제 필요한 액션·리소스로 축소하고, 관리 작업은 별도 승인 경계(Permissions Boundary)로 제한하세요.",
+        "suggested_fix": "# 와일드카드(*) 대신 실제 필요한 액션·리소스만 허용\nstatement {\n  effect    = \"Allow\"\n  actions   = [\"s3:GetObject\", \"s3:PutObject\"]   # 예시 — 실제 사용 액션으로 교체\n  resources = [\"arn:aws:s3:::my-bucket/*\"]        # 특정 ARN으로 제한\n}",
+        "refs": [
+          "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+        ],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "Action:* · Resource:*"
+      }
+    },
+    {
+      "id": "SERVICE-ADMIN-039d57a7",
+      "rule": "SERVICE-ADMIN",
+      "title": "서비스 관리자 권한(iam:*)",
+      "tier": "CONFIRMED",
+      "severity": "high",
+      "principal": "aws_iam_role.worker",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "iam:*"
+      ],
+      "chokepoint": false,
+      "reason_potential": "",
+      "source_file": "main.tf",
+      "source_line": 13,
+      "source_snippet": [
+        {
+          "line": 13,
+          "text": "resource \"aws_iam_role\" \"worker\" {"
+        },
+        {
+          "line": 14,
+          "text": "  name = \"worker\""
+        },
+        {
+          "line": 15,
+          "text": "  assume_role_policy = <<TRUST"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "서비스 와일드카드 액션",
+          "passed": true,
+          "detail": "iam:*"
+        },
+        {
+          "check": "Resource='*'",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "evidence": {
+        "standard": "AWS Well-Architected SEC03",
+        "technique": "Service-wide Admin (서비스 전체 관리자)",
+        "explain_ko": "특정 서비스 전체(iam:* 등)에 대한 관리 권한은 권한 상승·자원 조작의 발판이 됩니다.",
+        "remediation_ko": "와일드카드 액션을 구체 액션 목록으로 대체하고 리소스 ARN을 명시하세요.",
+        "suggested_fix": "# iam:* 같은 서비스 전체 와일드카드를 구체 액션으로 대체\nactions = [\n  \"iam:GetRole\", \"iam:ListRolePolicies\"   # 예시 — 필요한 읽기 액션만\n]\n# 쓰기·정책변경 액션은 별도 관리자 역할로 분리",
+        "refs": [],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "서비스 관리자 액션 ['iam:*']"
+      }
+    }
+  ],
+  "verification_summary": {
+    "method": "CROSS_CHECK",
+    "verified": 3,
+    "disagreements": 0,
+    "unverified": 0,
+    "z3": false
+  },
+  "inventory": {
+    "aws_iam_group.admins": {
+      "roleName": "",
+      "services": [],
+      "allServices": true,
+      "actions": [
+        "*"
+      ],
+      "resources": [
+        "*"
+      ]
+    },
+    "aws_iam_role.worker": {
+      "roleName": "worker",
+      "services": [
+        "iam"
+      ],
+      "allServices": false,
+      "actions": [
+        "iam:*"
+      ],
+      "resources": [
+        "*"
+      ]
+    },
+    "aws_iam_user.dev": {
+      "roleName": "dev",
+      "services": [],
+      "allServices": true,
+      "actions": [
+        "*"
+      ],
+      "resources": [
+        "*"
+      ]
+    }
+  },
+  "unused_permissions": [],
+  "usage_manifest": null
+}

@@ -1,0 +1,190 @@
+{
+  "schema": "iacsec.report/v1",
+  "repo": "terraform-aws-secure-baseline",
+  "stats": {
+    "principals": 9,
+    "findings_total": 0,
+    "confirmed": 0,
+    "potential": 0,
+    "critical": 0,
+    "high": 0,
+    "chokepoints": [],
+    "catalog_version": "2026.07-pin1"
+  },
+  "ingestion_manifest": {
+    "files": [
+      "analyzer_baselines.tf",
+      "bucket.tf",
+      "config_baselines.tf",
+      "ebs_baselines.tf",
+      "examples\\external-bucket\\bucket.tf",
+      "examples\\external-bucket\\main.tf",
+      "examples\\external-bucket\\outputs.tf",
+      "examples\\external-bucket\\regions.tf",
+      "examples\\external-bucket\\variables.tf",
+      "examples\\organization\\master\\main.tf",
+      "examples\\organization\\master\\outputs.tf",
+      "examples\\organization\\master\\regions.tf",
+      "examples\\organization\\master\\variables.tf",
+      "examples\\organization\\member\\main.tf",
+      "examples\\organization\\member\\outputs.tf",
+      "examples\\organization\\member\\regions.tf",
+      "examples\\organization\\member\\variables.tf",
+      "examples\\select-region\\main.tf",
+      "examples\\select-region\\outputs.tf",
+      "examples\\select-region\\regions.tf",
+      "examples\\select-region\\variables.tf",
+      "examples\\simple\\main.tf",
+      "examples\\simple\\outputs.tf",
+      "examples\\simple\\regions.tf",
+      "examples\\simple\\variables.tf",
+      "guardduty_baselines.tf",
+      "main.tf",
+      "migrations.tf",
+      "modules\\alarm-baseline\\main.tf",
+      "modules\\alarm-baseline\\migrations.tf",
+      "modules\\alarm-baseline\\outputs.tf",
+      "modules\\alarm-baseline\\variables.tf",
+      "modules\\alarm-baseline\\versions.tf",
+      "modules\\analyzer-baseline\\main.tf",
+      "modules\\analyzer-baseline\\migrations.tf",
+      "modules\\analyzer-baseline\\outputs.tf",
+      "modules\\analyzer-baseline\\variables.tf",
+      "modules\\analyzer-baseline\\versions.tf",
+      "modules\\cloudtrail-baseline\\main.tf",
+      "modules\\cloudtrail-baseline\\migrations.tf",
+      "modules\\cloudtrail-baseline\\outputs.tf",
+      "modules\\cloudtrail-baseline\\variables.tf",
+      "modules\\cloudtrail-baseline\\versions.tf",
+      "modules\\config-baseline\\main.tf",
+      "modules\\config-baseline\\migrations.tf",
+      "modules\\config-baseline\\outputs.tf",
+      "modules\\config-baseline\\variables.tf",
+      "modules\\config-baseline\\versions.tf",
+      "modules\\ebs-baseline\\main.tf",
+      "modules\\ebs-baseline\\migrations.tf",
+      "modules\\ebs-baseline\\outputs.tf",
+      "modules\\ebs-baseline\\variables.tf",
+      "modules\\ebs-baseline\\versions.tf",
+      "modules\\guardduty-baseline\\main.tf",
+      "modules\\guardduty-baseline\\migrations.tf",
+      "modules\\guardduty-baseline\\outputs.tf",
+      "modules\\guardduty-baseline\\variables.tf",
+      "modules\\guardduty-baseline\\versions.tf",
+      "modules\\iam-baseline\\main.tf",
+      "modules\\iam-baseline\\outputs.tf",
+      "modules\\iam-baseline\\variables.tf",
+      "modules\\iam-baseline\\versions.tf",
+      "modules\\s3-baseline\\main.tf",
+      "modules\\s3-baseline\\outputs.tf",
+      "modules\\s3-baseline\\variables.tf",
+      "modules\\s3-baseline\\versions.tf",
+      "modules\\secure-bucket\\main.tf",
+      "modules\\secure-bucket\\migrations.tf",
+      "modules\\secure-bucket\\outputs.tf",
+      "modules\\secure-bucket\\variables.tf",
+      "modules\\secure-bucket\\versions.tf",
+      "modules\\securityhub-baseline\\main.tf",
+      "modules\\securityhub-baseline\\migrations.tf",
+      "modules\\securityhub-baseline\\outputs.tf",
+      "modules\\securityhub-baseline\\variables.tf",
+      "modules\\securityhub-baseline\\versions.tf",
+      "modules\\vpc-baseline\\main.tf",
+      "modules\\vpc-baseline\\migrations.tf",
+      "modules\\vpc-baseline\\outputs.tf",
+      "modules\\vpc-baseline\\variables.tf",
+      "modules\\vpc-baseline\\versions.tf",
+      "outputs.tf",
+      "securityhub_baselines.tf",
+      "variables.tf",
+      "vpc_baselines.tf"
+    ],
+    "excluded": [],
+    "parse_errors": [],
+    "counts": {
+      "attachment": 3,
+      "policy": 3,
+      "role": 5,
+      "s3_bucket_policy": 3,
+      "user": 5
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "aws_iam_role.cloudwatch_delivery",
+        "kind": "principal",
+        "label": "cloudwatch_delivery",
+        "meta": {
+          "addr": "aws_iam_role.cloudwatch_delivery"
+        }
+      },
+      {
+        "id": "aws_iam_role.cloudwatch_delivery[0]",
+        "kind": "principal",
+        "label": "cloudwatch_delivery[0]",
+        "meta": {
+          "addr": "aws_iam_role.cloudwatch_delivery[0]"
+        }
+      },
+      {
+        "id": "aws_iam_role.config_organization",
+        "kind": "principal",
+        "label": "config_organization",
+        "meta": {
+          "addr": "aws_iam_role.config_organization"
+        }
+      },
+      {
+        "id": "aws_iam_role.flow_logs_publisher",
+        "kind": "principal",
+        "label": "flow_logs_publisher",
+        "meta": {
+          "addr": "aws_iam_role.flow_logs_publisher"
+        }
+      },
+      {
+        "id": "aws_iam_role.flow_logs_publisher[0]",
+        "kind": "principal",
+        "label": "flow_logs_publisher[0]",
+        "meta": {
+          "addr": "aws_iam_role.flow_logs_publisher[0]"
+        }
+      },
+      {
+        "id": "aws_iam_role.recorder",
+        "kind": "principal",
+        "label": "recorder",
+        "meta": {
+          "addr": "aws_iam_role.recorder"
+        }
+      },
+      {
+        "id": "aws_iam_role.support",
+        "kind": "principal",
+        "label": "support",
+        "meta": {
+          "addr": "aws_iam_role.support"
+        }
+      },
+      {
+        "id": "aws_iam_user.admin",
+        "kind": "principal",
+        "label": "admin",
+        "meta": {
+          "addr": "aws_iam_user.admin"
+        }
+      },
+      {
+        "id": "one(aws_iam_role.recorder[*].id)",
+        "kind": "principal",
+        "label": "id)",
+        "meta": {
+          "addr": "one(aws_iam_role.recorder[*].id)"
+        }
+      }
+    ],
+    "edges": []
+  },
+  "findings": []
+}

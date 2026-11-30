@@ -1,0 +1,264 @@
+[
+  {
+    "case": "01-read-only",
+    "rule": null,
+    "actor": "aws_iam_role.actor",
+    "expected": [],
+    "expected_verification": null,
+    "terraform": "resource \"aws_iam_role\" \"actor\" {\n name = \"actor\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"actor\" {\n role = aws_iam_role.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"s3:GetObject\", \"Resource\": \"arn:aws:s3:::example/*\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "02-admin",
+    "rule": "ADMIN-WILDCARD",
+    "actor": "aws_iam_role.actor",
+    "expected": [
+      "CONFIRMED"
+    ],
+    "expected_verification": "VERIFIED",
+    "terraform": "resource \"aws_iam_role\" \"actor\" {\n name = \"actor\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"actor\" {\n role = aws_iam_role.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"*\", \"Resource\": \"*\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "03-admin-condition",
+    "rule": "ADMIN-WILDCARD",
+    "actor": "aws_iam_role.actor",
+    "expected": [
+      "POTENTIAL"
+    ],
+    "expected_verification": null,
+    "terraform": "resource \"aws_iam_role\" \"actor\" {\n name = \"actor\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"actor\" {\n role = aws_iam_role.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"*\", \"Resource\": \"*\", \"Condition\": {\"Bool\": {\"aws:MultiFactorAuthPresent\": \"true\"}}}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "04-admin-deny",
+    "rule": "ADMIN-WILDCARD",
+    "actor": "aws_iam_role.actor",
+    "expected": [
+      "POTENTIAL"
+    ],
+    "expected_verification": null,
+    "terraform": "resource \"aws_iam_role\" \"actor\" {\n name = \"actor\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"actor\" {\n role = aws_iam_role.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"*\", \"Resource\": \"*\"}, {\"Effect\": \"Deny\", \"Action\": \"*\", \"Resource\": \"*\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "05-credentials-self",
+    "rule": "CRED-THEFT",
+    "actor": "aws_iam_user.actor",
+    "expected": [],
+    "expected_verification": null,
+    "terraform": "resource \"aws_iam_user\" \"actor\" {\n name = \"actor\"\n}\nresource \"aws_iam_user_policy\" \"actor\" {\n user = aws_iam_user.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"iam:CreateAccessKey\", \"Resource\": \"arn:aws:iam::*:user/$${aws:username}\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "06-credentials-other-suffix",
+    "rule": "CRED-THEFT",
+    "actor": "aws_iam_user.actor",
+    "expected": [
+      "CONFIRMED"
+    ],
+    "expected_verification": null,
+    "terraform": "resource \"aws_iam_user\" \"actor\" {\n name = \"actor\"\n}\nresource \"aws_iam_user_policy\" \"actor\" {\n user = aws_iam_user.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"iam:CreateAccessKey\", \"Resource\": \"arn:aws:iam::*:user/$${aws:username}-admin\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "07-credentials-other-prefix",
+    "rule": "CRED-THEFT",
+    "actor": "aws_iam_user.actor",
+    "expected": [
+      "CONFIRMED"
+    ],
+    "expected_verification": null,
+    "terraform": "resource \"aws_iam_user\" \"actor\" {\n name = \"actor\"\n}\nresource \"aws_iam_user_policy\" \"actor\" {\n user = aws_iam_user.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"iam:CreateAccessKey\", \"Resource\": \"arn:aws:iam::*:user/admin-$${aws:username}\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "08-credentials-name-wildcard",
+    "rule": "CRED-THEFT",
+    "actor": "aws_iam_user.actor",
+    "expected": [
+      "CONFIRMED"
+    ],
+    "expected_verification": null,
+    "terraform": "resource \"aws_iam_user\" \"actor\" {\n name = \"actor\"\n}\nresource \"aws_iam_user_policy\" \"actor\" {\n user = aws_iam_user.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"iam:CreateAccessKey\", \"Resource\": \"arn:aws:iam::*:user/$${aws:username}*\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "09-credentials-case",
+    "rule": "CRED-THEFT",
+    "actor": "aws_iam_user.actor",
+    "expected": [
+      "CONFIRMED"
+    ],
+    "expected_verification": "VERIFIED",
+    "terraform": "resource \"aws_iam_user\" \"actor\" {\n name = \"actor\"\n}\nresource \"aws_iam_user_policy\" \"actor\" {\n user = aws_iam_user.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"IAM:CREATEACCESSKEY\", \"Resource\": \"*\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "10-credentials-action-pattern",
+    "rule": "CRED-THEFT",
+    "actor": "aws_iam_user.actor",
+    "expected": [
+      "CONFIRMED"
+    ],
+    "expected_verification": "VERIFIED",
+    "terraform": "resource \"aws_iam_user\" \"actor\" {\n name = \"actor\"\n}\nresource \"aws_iam_user_policy\" \"actor\" {\n user = aws_iam_user.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"iam:Create*\", \"Resource\": \"*\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "11-passrole-service-trusted",
+    "rule": "PRIVESC-PASSROLE",
+    "actor": "aws_iam_role.actor",
+    "expected": [
+      "CONFIRMED"
+    ],
+    "expected_verification": null,
+    "terraform": "resource \"aws_iam_role\" \"target\" {\n name = \"target\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"lambda.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"target\" {\n role = aws_iam_role.target.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"s3:*\", \"Resource\": \"*\"}]}\nPOLICY\n}\nresource \"aws_iam_role\" \"actor\" {\n name = \"actor\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"actor\" {\n role = aws_iam_role.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"iam:PassRole\", \"Resource\": \"${aws_iam_role.target.arn}\"}, {\"Effect\": \"Allow\", \"Action\": \"lambda:CreateFunction\", \"Resource\": \"*\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "12-passrole-wrong-service",
+    "rule": "PRIVESC-PASSROLE",
+    "actor": "aws_iam_role.actor",
+    "expected": [],
+    "expected_verification": null,
+    "terraform": "resource \"aws_iam_role\" \"target\" {\n name = \"target\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"target\" {\n role = aws_iam_role.target.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"s3:*\", \"Resource\": \"*\"}]}\nPOLICY\n}\nresource \"aws_iam_role\" \"actor\" {\n name = \"actor\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"actor\" {\n role = aws_iam_role.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"iam:PassRole\", \"Resource\": \"${aws_iam_role.target.arn}\"}, {\"Effect\": \"Allow\", \"Action\": \"lambda:CreateFunction\", \"Resource\": \"*\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "13-passrole-only",
+    "rule": "PRIVESC-PASSROLE",
+    "actor": "aws_iam_role.actor",
+    "expected": [],
+    "expected_verification": null,
+    "terraform": "resource \"aws_iam_role\" \"actor\" {\n name = \"actor\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"actor\" {\n role = aws_iam_role.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"iam:PassRole\", \"Resource\": \"*\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "14-passrole-invoke-only",
+    "rule": "PRIVESC-PASSROLE",
+    "actor": "aws_iam_role.actor",
+    "expected": [],
+    "expected_verification": null,
+    "terraform": "resource \"aws_iam_role\" \"actor\" {\n name = \"actor\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"actor\" {\n role = aws_iam_role.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": [\"iam:PassRole\", \"lambda:InvokeFunction\"], \"Resource\": \"*\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "15-passrole-empty-target",
+    "rule": "PRIVESC-PASSROLE",
+    "actor": "aws_iam_role.actor",
+    "expected": [],
+    "expected_verification": null,
+    "terraform": "resource \"aws_iam_role\" \"target\" {\n name = \"target\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"lambda.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role\" \"actor\" {\n name = \"actor\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"actor\" {\n role = aws_iam_role.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"iam:PassRole\", \"Resource\": \"${aws_iam_role.target.arn}\"}, {\"Effect\": \"Allow\", \"Action\": \"lambda:CreateFunction\", \"Resource\": \"*\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "16-assume-explicit-reference",
+    "rule": "REACH-ASSUME-ADMIN",
+    "actor": "aws_iam_role.actor",
+    "expected": [
+      "CONFIRMED"
+    ],
+    "expected_verification": null,
+    "terraform": "resource \"aws_iam_role\" \"target\" {\n name = \"target\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"AWS\": \"${aws_iam_role.actor.arn}\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"target\" {\n role = aws_iam_role.target.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"*\", \"Resource\": \"*\"}]}\nPOLICY\n}\nresource \"aws_iam_role\" \"actor\" {\n name = \"actor\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"actor\" {\n role = aws_iam_role.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Resource\": \"${aws_iam_role.target.arn}\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "17-assume-service-only",
+    "rule": "REACH-ASSUME-ADMIN",
+    "actor": "aws_iam_role.actor",
+    "expected": [],
+    "expected_verification": null,
+    "terraform": "resource \"aws_iam_role\" \"target\" {\n name = \"target\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"target\" {\n role = aws_iam_role.target.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"*\", \"Resource\": \"*\"}]}\nPOLICY\n}\nresource \"aws_iam_role\" \"actor\" {\n name = \"actor\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"actor\" {\n role = aws_iam_role.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Resource\": \"${aws_iam_role.target.arn}\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "18-assume-conditioned",
+    "rule": "REACH-ASSUME-ADMIN",
+    "actor": "aws_iam_role.actor",
+    "expected": [
+      "POTENTIAL"
+    ],
+    "expected_verification": null,
+    "terraform": "resource \"aws_iam_role\" \"target\" {\n name = \"target\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"AWS\": \"${aws_iam_role.actor.arn}\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"target\" {\n role = aws_iam_role.target.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"*\", \"Resource\": \"*\"}]}\nPOLICY\n}\nresource \"aws_iam_role\" \"actor\" {\n name = \"actor\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"actor\" {\n role = aws_iam_role.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Resource\": \"${aws_iam_role.target.arn}\", \"Condition\": {\"Bool\": {\"aws:MultiFactorAuthPresent\": \"true\"}}}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "19-assume-denied",
+    "rule": "REACH-ASSUME-ADMIN",
+    "actor": "aws_iam_role.actor",
+    "expected": [
+      "POTENTIAL"
+    ],
+    "expected_verification": null,
+    "terraform": "resource \"aws_iam_role\" \"target\" {\n name = \"target\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"AWS\": \"${aws_iam_role.actor.arn}\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"target\" {\n role = aws_iam_role.target.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"*\", \"Resource\": \"*\"}]}\nPOLICY\n}\nresource \"aws_iam_role\" \"actor\" {\n name = \"actor\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"actor\" {\n role = aws_iam_role.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Resource\": \"${aws_iam_role.target.arn}\"}, {\"Effect\": \"Deny\", \"Action\": \"sts:AssumeRole\", \"Resource\": \"${aws_iam_role.target.arn}\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "20-notaction-excludes-iam",
+    "rule": "CRED-THEFT",
+    "actor": "aws_iam_role.actor",
+    "expected": [],
+    "expected_verification": null,
+    "terraform": "resource \"aws_iam_role\" \"actor\" {\n name = \"actor\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"actor\" {\n role = aws_iam_role.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"NotAction\": \"iam:*\", \"Resource\": \"*\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "21-credentials-deny",
+    "rule": "CRED-THEFT",
+    "actor": "aws_iam_user.actor",
+    "expected": [
+      "POTENTIAL"
+    ],
+    "expected_verification": null,
+    "terraform": "resource \"aws_iam_user\" \"actor\" {\n name = \"actor\"\n}\nresource \"aws_iam_user_policy\" \"actor\" {\n user = aws_iam_user.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"iam:CreateAccessKey\", \"Resource\": \"*\"}, {\"Effect\": \"Deny\", \"Action\": \"iam:CreateAccessKey\", \"Resource\": \"*\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "22-passrole-trust-condition",
+    "rule": "PRIVESC-PASSROLE",
+    "actor": "aws_iam_role.actor",
+    "expected": [
+      "POTENTIAL"
+    ],
+    "expected_verification": null,
+    "terraform": "resource \"aws_iam_role\" \"target\" {\n name = \"target\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"lambda.amazonaws.com\"}, \"Condition\": {\"Bool\": {\"aws:MultiFactorAuthPresent\": \"true\"}}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"target\" {\n role = aws_iam_role.target.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"s3:*\", \"Resource\": \"*\"}]}\nPOLICY\n}\nresource \"aws_iam_role\" \"actor\" {\n name = \"actor\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"actor\" {\n role = aws_iam_role.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"iam:PassRole\", \"Resource\": \"${aws_iam_role.target.arn}\"}, {\"Effect\": \"Allow\", \"Action\": \"lambda:CreateFunction\", \"Resource\": \"*\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "23-passrole-trust-deny",
+    "rule": "PRIVESC-PASSROLE",
+    "actor": "aws_iam_role.actor",
+    "expected": [
+      "POTENTIAL"
+    ],
+    "expected_verification": null,
+    "terraform": "resource \"aws_iam_role\" \"target\" {\n name = \"target\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"lambda.amazonaws.com\"}}, {\"Effect\": \"Deny\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"lambda.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"target\" {\n role = aws_iam_role.target.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"s3:*\", \"Resource\": \"*\"}]}\nPOLICY\n}\nresource \"aws_iam_role\" \"actor\" {\n name = \"actor\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"actor\" {\n role = aws_iam_role.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"iam:PassRole\", \"Resource\": \"${aws_iam_role.target.arn}\"}, {\"Effect\": \"Allow\", \"Action\": \"lambda:CreateFunction\", \"Resource\": \"*\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "24-passrole-target-condition",
+    "rule": "PRIVESC-PASSROLE",
+    "actor": "aws_iam_role.actor",
+    "expected": [
+      "POTENTIAL"
+    ],
+    "expected_verification": null,
+    "terraform": "resource \"aws_iam_role\" \"target\" {\n name = \"target\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"lambda.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"target\" {\n role = aws_iam_role.target.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"s3:*\", \"Resource\": \"*\", \"Condition\": {\"Bool\": {\"aws:MultiFactorAuthPresent\": \"true\"}}}]}\nPOLICY\n}\nresource \"aws_iam_role\" \"actor\" {\n name = \"actor\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"actor\" {\n role = aws_iam_role.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"iam:PassRole\", \"Resource\": \"${aws_iam_role.target.arn}\"}, {\"Effect\": \"Allow\", \"Action\": \"lambda:CreateFunction\", \"Resource\": \"*\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "25-passrole-unrelated-clean-grant",
+    "rule": "PRIVESC-PASSROLE",
+    "actor": "aws_iam_role.actor",
+    "expected": [
+      "POTENTIAL"
+    ],
+    "expected_verification": null,
+    "terraform": "resource \"aws_iam_role\" \"target\" {\n name = \"target\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"lambda.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"target\" {\n role = aws_iam_role.target.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"s3:*\", \"Resource\": \"*\"}]}\nPOLICY\n}\nresource \"aws_iam_role\" \"empty\" {\n name = \"empty\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"lambda.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role\" \"actor\" {\n name = \"actor\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"actor\" {\n role = aws_iam_role.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"iam:PassRole\", \"Resource\": \"${aws_iam_role.target.arn}\", \"Condition\": {\"Bool\": {\"aws:MultiFactorAuthPresent\": \"true\"}}}, {\"Effect\": \"Allow\", \"Action\": \"iam:PassRole\", \"Resource\": \"${aws_iam_role.empty.arn}\"}, {\"Effect\": \"Allow\", \"Action\": \"lambda:CreateFunction\", \"Resource\": \"*\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "26-passrole-aws-is-not-service",
+    "rule": "PRIVESC-PASSROLE",
+    "actor": "aws_iam_role.actor",
+    "expected": [],
+    "expected_verification": null,
+    "terraform": "resource \"aws_iam_role\" \"target\" {\n name = \"target\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"AWS\": \"lambda.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"target\" {\n role = aws_iam_role.target.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"s3:*\", \"Resource\": \"*\"}]}\nPOLICY\n}\nresource \"aws_iam_role\" \"actor\" {\n name = \"actor\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"actor\" {\n role = aws_iam_role.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"iam:PassRole\", \"Resource\": \"${aws_iam_role.target.arn}\"}, {\"Effect\": \"Allow\", \"Action\": \"lambda:CreateFunction\", \"Resource\": \"*\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "27-passrole-unrelated-deny",
+    "rule": "PRIVESC-PASSROLE",
+    "actor": "aws_iam_role.actor",
+    "expected": [
+      "CONFIRMED"
+    ],
+    "expected_verification": null,
+    "terraform": "resource \"aws_iam_role\" \"target\" {\n name = \"target\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"lambda.amazonaws.com\"}}, {\"Effect\": \"Deny\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"AWS\": \"arn:aws:iam::111122223333:root\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"target\" {\n role = aws_iam_role.target.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"s3:*\", \"Resource\": \"*\"}]}\nPOLICY\n}\nresource \"aws_iam_role\" \"actor\" {\n name = \"actor\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"actor\" {\n role = aws_iam_role.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"iam:PassRole\", \"Resource\": \"${aws_iam_role.target.arn}\"}, {\"Effect\": \"Allow\", \"Action\": \"lambda:CreateFunction\", \"Resource\": \"*\"}]}\nPOLICY\n}\n"
+  },
+  {
+    "case": "28-passrole-policy-document",
+    "rule": "PRIVESC-PASSROLE",
+    "actor": "aws_iam_role.actor",
+    "expected": [
+      "CONFIRMED"
+    ],
+    "expected_verification": null,
+    "terraform": "data \"aws_iam_policy_document\" \"service\" {\n statement {\n  actions = [\"sts:AssumeRole\"]\n  principals {\n   type = \"Service\"\n   identifiers = [\"lambda.amazonaws.com\"]\n  }\n }\n}\nresource \"aws_iam_role\" \"target\" {\n name = \"target\"\n assume_role_policy = data.aws_iam_policy_document.service.json\n}\nresource \"aws_iam_role_policy\" \"target\" {\n role = aws_iam_role.target.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"s3:*\", \"Resource\": \"*\"}]}\nPOLICY\n}\nresource \"aws_iam_role\" \"actor\" {\n name = \"actor\"\n assume_role_policy = <<TRUST\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"sts:AssumeRole\", \"Principal\": {\"Service\": \"ec2.amazonaws.com\"}}]}\nTRUST\n}\nresource \"aws_iam_role_policy\" \"actor\" {\n role = aws_iam_role.actor.id\n policy = <<POLICY\n{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"iam:PassRole\", \"Resource\": \"${aws_iam_role.target.arn}\"}, {\"Effect\": \"Allow\", \"Action\": \"lambda:CreateFunction\", \"Resource\": \"*\"}]}\nPOLICY\n}\n"
+  }
+]

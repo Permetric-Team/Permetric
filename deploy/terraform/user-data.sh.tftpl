@@ -1,0 +1,208 @@
+#!/usr/bin/env bash
+#
+# Permetric 부트스트랩 (Amazon Linux 2023)
+#
+# 이 스크립트는 **머신만 준비한다.** 애플리케이션 코드는 레포가 비공개라
+# 여기서 클론하지 않고, 배포자가 deploy.sh 로 밀어 넣는다.
+#   /opt/permetric/app       ← 앱 코드(rsync 대상)
+#   /opt/permetric/app/web   ← vite build 결과(dist)
+#
+set -euxo pipefail
+exec > >(tee -a /var/log/permetric-bootstrap.log) 2>&1
+
+APP_DIR=/opt/permetric
+DOMAIN="${permetric_domain}"
+REGION="${region}"
+
+# ── 1. 패키지 ────────────────────────────────────────────────────────
+dnf -y update
+dnf -y install nginx git rsync python3.11 python3.11-pip jq
+
+# Node — `node:sqlite` 를 쓰므로 22 이상이 필요하다(AL2023 기본 패키지는 낮다).
+curl -fsSL https://rpm.nodesource.com/setup_${node_major}.x | bash -
+dnf -y install nodejs
+
+# certbot — 저장소에 없으면 pip 로 떨어진다.
+dnf -y install certbot python3-certbot-nginx \
+  || python3.11 -m pip install --quiet certbot certbot-nginx
+
+# ── 2. 앱 사용자 · 디렉터리 ──────────────────────────────────────────
+id -u permetric &>/dev/null || useradd --system --home "$APP_DIR" --shell /sbin/nologin permetric
+mkdir -p "$APP_DIR"/app "$APP_DIR"/data
+chown -R permetric:permetric "$APP_DIR"
+
+# ── 3. 시크릿 → .env ─────────────────────────────────────────────────
+# 값은 SSM Parameter Store 에서 읽는다. 인스턴스에 하드코딩하지 않는다.
+get_secret() {
+  aws ssm get-parameter --region "$REGION" --with-decryption \
+    --name "$1" --query Parameter.Value --output text
+}
+
+SESSION_SECRET="$(get_secret '${secret_names.session_secret}')"
+OAUTH_CLIENT_SECRET="$(get_secret '${secret_names.oauth_client_secret}')"
+APP_PRIVATE_KEY="$(get_secret '${secret_names.app_private_key}')"
+GEMINI_API_KEY="$(get_secret '${secret_names.gemini_api_key}')"
+
+umask 077
+cat > "$APP_DIR/app/.env" <<ENVEOF
+NODE_ENV=production
+PORT=8080
+
+# HTTPS 종단이 Nginx 이므로 클라이언트는 항상 https 로 돌아온다.
+CLIENT_URL=https://$DOMAIN
+
+# 시연영상에 "Dev mode: bypass login" 이 노출되지 않도록 반드시 꺼둔다.
+DEV_BYPASS_AUTH=false
+
+SESSION_SECRET=$SESSION_SECRET
+SESSION_TTL_SECONDS=3600
+
+GITHUB_OAUTH_CLIENT_ID=${github_oauth_client_id}
+GITHUB_OAUTH_CLIENT_SECRET=$OAUTH_CLIENT_SECRET
+GITHUB_OAUTH_CALLBACK_URL=https://$DOMAIN/v1/auth/github/callback
+
+GITHUB_APP_ID=${github_app_id}
+GITHUB_APP_SLUG=${github_app_slug}
+GITHUB_APP_PRIVATE_KEY="$APP_PRIVATE_KEY"
+
+PYTHON_BIN=/usr/bin/python3.11
+ANALYZER_ROOT=$APP_DIR/app
+
+LLM_MODEL=${llm_model}
+GEMINI_API_KEY=$GEMINI_API_KEY
+LLM_TEMPERATURE=0.2
+ENVEOF
+chown permetric:permetric "$APP_DIR/app/.env"
+chmod 600 "$APP_DIR/app/.env"
+umask 022
+
+# ── 4. Nginx ─────────────────────────────────────────────────────────
+cat > /etc/nginx/conf.d/permetric.conf <<'NGINXEOF'
+server {
+    listen 80;
+    listen [::]:80;
+    server_name DOMAIN_PLACEHOLDER;
+
+    root /opt/permetric/app/web;
+    index index.html;
+
+    # 업로드 한도 — CloudTrail 로그가 최대 500MB.
+    client_max_body_size 512M;
+
+    # 정적 자산은 길게, index.html 은 절대 캐시하지 않는다(배포 즉시 반영).
+    location ~* \.(js|css|woff2?|ttf|svg|png|jpg|ico)$ {
+        expires 30d;
+        add_header Cache-Control "public, immutable";
+        try_files $uri =404;
+    }
+
+    location = /index.html {
+        add_header Cache-Control "no-store";
+    }
+
+    # SPA — 새로고침해도 /analysis/:id 같은 경로가 살아 있어야 한다.
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    location /v1/ {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_http_version 1.1;
+
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        # ── SSE(분석 진행률 · 채팅 스트림) ──
+        # 버퍼링이 켜져 있으면 이벤트가 모였다가 한꺼번에 나와, 화면에서는
+        # 진행바가 멈춘 것처럼 보인다. 반드시 꺼야 한다.
+        proxy_buffering    off;
+        proxy_cache        off;
+        proxy_set_header   Connection '';
+        chunked_transfer_encoding off;
+
+        # 긴 분석·LLM 응답이 타임아웃으로 끊기지 않게.
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+    }
+}
+NGINXEOF
+sed -i "s/DOMAIN_PLACEHOLDER/$DOMAIN/" /etc/nginx/conf.d/permetric.conf
+
+# 기본 server 블록은 default_server 로만 뜨므로 우리 server_name 매칭을 가리지
+# 않는다. nginx.conf 를 sed 로 건드리면 오히려 설정이 깨질 수 있어 그대로 둔다.
+nginx -t
+systemctl enable --now nginx
+
+# ── 5. API 서비스 ────────────────────────────────────────────────────
+cat > /etc/systemd/system/permetric-api.service <<'UNITEOF'
+[Unit]
+Description=Permetric API (NestJS)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=permetric
+WorkingDirectory=/opt/permetric/app/apps/api
+EnvironmentFile=/opt/permetric/app/.env
+ExecStart=/usr/bin/node dist/main.js
+Restart=always
+RestartSec=5
+
+# 코드가 아직 없으면 계속 재시도만 하고 조용히 대기한다.
+StandardOutput=append:/var/log/permetric-api.log
+StandardError=append:/var/log/permetric-api.log
+
+# 하드닝
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/opt/permetric
+
+[Install]
+WantedBy=multi-user.target
+UNITEOF
+
+systemctl daemon-reload
+systemctl enable permetric-api
+
+# ── 6. HTTPS ─────────────────────────────────────────────────────────
+# DNS A 레코드가 이 인스턴스를 가리킬 때까지 기다렸다가 인증서를 받는다.
+# (Terraform 이 EIP·레코드를 같이 만들지만 전파에 몇십 초 걸릴 수 있다.)
+#
+# 주의: 부팅 시점의 공인 IP 는 자동 할당 IP 이고, Elastic IP 는 인스턴스가 뜬
+# **뒤에** 연결된다. IMDS 를 루프 밖에서 한 번만 읽으면 DNS(EIP)와 영원히
+# 일치하지 않아 인증서를 못 받는다. 매 회차 다시 읽는다.
+#
+# certbot 시도 횟수를 따로 세는 이유: Let's Encrypt 는 실패한 검증도 시간당
+# 5회로 제한한다. DNS 가 준비되기 전에 헛되이 소진하면 안 된다.
+imds() {
+  local token
+  token="$(curl -s -X PUT http://169.254.169.254/latest/api/token     -H 'X-aws-ec2-metadata-token-ttl-seconds: 60')"
+  curl -s -H "X-aws-ec2-metadata-token: $token"     "http://169.254.169.254/latest/meta-data/$1"
+}
+
+CERT_TRIES=0
+for i in $(seq 1 40); do
+  MY_IP="$(imds public-ipv4 || true)"
+  RESOLVED="$(getent hosts "$DOMAIN" | awk '{print $1}' | head -1 || true)"
+
+  if [ -n "$MY_IP" ] && [ "$RESOLVED" = "$MY_IP" ]; then
+    CERT_TRIES=$((CERT_TRIES + 1))
+    if certbot --nginx --non-interactive --agree-tos          -m '${certbot_email}' -d "$DOMAIN" --redirect; then
+      break
+    fi
+    if [ "$CERT_TRIES" -ge 3 ]; then
+      echo "certbot 3회 실패 — README 의 수동 발급 절차를 따르세요."
+      break
+    fi
+  fi
+  sleep 30
+done
+
+# 갱신 — dnf 설치본은 타이머가 함께 오지만 pip 설치본에는 없다. cron 으로 보강.
+systemctl enable --now certbot-renew.timer 2>/dev/null   || echo '0 4 * * * root certbot renew --quiet --nginx' > /etc/cron.d/certbot-renew
+
+echo "bootstrap done — 이제 로컬에서 deploy.sh 로 앱을 밀어 넣으세요."

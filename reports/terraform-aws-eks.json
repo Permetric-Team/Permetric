@@ -1,0 +1,184 @@
+{
+  "schema": "iacsec.report/v1",
+  "repo": "terraform-aws-eks",
+  "stats": {
+    "principals": 7,
+    "findings_total": 0,
+    "confirmed": 0,
+    "potential": 0,
+    "critical": 0,
+    "high": 0,
+    "chokepoints": [],
+    "catalog_version": "2026.07-pin1"
+  },
+  "ingestion_manifest": {
+    "files": [
+      "examples\\eks-auto-mode\\main.tf",
+      "examples\\eks-auto-mode\\outputs.tf",
+      "examples\\eks-auto-mode\\variables.tf",
+      "examples\\eks-auto-mode\\versions.tf",
+      "examples\\eks-capabilities\\main.tf",
+      "examples\\eks-capabilities\\outputs.tf",
+      "examples\\eks-capabilities\\variables.tf",
+      "examples\\eks-capabilities\\versions.tf",
+      "examples\\eks-hybrid-nodes\\main.tf",
+      "examples\\eks-hybrid-nodes\\outputs.tf",
+      "examples\\eks-hybrid-nodes\\remote.tf",
+      "examples\\eks-hybrid-nodes\\variables.tf",
+      "examples\\eks-hybrid-nodes\\versions.tf",
+      "examples\\eks-managed-node-group\\eks-al2023.tf",
+      "examples\\eks-managed-node-group\\eks-bottlerocket.tf",
+      "examples\\eks-managed-node-group\\main.tf",
+      "examples\\eks-managed-node-group\\outputs.tf",
+      "examples\\eks-managed-node-group\\variables.tf",
+      "examples\\eks-managed-node-group\\versions.tf",
+      "examples\\karpenter\\main.tf",
+      "examples\\karpenter\\outputs.tf",
+      "examples\\karpenter\\variables.tf",
+      "examples\\karpenter\\versions.tf",
+      "examples\\self-managed-node-group\\eks-al2023.tf",
+      "examples\\self-managed-node-group\\eks-bottlerocket.tf",
+      "examples\\self-managed-node-group\\main.tf",
+      "examples\\self-managed-node-group\\outputs.tf",
+      "examples\\self-managed-node-group\\variables.tf",
+      "examples\\self-managed-node-group\\versions.tf",
+      "main.tf",
+      "modules\\_user_data\\main.tf",
+      "modules\\_user_data\\outputs.tf",
+      "modules\\_user_data\\variables.tf",
+      "modules\\_user_data\\versions.tf",
+      "modules\\capability\\main.tf",
+      "modules\\capability\\outputs.tf",
+      "modules\\capability\\variables.tf",
+      "modules\\capability\\versions.tf",
+      "modules\\eks-managed-node-group\\migrations.tf",
+      "modules\\eks-managed-node-group\\outputs.tf",
+      "modules\\eks-managed-node-group\\variables.tf",
+      "modules\\eks-managed-node-group\\versions.tf",
+      "modules\\fargate-profile\\main.tf",
+      "modules\\fargate-profile\\migrations.tf",
+      "modules\\fargate-profile\\outputs.tf",
+      "modules\\fargate-profile\\variables.tf",
+      "modules\\fargate-profile\\versions.tf",
+      "modules\\hybrid-node-role\\main.tf",
+      "modules\\hybrid-node-role\\outputs.tf",
+      "modules\\hybrid-node-role\\variables.tf",
+      "modules\\hybrid-node-role\\versions.tf",
+      "modules\\karpenter\\main.tf",
+      "modules\\karpenter\\migrations.tf",
+      "modules\\karpenter\\outputs.tf",
+      "modules\\karpenter\\policy.tf",
+      "modules\\karpenter\\variables.tf",
+      "modules\\karpenter\\versions.tf",
+      "modules\\self-managed-node-group\\migrations.tf",
+      "modules\\self-managed-node-group\\outputs.tf",
+      "modules\\self-managed-node-group\\variables.tf",
+      "modules\\self-managed-node-group\\versions.tf",
+      "outputs.tf",
+      "tests\\eks-fargate-profile\\main.tf",
+      "tests\\eks-fargate-profile\\outputs.tf",
+      "tests\\eks-fargate-profile\\variables.tf",
+      "tests\\eks-fargate-profile\\versions.tf",
+      "tests\\eks-hybrid-nodes\\main.tf",
+      "tests\\eks-hybrid-nodes\\outputs.tf",
+      "tests\\eks-hybrid-nodes\\variables.tf",
+      "tests\\eks-hybrid-nodes\\versions.tf",
+      "tests\\eks-managed-node-group\\main.tf",
+      "tests\\eks-managed-node-group\\outputs.tf",
+      "tests\\eks-managed-node-group\\variables.tf",
+      "tests\\eks-managed-node-group\\versions.tf",
+      "tests\\self-managed-node-group\\main.tf",
+      "tests\\self-managed-node-group\\outputs.tf",
+      "tests\\self-managed-node-group\\variables.tf",
+      "tests\\self-managed-node-group\\versions.tf",
+      "tests\\user-data\\main.tf",
+      "tests\\user-data\\outputs.tf",
+      "tests\\user-data\\variables.tf",
+      "tests\\user-data\\versions.tf",
+      "variables.tf",
+      "versions.tf"
+    ],
+    "excluded": [],
+    "parse_errors": [
+      {
+        "file": "node_groups.tf",
+        "error": "UnexpectedToken"
+      },
+      {
+        "file": "modules\\eks-managed-node-group\\main.tf",
+        "error": "UnexpectedToken"
+      },
+      {
+        "file": "modules\\self-managed-node-group\\main.tf",
+        "error": "UnexpectedToken"
+      }
+    ],
+    "counts": {
+      "attachment": 16,
+      "policy": 11,
+      "role": 9
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "aws_iam_role.controller",
+        "kind": "principal",
+        "label": "controller",
+        "meta": {
+          "addr": "aws_iam_role.controller"
+        }
+      },
+      {
+        "id": "aws_iam_role.controller[0]",
+        "kind": "principal",
+        "label": "controller[0]",
+        "meta": {
+          "addr": "aws_iam_role.controller[0]"
+        }
+      },
+      {
+        "id": "aws_iam_role.eks_auto",
+        "kind": "principal",
+        "label": "eks_auto",
+        "meta": {
+          "addr": "aws_iam_role.eks_auto"
+        }
+      },
+      {
+        "id": "aws_iam_role.intermediate",
+        "kind": "principal",
+        "label": "intermediate",
+        "meta": {
+          "addr": "aws_iam_role.intermediate"
+        }
+      },
+      {
+        "id": "aws_iam_role.node",
+        "kind": "principal",
+        "label": "node",
+        "meta": {
+          "addr": "aws_iam_role.node"
+        }
+      },
+      {
+        "id": "aws_iam_role.this",
+        "kind": "principal",
+        "label": "this",
+        "meta": {
+          "addr": "aws_iam_role.this"
+        }
+      },
+      {
+        "id": "aws_iam_role.this[0]",
+        "kind": "principal",
+        "label": "this[0]",
+        "meta": {
+          "addr": "aws_iam_role.this[0]"
+        }
+      }
+    ],
+    "edges": []
+  },
+  "findings": []
+}

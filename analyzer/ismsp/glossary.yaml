@@ -1,0 +1,175 @@
+# 용어 사전 — **선택 자산**(ADR D-28 v5 §3.5)
+#
+# 이 파일은 지식의 경계가 아니라 **성능 최적화**다.
+#   있으면  → 빠르게 답한다
+#   없으면  → E2(search_docs/read_source)로 폴백한다
+# 여기 빠진 용어가 실패가 아니라 '조금 느린 답'이 되도록 설계했다.
+# 그래서 이 파일은 화이트리스트가 아니다.
+#
+# 각 항목의 sourceHint 는 실제 정의가 있는 소스를 가리킨다. 정밀한 인용이
+# 필요하면 에이전트가 그 경로를 read_source 로 읽어 근거로 삼는다.
+#
+# easyKo 는 읽기 수준 EASY 에서 쓰인다. 표현만 바꾸고 사실은 동일해야 한다.
+
+version: "glossary/1"
+
+terms:
+  tier:
+    nameKo: 판정 등급
+    definitionKo: >
+      위험이 증명된 정도. CONFIRMED 는 결정론 엔진이 경로를 증명한 것,
+      POTENTIAL 은 Condition·NotAction·NotResource 등 미결 요소가 있어
+      로컬 시뮬레이터로 판정할 수 없는 것이다.
+    easyKo: 확실히 위험한 건지, 아니면 더 봐야 아는 건지 나타내는 표시예요.
+    values:
+      - value: CONFIRMED
+        meaningKo: 증명됨 — 즉시 조치 대상
+      - value: POTENTIAL
+        meaningKo: 판정 불가 — 담당자 확인 필요
+    relatedTerms: [reason_potential, decision_trace]
+    sourceHint: analyzer/core/detection/rules.py
+
+  CONFIRMED:
+    nameKo: 증명된 위험
+    definitionKo: >
+      결정론 엔진이 조건 없이 경로를 증명한 판정. 프로젝트 절대 규칙상
+      CONFIRMED 는 증명된 것만 부여하며, 판정 불가 요소가 하나라도 있으면
+      POTENTIAL 로 내려간다.
+    easyKo: 확실히 위험하다고 증명된 거예요.
+    relatedTerms: [tier, POTENTIAL]
+    sourceHint: CLAUDE.md
+
+  POTENTIAL:
+    nameKo: 판정 보류
+    definitionKo: >
+      Condition 존재, NotAction/NotResource 사용, 교차계정 등으로 로컬
+      시뮬레이터가 3치 판정(참·거짓·불가) 중 '불가'를 낸 경우.
+      위험이 없다는 뜻이 아니라 **자동으로 단정할 수 없다**는 뜻이다.
+    easyKo: 위험할 수도 있는데 컴퓨터가 확실히는 못 정한 거예요.
+    relatedTerms: [tier, reason_potential]
+    sourceHint: analyzer/core/detection/rules.py
+
+  severity:
+    nameKo: 심각도
+    definitionKo: 위험의 크기. critical > high > medium > low 순.
+    easyKo: 얼마나 큰 문제인지 나타내는 등급이에요.
+    values:
+      - value: critical
+        meaningKo: 치명적
+      - value: high
+        meaningKo: 높음
+      - value: medium
+        meaningKo: 보통
+      - value: low
+        meaningKo: 낮음
+    sourceHint: analyzer/core/model.py
+
+  chokepoint:
+    nameKo: 차단 지점
+    definitionKo: >
+      여러 권한 경로가 공통으로 지나가는 주체. 이 지점 하나를 끊으면
+      경로 여러 개가 동시에 차단되므로 조치 효율이 높다.
+    easyKo: 여기 하나만 막으면 여러 길이 한꺼번에 막히는 곳이에요.
+    relatedTerms: [chokePointLeverage, blastRadius]
+    sourceHint: analyzer/core/model.py
+
+  chokePointLeverage:
+    nameKo: 차단 지점 레버리지
+    definitionKo: 그 차단 지점을 끊었을 때 동시에 차단되는 경로 수(화면의 ×N).
+    easyKo: 여기를 막으면 길이 몇 개나 막히는지 나타내는 숫자예요.
+    relatedTerms: [chokepoint]
+    sourceHint: apps/web/src/routes/graph.tsx
+
+  blastRadius:
+    nameKo: 영향 범위
+    definitionKo: 해당 경로가 성립했을 때 통제 가능해지는 리소스·계정의 범위.
+    easyKo: 문제가 생기면 얼마나 넓게 퍼질 수 있는지예요.
+    relatedTerms: [chokepoint]
+
+  coverageLevel:
+    nameKo: 자동 점검 범위
+    definitionKo: >
+      해당 ISMS-P 통제항목을 자동 점검이 어디까지 다루는지. FULL 만이 자동
+      판정 대상이며, REFERENCE_ONLY 는 참고 위험 신호일 뿐 판정 근거가 아니다.
+      따라서 "N개 통제를 검사했다"는 표현은 FULL 항목 수를 기준으로 해야 한다.
+    easyKo: 그 항목을 컴퓨터가 어디까지 봐줄 수 있는지 나타내요.
+    values:
+      - value: FULL
+        meaningKo: 자동 판정 대상
+      - value: PARTIAL
+        meaningKo: 일부만 자동 확인, 나머지는 담당자 검토
+      - value: REFERENCE_ONLY
+        meaningKo: 자동 판정 대상 아님 — 참고 신호만 제공
+      - value: NONE
+        meaningKo: 자동 점검 대상 아님
+    relatedTerms: [status, relatedRiskDetected]
+    sourceHint: analyzer/ismsp/rag.py
+
+  status:
+    nameKo: 통제 판정 상태
+    definitionKo: >
+      ISMS-P 통제항목의 자동 판정 결과. INSUFFICIENT_EVIDENCE 는 위반이
+      발견되지 않았으나 항목 전체를 충족으로 볼 수 없다는 뜻이다(오해 방지).
+    easyKo: 그 항목이 통과인지, 손봐야 하는지, 아직 모르는지예요.
+    values:
+      - value: SATISFIED
+        meaningKo: 자동 점검 범위에서 위반 없음
+      - value: NEEDS_REVIEW
+        meaningKo: 위반 확인 — 조치 필요
+      - value: INSUFFICIENT_EVIDENCE
+        meaningKo: 위반은 없으나 충족 판정 불가
+    relatedTerms: [coverageLevel]
+    sourceHint: analyzer/ismsp/rag.py
+
+  explanationSource:
+    nameKo: 설명 출처
+    definitionKo: >
+      화면의 한국어 설명이 어떻게 만들어졌는지. 판정 자체와는 무관하며
+      설명 문구의 출처만 나타낸다.
+    easyKo: 그 설명을 누가 썼는지 표시예요.
+    values:
+      - value: LLM
+        meaningKo: RAG 규칙 기반 생성
+      - value: TEMPLATE
+        meaningKo: 고정 문구
+      - value: FALLBACK
+        meaningKo: 생성 실패 시 판정 근거 문구 보존
+    sourceHint: analyzer/ismsp/explanations.py
+
+  removalPriority:
+    nameKo: 제거 우선순위
+    definitionKo: 미사용·과다 권한의 회수 시급도. 정적 위험과 실사용 신호를 조인해 산출한다.
+    easyKo: 어떤 권한부터 없애면 좋은지 순서예요.
+    values:
+      - value: CRITICAL_REMOVE
+        meaningKo: 즉시 회수
+      - value: SCOPE_DOWN
+        meaningKo: 범위 축소
+      - value: REVIEW
+        meaningKo: 검토
+      - value: KEEP
+        meaningKo: 유지
+    sourceHint: analyzer/evidence/usage.py
+
+  decision_trace:
+    nameKo: 판정 추적
+    definitionKo: 판정에 이른 검사 단계와 통과 여부의 목록. 왜 그렇게 판정했는지의 근거다.
+    easyKo: 어떤 순서로 확인해서 그렇게 정했는지 적어둔 기록이에요.
+    relatedTerms: [tier]
+    sourceHint: analyzer/core/model.py
+
+  reason_potential:
+    nameKo: 판정 보류 사유
+    definitionKo: POTENTIAL 로 내려간 구체적 이유(Condition 존재, NotAction 사용 등).
+    easyKo: 왜 확실히 못 정했는지 이유예요.
+    relatedTerms: [POTENTIAL]
+    sourceHint: analyzer/core/detection/rules.py
+
+  ISMS-P:
+    nameKo: 정보보호 및 개인정보보호 관리체계 인증
+    definitionKo: >
+      KISA 인증기준. 별표7 기준 101개 통제항목으로 구성된다. 이 도구는 그중
+      일부만 자동 매핑하며, 매핑되지 않은 항목은 자동 판정 대상이 아니다.
+    easyKo: 회사가 정보를 잘 지키고 있는지 확인하는 국내 인증 기준이에요.
+    relatedTerms: [coverageLevel, status]
+    sourceHint: analyzer/ismsp/isms_p_2023.yaml

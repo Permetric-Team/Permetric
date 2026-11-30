@@ -1,0 +1,135 @@
+# 화면 읽는 법 — **선택 자산**(ADR D-28 v5 §3.5, v4 §4.4)
+#
+# 시각 문법은 `apps/web/src/routes/graph.tsx` 의 스타일 코드에만 존재한다.
+# 챗이 접근할 수 있는 데이터 어디에도 "분홍 선이 권한 상승"이라는 정보가 없어
+# "저 그래프 어떻게 해석해?"에 답할 근거가 없었다.
+#
+# 이 파일은 지식의 경계가 아니라 **캐시**다.
+#   있으면  → 빠르게 답한다
+#   없으면  → E2(read_source on graph.tsx)로 폴백한다
+#
+# ⚠ 동기화 위험(ADR §16): 이 파일이 graph.tsx 와 어긋나면 **화면과 다른 설명**을
+#   하게 되며, 이는 사실상 할루시네이션이다. 각 항목의 sourceHint 로 원본을
+#   대조할 수 있게 했고, 색·모양 상수는 향후 packages/contracts 로 단일 원천화한다.
+
+version: "views/1"
+
+views:
+  graph:
+    nameKo: 권한 경로 그래프
+    purposeKo: 누가 어떤 권한으로 무엇에 도달할 수 있는지를 경로로 보여줍니다.
+    easyKo: 누가 어디까지 갈 수 있는지 그린 지도예요.
+    sourceHint: apps/web/src/routes/graph.tsx
+
+    legend:
+      - element: 원 노드
+        meansKo: 주체(principal) — IAM 사용자·역할
+        detailKo: "기본색 #4f46e5. 위험이 걸린 주체는 심각도 색으로 덮어씁니다."
+      - element: 둥근사각형 노드
+        meansKo: 리소스(resource) — S3 버킷, 정책 등
+        detailKo: "색 #0f766e"
+      - element: 다이아몬드 노드
+        meansKo: AWS 서비스(service)
+        detailKo: "색 #475569. 공식 아이콘이 있는 서비스는 아이콘 사각형으로 표시됩니다."
+      - element: 분홍 테두리(굵은 4px)
+        meansKo: 차단 지점(chokepoint) — 여러 경로가 지나는 주체
+        detailKo: "테두리 #db2777. 이 지점을 끊으면 경로 여러 개가 동시에 차단됩니다."
+      - element: 분홍 굵은 선
+        meansKo: 권한 상승(ESCALATES_TO) — 더 높은 권한을 얻는 경로
+        detailKo: "색 #db2777, 굵기 3"
+      - element: 보라 점선
+        meansKo: 역할 전환(CAN_ASSUME)
+        detailKo: "색 #7c3aed, 굵기 3, 점선"
+      - element: 회색 실선
+        meansKo: 일반 권한 관계
+        detailKo: "색 #94a3b8, 굵기 2"
+      - element: 화살표 방향
+        meansKo: 권한이 향하는 쪽
+      - element: "×N 배지(경로 목록)"
+        meansKo: 이 차단 지점을 끊으면 경로 N개가 동시에 차단됩니다
+        detailKo: chokePointLeverage 값
+
+    severityColors:
+      critical: "#b91c1c"
+      high: "#c2410c"
+      medium: "#a16207"
+      low: "#4d7c0f"
+
+    howToReadKo:
+      - 주체(원)에서 시작해 화살표를 따라갑니다.
+      - 분홍 굵은 선이 이어지면 권한 상승 경로입니다.
+      - 분홍 테두리 노드가 차단 지점이며, ×N 이 큰 곳부터 조치하면 효율이 높습니다.
+      - 노드 색이 붉을수록 그 주체에 걸린 위험이 심각합니다.
+
+    relatedTerms: [chokepoint, chokePointLeverage, blastRadius, tier]
+
+  ismsp_report:
+    nameKo: ISMS-P 리포트
+    purposeKo: 통제항목별 자동 점검 결과와 담당자 검토가 필요한 범위를 보여줍니다.
+    easyKo: 인증 기준 항목별로 통과했는지 정리한 표예요.
+    sourceHint: analyzer/ismsp/rag.py
+
+    legend:
+      - element: coverageLevel FULL
+        meansKo: 자동 판정 대상 — 이 항목만 "검사했다"고 말할 수 있습니다
+      - element: coverageLevel PARTIAL
+        meansKo: 일부만 자동 확인, 나머지는 담당자 검토
+      - element: coverageLevel REFERENCE_ONLY
+        meansKo: 자동 판정 대상 아님 — 참고 위험 신호만 제공
+      - element: status SATISFIED
+        meansKo: 자동 점검 범위에서 위반 없음
+      - element: status NEEDS_REVIEW
+        meansKo: 위반 확인 — 조치 필요
+      - element: status INSUFFICIENT_EVIDENCE
+        meansKo: 위반은 없으나 항목 전체 충족으로 판정하지 않음
+
+    howToReadKo:
+      - coverageLevel 을 먼저 봅니다. REFERENCE_ONLY 는 판정이 아니라 참고입니다.
+      - status 가 NEEDS_REVIEW 인 항목이 실제 조치 대상입니다.
+      - 101개 중 매핑되지 않은 항목은 이 화면에 나타나지 않습니다.
+
+    relatedTerms: [coverageLevel, status, ISMS-P]
+
+  evidence_card:
+    nameKo: 근거 카드
+    purposeKo: 판정의 표준·기법·설명·권고와 그 출처를 보여줍니다.
+    easyKo: 왜 그렇게 판정했는지 근거를 모아둔 카드예요.
+    sourceHint: analyzer/evidence/attach.py
+
+    legend:
+      - element: standard
+        meansKo: 대응하는 외부 보안 표준(CIS, AWS Well-Architected 등)
+      - element: technique
+        meansKo: 공격 기법 분류
+      - element: explanationSource 배지
+        meansKo: 설명 문구의 출처(LLM · TEMPLATE · FALLBACK). 판정과는 무관합니다
+      - element: decision_trace
+        meansKo: 판정에 이른 검사 단계와 통과 여부
+
+    howToReadKo:
+      - decision_trace 를 보면 왜 그렇게 판정했는지 단계별로 확인할 수 있습니다.
+      - explanationSource 는 설명 문구의 출처일 뿐 판정 신뢰도가 아닙니다.
+
+    relatedTerms: [decision_trace, explanationSource, tier]
+
+  unused:
+    nameKo: 미사용 권한
+    purposeKo: 부여됐지만 실제로 쓰이지 않는 권한과 회수 우선순위를 보여줍니다.
+    easyKo: 받아놓고 안 쓰는 권한 목록이에요.
+    sourceHint: analyzer/evidence/usage.py
+
+    legend:
+      - element: state USED / UNUSED
+        meansKo: 관측 기간 내 사용 여부
+      - element: grade
+        meansKo: 사용 빈도 등급(Unused · Low · Medium · High)
+      - element: removalPriority
+        meansKo: 회수 시급도(CRITICAL_REMOVE · SCOPE_DOWN · REVIEW · KEEP)
+      - element: matchConfidence
+        meansKo: 주체 식별 정확도(EXACT · NAME · NONE)
+
+    howToReadKo:
+      - RUNTIME 분석에서만 채워집니다. STATIC 분석에는 사용 이력이 없습니다.
+      - 관측 기간 밖의 드문 작업(분기·연간 배치)은 UNUSED 로 보일 수 있습니다.
+
+    relatedTerms: [removalPriority]

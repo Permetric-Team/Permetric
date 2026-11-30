@@ -1,0 +1,25 @@
+{
+  "schema": "iacsec.report/v1",
+  "repo": "aws-firewall-factory",
+  "stats": {
+    "principals": 0,
+    "findings_total": 0,
+    "confirmed": 0,
+    "potential": 0,
+    "critical": 0,
+    "high": 0,
+    "chokepoints": [],
+    "catalog_version": "2026.07-pin1"
+  },
+  "ingestion_manifest": {
+    "files": [],
+    "excluded": [],
+    "parse_errors": [],
+    "counts": {}
+  },
+  "graph": {
+    "nodes": [],
+    "edges": []
+  },
+  "findings": []
+}

@@ -1,0 +1,17 @@
+{
+  "$comment": "MCP 서버 예시. 복사 → .mcp.json. 시크릿은 ${ENV}로만 참조(파일에 평문 금지).",
+  "mcpServers": {
+    "github": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}" }
+    },
+    "postgres": {
+      "$comment": "로컬 개발 DB 조회용(읽기 전용 계정 권장).",
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres", "postgresql://readonly@localhost:5432/iacsec"]
+    }
+  }
+}

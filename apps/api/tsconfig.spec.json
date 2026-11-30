@@ -1,0 +1,11 @@
+{
+  "//": "시험 전용 설정. 빌드 대상(tsconfig.json)은 *.spec.ts 를 제외하므로 여기서만 jest 타입을 켠다.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node", "jest"],
+    "rootDir": "./src",
+    "noEmit": true
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}

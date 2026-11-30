@@ -1,0 +1,109 @@
+# CI — 진짜 강제 지점(source of truth). 로컬 pre-commit·Claude 훅을 우회해도
+# 여기서 반드시 걸린다. main 병합 전 아래 잡이 모두 green이어야 한다.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ── 1) 보안·결정론 게이트: 공유 스크립트 그대로 호출(단일 원천) ──
+  guardrails:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 시크릿·상태 파일 검사(전체 추적 파일)
+        run: bash scripts/checks/check-secrets.sh
+      - name: 판정 코어 결정론 검사
+        run: bash scripts/checks/check-determinism.sh analyzer/core
+
+  # ── 2) Python: 린트·타입·의존성 방향·판정 하네스 (🔬 analyzer 코드 생성 후 활성) ──
+  analyzer:
+    runs-on: ubuntu-latest
+    if: ${{ hashFiles('analyzer/uv.lock') != '' }}
+    defaults:
+      run:
+        working-directory: analyzer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - run: uv sync --frozen
+      - name: Ruff(lint)
+        run: uv run ruff check .
+      - name: Mypy(strict)
+        run: uv run mypy .
+      - name: 의존성 계약(core↛evidence)
+        run: uv run lint-imports
+      - name: 판정 하네스(양성·음성·정합성 픽스처)
+        run: uv run pytest -q --maxfail=1
+
+  # ── 3) JS/TS: 린트·타입·단위 테스트 (🔬 앱 스캐폴딩 후 활성) ──
+  web-api:
+    runs-on: ubuntu-latest
+    if: ${{ hashFiles('pnpm-lock.yaml') != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20", cache: "pnpm" }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm type-check
+      - run: pnpm test -- --run
+
+  # ── 4) 계약 단일 원천: OpenAPI 변경 시 타입 재생성 diff가 없어야 한다 (🔬 계약 생성 후 활성) ──
+  contract:
+    runs-on: ubuntu-latest
+    if: ${{ hashFiles('pnpm-lock.yaml') != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20", cache: "pnpm" }
+      - run: pnpm install --frozen-lockfile
+      - name: OpenAPI 린트
+        run: pnpm --filter @iacsec/contracts run lint
+      - name: 타입 재생성 후 diff 확인(생성물 커밋 누락 차단)
+        run: |
+          pnpm --filter @iacsec/contracts run generate
+          git diff --exit-code -- packages/contracts \
+            || { echo "::error::계약 타입 재생성 결과가 커밋과 다릅니다. 'pnpm --filter @iacsec/contracts generate' 후 커밋하세요."; exit 1; }
+
+  # ── 5) 공급망 보안(SCA, D-26): 알려진 취약 의존성 차단 (🔬 의존성 lockfile 생성 후 활성) ──
+  sca:
+    runs-on: ubuntu-latest
+    if: ${{ hashFiles('pnpm-lock.yaml') != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20", cache: "pnpm" }
+      - run: pnpm install --frozen-lockfile
+      - name: npm audit(high 이상 차단)
+        run: pnpm audit --audit-level=high
+      - uses: astral-sh/setup-uv@v3
+      - name: pip-audit(analyzer 의존성)
+        run: |
+          uvx pip-audit -r <(cd analyzer && uv export --frozen --no-hashes)
+
+  # ── 6) 컨테이너 이미지 취약점 스캔(빌드 산출물) ──
+  image-scan:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trivy 파일시스템 스캔(HIGH·CRITICAL)
+        uses: aquasecurity/trivy-action@0.24.0
+        with:
+          scan-type: fs
+          severity: HIGH,CRITICAL
+          exit-code: "1"
+          ignore-unfixed: true

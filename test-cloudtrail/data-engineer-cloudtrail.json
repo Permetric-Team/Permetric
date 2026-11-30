@@ -1,0 +1,3244 @@
+{
+ "Records": [
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-10T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-0",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-10T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-1",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-11T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-2",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-11T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-3",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-12T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-4",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-12T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-5",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-13T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-6",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-13T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-7",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-14T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-8",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-14T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-9",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-15T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-10",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-15T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-11",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-16T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-12",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-16T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-13",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-17T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-14",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-17T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-15",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-18T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-16",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-18T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-17",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-19T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-18",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-19T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-19",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-20T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-20",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-20T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-21",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-21T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-22",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-21T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-23",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-22T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-24",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-22T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-25",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-23T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-26",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-23T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-27",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-24T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-28",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-24T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-29",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-25T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-30",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-25T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-31",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-26T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-32",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-26T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-33",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-27T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-34",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-27T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-35",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-28T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-36",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-28T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-37",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-29T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-38",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-29T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-39",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-30T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-40",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-30T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-41",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-31T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-42",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-05-31T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-43",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-01T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-44",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-01T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-45",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-02T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-46",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-02T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-47",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-03T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-48",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-03T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-49",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-04T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-50",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-04T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-51",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-05T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-52",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-05T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-53",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-06T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-54",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-06T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-55",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-07T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-56",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-07T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-57",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-08T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-58",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-08T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-59",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-09T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-60",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-09T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-61",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-10T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-62",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-10T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-63",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-11T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-64",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-11T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-65",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-12T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-66",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-12T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-67",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-13T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-68",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-13T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-69",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-14T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-70",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-14T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-71",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-15T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-72",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-15T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-73",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-16T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-74",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-16T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-75",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-17T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-76",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-17T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-77",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-18T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-78",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-18T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-79",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-19T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-80",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-19T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-81",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-20T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-82",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-20T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-83",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-21T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-84",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-21T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-85",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-22T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-86",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-22T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-87",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-23T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-88",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-23T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-89",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-24T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-90",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-24T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-91",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-25T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-92",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-25T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-93",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-26T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-94",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-26T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-95",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-27T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-96",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-27T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-97",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-28T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-98",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-28T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "PutObject",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-99",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": false,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-29T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBucket",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-100",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-29T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBucket",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-101",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-30T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBucket",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-102",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-06-30T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBucket",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-103",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-07-01T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBucket",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-104",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-07-01T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBucket",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-105",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-07-02T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBucket",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-106",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-07-02T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBucket",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-107",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-07-03T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBucket",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-108",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-07-03T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBucket",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-109",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-07-04T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBucket",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-110",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-07-04T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBucket",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-111",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-07-05T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBucket",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-112",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-07-05T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBucket",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-113",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-07-06T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBucket",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-114",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-07-06T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBucket",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-115",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-07-07T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBucket",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-116",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-07-07T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBucket",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-117",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-07-08T00:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBucket",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-118",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  },
+  {
+   "eventVersion": "1.08",
+   "eventTime": "2026-07-08T12:00:00Z",
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBucket",
+   "awsRegion": "ap-northeast-2",
+   "sourceIPAddress": "10.0.3.14",
+   "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROAEXAMPLEID:glue-job",
+    "arn": "arn:aws:sts::123456789012:assumed-role/data-engineer/glue-job-119",
+    "accountId": "123456789012",
+    "sessionContext": {
+     "sessionIssuer": {
+      "type": "Role",
+      "userName": "data-engineer",
+      "arn": "arn:aws:iam::123456789012:role/data-engineer"
+     }
+    }
+   },
+   "requestParameters": {
+    "bucketName": "acme-data-lake"
+   },
+   "readOnly": true,
+   "managementEvent": false,
+   "recipientAccountId": "123456789012"
+  }
+ ]
+}

@@ -1,0 +1,328 @@
+{
+  "schema": "iacsec.report/v1",
+  "repo": "repo6-scale",
+  "stats": {
+    "principals": 5,
+    "findings_total": 2,
+    "confirmed": 2,
+    "potential": 0,
+    "critical": 1,
+    "high": 1,
+    "chokepoints": [
+      "aws_iam_role.jump"
+    ],
+    "catalog_version": "2026.07-pin1"
+  },
+  "ingestion_manifest": {
+    "detectedRoots": [
+      "."
+    ],
+    "analyzedRoot": ".",
+    "filesRead": [
+      {
+        "path": "iam.tf",
+        "type": "tf",
+        "bytes": 2424
+      }
+    ],
+    "filesSkipped": [],
+    "unresolvedRefs": 0,
+    "secretsFlagged": [],
+    "unsupportedDetected": [],
+    "counts": {
+      "attachment": 1,
+      "policy": 5,
+      "role": 5
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "aws_iam_role.jump",
+        "kind": "principal",
+        "label": "jump",
+        "meta": {
+          "addr": "aws_iam_role.jump"
+        }
+      },
+      {
+        "id": "aws_iam_role.ops",
+        "kind": "principal",
+        "label": "ops",
+        "meta": {
+          "addr": "aws_iam_role.ops"
+        }
+      },
+      {
+        "id": "aws_iam_role.svc1",
+        "kind": "principal",
+        "label": "svc1",
+        "meta": {
+          "addr": "aws_iam_role.svc1"
+        }
+      },
+      {
+        "id": "aws_iam_role.svc2",
+        "kind": "principal",
+        "label": "svc2",
+        "meta": {
+          "addr": "aws_iam_role.svc2"
+        }
+      },
+      {
+        "id": "aws_iam_role.svc3",
+        "kind": "principal",
+        "label": "svc3",
+        "meta": {
+          "addr": "aws_iam_role.svc3"
+        }
+      },
+      {
+        "id": "res:*",
+        "kind": "resource",
+        "label": "*",
+        "meta": {}
+      },
+      {
+        "id": "svc:iam",
+        "kind": "service",
+        "label": "iam",
+        "meta": {}
+      }
+    ],
+    "edges": [
+      {
+        "src": "aws_iam_role.jump",
+        "dst": "aws_iam_role.ops",
+        "kind": "CAN_ASSUME",
+        "justification": "sts:AssumeRole → 관리자 역할 도달"
+      },
+      {
+        "src": "aws_iam_role.ops",
+        "dst": "res:*",
+        "kind": "ALLOWS",
+        "justification": "SERVICE-ADMIN:CONFIRMED"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:iam",
+        "kind": "ON",
+        "justification": "iam"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "REACH-ASSUME-ADMIN-03c9ff46",
+      "rule": "REACH-ASSUME-ADMIN",
+      "title": "AssumeRole로 관리자 역할 도달(ops)",
+      "tier": "CONFIRMED",
+      "severity": "critical",
+      "principal": "aws_iam_role.jump",
+      "resources": [
+        "aws_iam_role.ops"
+      ],
+      "actions": [
+        "sts:AssumeRole"
+      ],
+      "chokepoint": true,
+      "reason_potential": "",
+      "source_file": "iam.tf",
+      "source_line": 57,
+      "source_snippet": [
+        {
+          "line": 57,
+          "text": "resource \"aws_iam_role\" \"jump\" {"
+        },
+        {
+          "line": 58,
+          "text": "  name = \"jump\""
+        },
+        {
+          "line": 59,
+          "text": "  assume_role_policy = <<TRUST"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "sts:AssumeRole 보유",
+          "passed": true,
+          "detail": "Resource=*"
+        },
+        {
+          "check": "대상 역할이 관리자",
+          "passed": true,
+          "detail": "aws_iam_role.ops 는 CONFIRMED 관리자"
+        },
+        {
+          "check": "경로",
+          "passed": true,
+          "detail": "aws_iam_role.jump → (assume) → aws_iam_role.ops"
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": true,
+          "detail": "없음"
+        }
+      ],
+      "evidence": {
+        "standard": "Attack Path (도달성)",
+        "technique": "AssumeRole 체인으로 관리자 도달",
+        "explain_ko": "이 주체는 sts:AssumeRole 로 관리자 권한 역할을 위임받아, 사실상 관리자 권한에 도달합니다(권한 상승 경로).",
+        "remediation_ko": "AssumeRole 대상을 최소 역할로 제한하고 관리자 역할의 신뢰 주체를 좁히세요.",
+        "suggested_fix": "# AssumeRole 대상을 최소 역할로 제한(Resource='*' 금지)\nstatement {\n  effect    = \"Allow\"\n  actions   = [\"sts:AssumeRole\"]\n  resources = [\"arn:aws:iam::<ACCOUNT>:role/read-only\"]  # 관리자 역할 제외\n}",
+        "refs": [],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "method": "NONE",
+        "detail": "부여 액션 기반 형식검증 대상 아님(그래프·신뢰 규칙)"
+      }
+    },
+    {
+      "id": "SERVICE-ADMIN-b082998f",
+      "rule": "SERVICE-ADMIN",
+      "title": "서비스 관리자 권한(iam:*)",
+      "tier": "CONFIRMED",
+      "severity": "high",
+      "principal": "aws_iam_role.ops",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "iam:*"
+      ],
+      "chokepoint": false,
+      "reason_potential": "",
+      "source_file": "iam.tf",
+      "source_line": 47,
+      "source_snippet": [
+        {
+          "line": 47,
+          "text": "resource \"aws_iam_role\" \"ops\" {"
+        },
+        {
+          "line": 48,
+          "text": "  name = \"ops\""
+        },
+        {
+          "line": 49,
+          "text": "  assume_role_policy = <<TRUST"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "서비스 와일드카드 액션",
+          "passed": true,
+          "detail": "iam:*"
+        },
+        {
+          "check": "Resource='*'",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "evidence": {
+        "standard": "AWS Well-Architected SEC03",
+        "technique": "Service-wide Admin (서비스 전체 관리자)",
+        "explain_ko": "특정 서비스 전체(iam:* 등)에 대한 관리 권한은 권한 상승·자원 조작의 발판이 됩니다.",
+        "remediation_ko": "와일드카드 액션을 구체 액션 목록으로 대체하고 리소스 ARN을 명시하세요.",
+        "suggested_fix": "# iam:* 같은 서비스 전체 와일드카드를 구체 액션으로 대체\nactions = [\n  \"iam:GetRole\", \"iam:ListRolePolicies\"   # 예시 — 필요한 읽기 액션만\n]\n# 쓰기·정책변경 액션은 별도 관리자 역할로 분리",
+        "refs": [],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "서비스 관리자 액션 ['iam:*']"
+      }
+    }
+  ],
+  "verification_summary": {
+    "method": "CROSS_CHECK",
+    "verified": 1,
+    "disagreements": 0,
+    "unverified": 1,
+    "z3": false
+  },
+  "inventory": {
+    "aws_iam_role.jump": {
+      "roleName": "jump",
+      "services": [
+        "sts"
+      ],
+      "allServices": false,
+      "actions": [
+        "sts:AssumeRole"
+      ],
+      "resources": [
+        "*"
+      ]
+    },
+    "aws_iam_role.ops": {
+      "roleName": "ops",
+      "services": [
+        "iam"
+      ],
+      "allServices": false,
+      "actions": [
+        "iam:*"
+      ],
+      "resources": [
+        "*"
+      ]
+    },
+    "aws_iam_role.svc1": {
+      "roleName": "svc1",
+      "services": [
+        "s3"
+      ],
+      "allServices": false,
+      "actions": [
+        "s3:GetObject"
+      ],
+      "resources": [
+        "arn:aws:s3:::b1/*"
+      ]
+    },
+    "aws_iam_role.svc2": {
+      "roleName": "svc2",
+      "services": [
+        "s3"
+      ],
+      "allServices": false,
+      "actions": [
+        "s3:GetObject"
+      ],
+      "resources": [
+        "arn:aws:s3:::b2/*"
+      ]
+    },
+    "aws_iam_role.svc3": {
+      "roleName": "svc3",
+      "services": [
+        "s3"
+      ],
+      "allServices": false,
+      "actions": [
+        "s3:GetObject"
+      ],
+      "resources": [
+        "arn:aws:s3:::b3/*"
+      ]
+    }
+  },
+  "unused_permissions": [],
+  "usage_manifest": null
+}

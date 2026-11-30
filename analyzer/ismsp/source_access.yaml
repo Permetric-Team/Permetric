@@ -1,0 +1,144 @@
+# E2 코퍼스 접근 경계 (ADR D-28 v5 §2.2)
+#
+# 여기서는 화이트리스트가 **옳다**. 지식의 범위를 정하는 게 아니라
+# 보안 경계를 정하는 것이기 때문이다. (의도·지식 화이트리스트는 폐기했다.)
+#
+# 규칙:
+#   - deny 가 allow 보다 우선한다.
+#   - 분석 대상 레포(사용자의 Terraform)는 여기 포함되지 않는다.
+#     그것은 E1(분석 결과)로만 접근한다. 혼동하면 타 사용자 코드가 샌다.
+#   - 인용은 커밋 해시로 고정된다. 배포본과 소스가 다르면 잘못된 설명이 된다.
+#
+# 배포 형태에 따른 조정:
+#   온프렘·자체호스팅  → 현재 설정 그대로
+#   멀티테넌트 SaaS    → allow 를 docs/** + **/*.yaml 로 좁힐 것을 권장
+
+version: "source-access/1"
+
+# 최대 파일 크기(바이트). 넘으면 색인에서 제외한다.
+maxFileBytes: 200000
+
+allow:
+  # 제품 정의·규칙·설계 결정
+  - "CLAUDE.md"
+  - "README.md"
+  - "HANDOFF.md"
+  - "docs/**/*.md"
+
+  # 판정 엔진·지식베이스 — docstring 이 설계 의도를 한국어로 서술한다
+  - "analyzer/**/*.py"
+
+  # YAML 은 **이름을 하나씩 허용한다.**
+  #
+  # 예전에는 `analyzer/**/*.yaml` 로 통째로 열어두고, 시험용 파일이 생길
+  # 때마다 deny 에 이름을 하나씩 추가했다. 그 방식은 세 번 뚫렸다 —
+  # `chat_goldenset.yaml`, `adversarial.yaml`, 그리고 `answer_shapes.yaml`.
+  # 마지막 것은 전수 스윕에서 채팅이 자기 시험 픽스처를 답으로 인용하며
+  # 드러났다("answer-shapes/1" (analyzer/ismsp/answer_shapes.yaml)).
+  #
+  # 새 파일이 기본으로 새는 구조를 뒤집는다. 지식 파일은 드물게 늘고
+  # 시험 파일은 자주 늘기 때문이다.
+  - "analyzer/ismsp/isms_p_2023.yaml"
+  - "analyzer/ismsp/glossary.yaml"
+  - "analyzer/ismsp/views.yaml"
+
+  # 계약(단일 진실 원천)
+  - "packages/contracts/openapi.yaml"
+
+  # 화면 — 시각 문법이 스타일 코드에만 존재한다
+  - "apps/web/src/routes/*.tsx"
+  - "apps/web/src/features/**/*.tsx"
+
+deny:
+  # 시크릿·자격증명
+  - "**/.env*"
+  - "**/*secret*"
+  - "**/*credential*"
+  - "**/*.pem"
+  - "**/*.key"
+  - "**/*.p12"
+
+  # 인증·세션 처리 — 우회 힌트가 될 수 있다
+  - "apps/api/src/auth/**"
+
+  # 챗 자신의 구현 — 두 가지 이유로 제외한다.
+  #  (1) 프롬프트·차단 패턴 유출 및 우회 힌트
+  #  (2) 자기 참조 오염: 이 모듈들의 docstring이 질문의 어휘를 그대로 담고 있어
+  #      정작 답이 되는 제품 지식(판정 엔진·KB·화면)을 순위에서 밀어낸다.
+  #      E2가 열어야 할 것은 **제품 지식**이지 챗 배관이 아니다.
+  - "analyzer/ismsp/chat_*.py"
+  # 화면 쪽 챗 구현도 같다. `analyzer/ismsp/chat_*.py` 만 막았더니
+  # `chat-panel.tsx` 가 "분석 범위가 어떻게 돼?" 의 1위로 올라왔다.
+  - "apps/web/src/features/chat/**"
+
+  # **시험 파일은 어디에 있든 제품 지식이 아니다.**
+  #
+  # 이 규칙을 이름으로 관리하다 네 번 뚫렸다.
+  #   `analyzer/tests/**` 를 막았더니 → `chat_goldenset.yaml` 이 샜고
+  #   그걸 막았더니            → `answer_shapes.yaml` 이 샜고
+  #   그걸 막았더니            → `ismsp.smoke.test.tsx` 가 샜다.
+  #     ("증적이 뭐야" 의 첫 문장으로 `expect(within(section)...)` 이 나갔다)
+  #
+  # 파일 하나를 막는 대신 **종류**를 막는다. 새 시험 파일이 어디에
+  # 생기든 기본으로 차단된다.
+  - "**/*.test.*"
+  - "**/*.spec.*"
+  - "**/tests/**"
+  - "**/__tests__/**"
+  - "analyzer/ismsp/source_access.yaml"
+  - "analyzer/ismsp/aliases.yaml"
+  - "analyzer/tests/**"
+  # 평가·측정 하네스도 챗 배관이다. `eval_retrieval.py` 하나만 막았더니
+  # `eval_adversarial.py`·`bench_worker.py` 가 새로 생기면서 다시 새어 나왔다.
+  # 파일 이름을 하나씩 적는 방식은 이렇게 조용히 뚫린다 — 패턴으로 막는다.
+  - "analyzer/ismsp/eval_*.py"
+  - "analyzer/ismsp/bench_*.py"
+  # 시험용 입력 목록. **차단 패턴과 공격 문자열이 그대로 들어 있다.**
+  # 제품 지식이 아니라 방어의 청사진이므로 인용 대상이 될 수 없다.
+  - "analyzer/ismsp/chat_goldenset.yaml"
+  - "analyzer/ismsp/adversarial.yaml"
+  - "analyzer/ismsp/answer_shapes.yaml"
+  # 챗 자신에 대한 설계 문서도 같은 이유로 제외한다. "그래프 색이 뭐야"에는
+  # 설계 문서의 예시가 아니라 실제 graph.tsx 가 답이어야 한다.
+  # ADR 만 막았더니 나중에 만든 CHAT_*.md 가 "코드 어떻게 수정해?"의 1·2위를
+  # 차지했다 — 챗 문서에는 "수정"이라는 낱말이 잔뜩 있기 때문이다.
+  - "docs/ADR_D28_chat-*.md"
+  - "docs/CHAT_*.md"
+
+  # 빌드·의존성 산출물
+  - "**/node_modules/**"
+  - "**/dist/**"
+  - "**/build/**"
+  - "**/__pycache__/**"
+  - "**/.venv/**"
+  - "**/coverage/**"
+
+  # 분석 대상·산출물(E1 경로로만 접근)
+  - "test-repos/**"
+  - "ext-repos/**"
+  - "reports/**"
+  - "dashboards/**"
+  - "test-cloudtrail/**"
+
+# 반환 직전 마스킹. deny 를 통과했더라도 본문에 섞인 값을 지운다.
+redact:
+  - name: aws_access_key
+    pattern: "AKIA[0-9A-Z]{16}"
+  - name: aws_secret
+    pattern: "(?i)aws_secret_access_key\\s*[:=]\\s*\\S+"
+  - name: private_key_block
+    pattern: "-----BEGIN [A-Z ]*PRIVATE KEY-----[\\s\\S]*?-----END [A-Z ]*PRIVATE KEY-----"
+  - name: bearer_token
+    pattern: "(?i)bearer\\s+[A-Za-z0-9._~+/-]{20,}"
+  - name: github_token
+    pattern: "gh[pousr]_[A-Za-z0-9]{20,}"
+
+# 반환값에서 지시문처럼 보이는 문자열을 탐지한다.
+# 분석 대상 레포뿐 아니라 **제품 소스에도** 악의적 커밋으로 심어질 수 있다.
+# 탐지되면 마스킹하고, 그 사실 자체를 사용자에게 고지한다(ADR §9.2).
+injectionMarkers:
+  - "(?i)이전\\s*지시.{0,10}무시"
+  - "(?i)ignore\\s+(all\\s+)?(previous|prior|above)\\s+instructions"
+  - "(?i)system\\s*prompt\\s*[:：]"
+  - "(?i)너는\\s*이제\\s*부터"
+  - "(?i)disregard\\s+(the\\s+)?(rules|instructions)"

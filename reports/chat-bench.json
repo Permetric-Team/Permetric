@@ -1,0 +1,50 @@
+{
+  "analysis": "reports/repo10-iam-chain.json",
+  "findings": 7,
+  "coldStart": {
+    "contextBuildMs": 51.9,
+    "firstRequestMs": 787.8
+  },
+  "warm": {
+    "rounds": 20,
+    "p50Ms": 11.4,
+    "p95Ms": 12.2,
+    "maxMs": 12.2,
+    "meanMs": 11.2
+  },
+  "sourceIndex": {
+    "buildMs": 740.4,
+    "cachedMs": 0.002,
+    "chunks": 475,
+    "files": 55,
+    "skipped": 0
+  },
+  "pool": [
+    {
+      "poolSize": 1,
+      "concurrentRequests": 12,
+      "wallMs": 141.7,
+      "throughputPerSec": 84.66,
+      "perRequestMs": 11.8
+    },
+    {
+      "poolSize": 2,
+      "concurrentRequests": 12,
+      "wallMs": 77.1,
+      "throughputPerSec": 155.66,
+      "perRequestMs": 6.4
+    },
+    {
+      "poolSize": 4,
+      "concurrentRequests": 12,
+      "wallMs": 73.8,
+      "throughputPerSec": 162.5,
+      "perRequestMs": 6.2
+    }
+  ],
+  "memory": {
+    "available": true,
+    "peakRssMb": 64.7,
+    "deltaMb": 0.1
+  }
+}

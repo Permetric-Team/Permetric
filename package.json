@@ -1,0 +1,25 @@
+{
+  "name": "iacsec-platform",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@iacsec/api & npm run dev --workspace=@iacsec/web",
+    "dev:api": "npm run dev --workspace=@iacsec/api",
+    "dev:web": "npm run dev --workspace=@iacsec/web",
+    "build": "npm run generate:types && npm run build --workspace=@iacsec/api && npm run build --workspace=@iacsec/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "type-check": "npm run type-check --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "generate:types": "npm run generate --workspace=@iacsec/contracts",
+    "clean": "npm run clean --workspaces --if-present"
+  },
+  "allowScripts": {
+    "better-sqlite3@11.10.0": true
+  }
+}

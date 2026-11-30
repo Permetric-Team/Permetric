@@ -1,0 +1,747 @@
+{
+  "schema": "iacsec.report/v1",
+  "repo": "repo1-mixed",
+  "stats": {
+    "principals": 5,
+    "findings_total": 7,
+    "confirmed": 6,
+    "potential": 1,
+    "critical": 6,
+    "high": 1,
+    "chokepoints": [
+      "aws_iam_role.admin",
+      "aws_iam_role.cond",
+      "aws_iam_role.deployer",
+      "aws_iam_role.lowpriv"
+    ],
+    "catalog_version": "2026.07-pin1"
+  },
+  "ingestion_manifest": {
+    "detectedRoots": [
+      "."
+    ],
+    "analyzedRoot": ".",
+    "filesRead": [
+      {
+        "path": "iam.tf",
+        "type": "tf",
+        "bytes": 2510
+      },
+      {
+        "path": "s3.tf",
+        "type": "tf",
+        "bytes": 272
+      }
+    ],
+    "filesSkipped": [],
+    "unresolvedRefs": 0,
+    "secretsFlagged": [],
+    "unsupportedDetected": [],
+    "counts": {
+      "policy": 5,
+      "role": 4,
+      "s3_bucket_policy": 1,
+      "user": 1
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "aws_iam_role.admin",
+        "kind": "principal",
+        "label": "admin",
+        "meta": {
+          "addr": "aws_iam_role.admin"
+        }
+      },
+      {
+        "id": "aws_iam_role.cond",
+        "kind": "principal",
+        "label": "cond",
+        "meta": {
+          "addr": "aws_iam_role.cond"
+        }
+      },
+      {
+        "id": "aws_iam_role.deployer",
+        "kind": "principal",
+        "label": "deployer",
+        "meta": {
+          "addr": "aws_iam_role.deployer"
+        }
+      },
+      {
+        "id": "aws_iam_role.lowpriv",
+        "kind": "principal",
+        "label": "lowpriv",
+        "meta": {
+          "addr": "aws_iam_role.lowpriv"
+        }
+      },
+      {
+        "id": "aws_iam_user.ci",
+        "kind": "principal",
+        "label": "ci",
+        "meta": {
+          "addr": "aws_iam_user.ci"
+        }
+      },
+      {
+        "id": "aws_s3_bucket_policy.pub",
+        "kind": "principal",
+        "label": "pub",
+        "meta": {
+          "addr": "aws_s3_bucket_policy.pub"
+        }
+      },
+      {
+        "id": "res:*",
+        "kind": "resource",
+        "label": "*",
+        "meta": {}
+      },
+      {
+        "id": "res:arn:aws:s3:::data-bucket/*",
+        "kind": "resource",
+        "label": "arn:aws:s3:::data-bucket/*",
+        "meta": {}
+      },
+      {
+        "id": "svc:*",
+        "kind": "service",
+        "label": "*",
+        "meta": {}
+      },
+      {
+        "id": "svc:iam",
+        "kind": "service",
+        "label": "iam",
+        "meta": {}
+      },
+      {
+        "id": "svc:s3",
+        "kind": "service",
+        "label": "s3",
+        "meta": {}
+      }
+    ],
+    "edges": [
+      {
+        "src": "aws_iam_role.admin",
+        "dst": "res:*",
+        "kind": "ESCALATES_TO",
+        "justification": "ADMIN-WILDCARD:CONFIRMED"
+      },
+      {
+        "src": "aws_iam_role.cond",
+        "dst": "res:*",
+        "kind": "ESCALATES_TO",
+        "justification": "ADMIN-WILDCARD:POTENTIAL"
+      },
+      {
+        "src": "aws_iam_role.deployer",
+        "dst": "res:*",
+        "kind": "ESCALATES_TO",
+        "justification": "PRIVESC-PASSROLE:CONFIRMED"
+      },
+      {
+        "src": "aws_iam_role.lowpriv",
+        "dst": "aws_iam_role.admin",
+        "kind": "CAN_ASSUME",
+        "justification": "sts:AssumeRole → 관리자 역할 도달"
+      },
+      {
+        "src": "aws_iam_role.lowpriv",
+        "dst": "aws_iam_role.deployer",
+        "kind": "CAN_ASSUME",
+        "justification": "sts:AssumeRole → 관리자 역할 도달"
+      },
+      {
+        "src": "aws_iam_user.ci",
+        "dst": "res:*",
+        "kind": "ALLOWS",
+        "justification": "CRED-THEFT:CONFIRMED"
+      },
+      {
+        "src": "aws_s3_bucket_policy.pub",
+        "dst": "res:arn:aws:s3:::data-bucket/*",
+        "kind": "ALLOWS",
+        "justification": "S3-PUBLIC:CONFIRMED"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:*",
+        "kind": "ON",
+        "justification": "*"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:iam",
+        "kind": "ON",
+        "justification": "iam"
+      },
+      {
+        "src": "res:arn:aws:s3:::data-bucket/*",
+        "dst": "svc:s3",
+        "kind": "ON",
+        "justification": "s3"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "ADMIN-WILDCARD-a06a7574",
+      "rule": "ADMIN-WILDCARD",
+      "title": "전체 관리자 권한(Action:* Resource:*)",
+      "tier": "CONFIRMED",
+      "severity": "critical",
+      "principal": "aws_iam_role.admin",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "*"
+      ],
+      "chokepoint": true,
+      "reason_potential": "",
+      "source_file": "iam.tf",
+      "source_line": 2,
+      "source_snippet": [
+        {
+          "line": 2,
+          "text": "resource \"aws_iam_role\" \"admin\" {"
+        },
+        {
+          "line": 3,
+          "text": "  name = \"admin-role\""
+        },
+        {
+          "line": 4,
+          "text": "  assume_role_policy = <<TRUST"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": "Sid=-"
+        },
+        {
+          "check": "Action에 '*' 포함",
+          "passed": true,
+          "detail": "전체 액션 허용"
+        },
+        {
+          "check": "Resource='*'",
+          "passed": true,
+          "detail": "전체 리소스"
+        },
+        {
+          "check": "Deny/Boundary로 축소되는가",
+          "passed": true,
+          "detail": "축소 없음"
+        }
+      ],
+      "evidence": {
+        "standard": "CIS AWS 1.16 / AWS Well-Architected SEC03",
+        "technique": "Excessive Privilege (전체 관리자)",
+        "explain_ko": "이 주체는 Action:* / Resource:* 를 부여받아 계정의 모든 리소스를 제어할 수 있습니다. 최소 권한 원칙에 정면으로 위배됩니다.",
+        "remediation_ko": "권한을 실제 필요한 액션·리소스로 축소하고, 관리 작업은 별도 승인 경계(Permissions Boundary)로 제한하세요.",
+        "suggested_fix": "# 와일드카드(*) 대신 실제 필요한 액션·리소스만 허용\nstatement {\n  effect    = \"Allow\"\n  actions   = [\"s3:GetObject\", \"s3:PutObject\"]   # 예시 — 실제 사용 액션으로 교체\n  resources = [\"arn:aws:s3:::my-bucket/*\"]        # 특정 ARN으로 제한\n}",
+        "refs": [
+          "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+        ],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "Action:* · Resource:*"
+      }
+    },
+    {
+      "id": "CRED-THEFT-687c307a",
+      "rule": "CRED-THEFT",
+      "title": "자격증명 탈취 가능(iam:CreateAccessKey)",
+      "tier": "CONFIRMED",
+      "severity": "critical",
+      "principal": "aws_iam_user.ci",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "iam:CreateAccessKey"
+      ],
+      "chokepoint": false,
+      "reason_potential": "",
+      "source_file": "iam.tf",
+      "source_line": 35,
+      "source_snippet": [
+        {
+          "line": 35,
+          "text": "resource \"aws_iam_user\" \"ci\" { name = \"ci-user\" }"
+        },
+        {
+          "line": 36,
+          "text": "resource \"aws_iam_user_policy\" \"ci_p\" {"
+        },
+        {
+          "line": 37,
+          "text": "  name = \"ci-inline\""
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "자격증명 생성/변경 액션",
+          "passed": true,
+          "detail": "iam:CreateAccessKey"
+        },
+        {
+          "check": "Resource 범위",
+          "passed": true,
+          "detail": "*"
+        }
+      ],
+      "evidence": {
+        "standard": "MITRE ATT&CK T1098 / Rhino iam_createkey",
+        "technique": "자격증명 생성·탈취",
+        "explain_ko": "다른 사용자의 액세스 키/로그인 프로필을 생성·변경할 수 있어 타 사용자 계정을 탈취할 수 있습니다.",
+        "remediation_ko": "자격증명 생성 액션을 self(계정 소유 리소스)로만 제한하세요.",
+        "suggested_fix": "# 액세스 키 관리는 '자기 자신'으로만 제한(${aws:username} 변수 사용)\nstatement {\n  effect    = \"Allow\"\n  actions   = [\"iam:CreateAccessKey\", \"iam:DeleteAccessKey\"]\n  resources = [\"arn:aws:iam::<ACCOUNT>:user/$${aws:username}\"]  # 타 사용자 대상 차단\n}",
+        "refs": [],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "자격증명 생성 액션 ['iam:CreateAccessKey']"
+      }
+    },
+    {
+      "id": "PRIVESC-PASSROLE-1fb0bb21",
+      "rule": "PRIVESC-PASSROLE",
+      "title": "PassRole+서비스 생성 권한상승",
+      "tier": "CONFIRMED",
+      "severity": "critical",
+      "principal": "aws_iam_role.deployer",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "iam:PassRole",
+        "lambda:CreateFunction",
+        "lambda:InvokeFunction"
+      ],
+      "chokepoint": true,
+      "reason_potential": "",
+      "source_file": "iam.tf",
+      "source_line": 17,
+      "source_snippet": [
+        {
+          "line": 17,
+          "text": "resource \"aws_iam_role\" \"deployer\" {"
+        },
+        {
+          "line": 18,
+          "text": "  name = \"deployer\""
+        },
+        {
+          "line": 19,
+          "text": "  assume_role_policy = <<TRUST"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "iam:PassRole 보유",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "서비스 생성 액션 보유",
+          "passed": true,
+          "detail": "lambda:CreateFunction,lambda:InvokeFunction"
+        },
+        {
+          "check": "전달 역할로 권한 승계 가능",
+          "passed": true,
+          "detail": "생성 리소스가 PassRole 대상 역할로 실행"
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": true,
+          "detail": "없음"
+        }
+      ],
+      "evidence": {
+        "standard": "MITRE ATT&CK T1548 / Rhino iam_passrole",
+        "technique": "PassRole + 서비스 생성 권한상승",
+        "explain_ko": "iam:PassRole 과 리소스 생성 권한(lambda/ec2 등)을 함께 가지면, 더 높은 권한의 역할을 새 리소스에 부여해 그 권한으로 코드를 실행할 수 있습니다.",
+        "remediation_ko": "PassRole 대상 역할을 특정 ARN으로 제한하고, iam:PassRole 에 서비스 조건(iam:PassedToService)을 부여하세요.",
+        "suggested_fix": "# PassRole 대상을 특정 역할로 좁히고 전달 서비스를 조건으로 못박기\nstatement {\n  effect    = \"Allow\"\n  actions   = [\"iam:PassRole\"]\n  resources = [\"arn:aws:iam::<ACCOUNT>:role/lambda-exec-role\"]  # * 금지\n  condition {\n    test     = \"StringEquals\"\n    variable = \"iam:PassedToService\"\n    values   = [\"lambda.amazonaws.com\"]\n  }\n}",
+        "refs": [
+          "https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/"
+        ],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "iam:PassRole=True·서비스생성['lambda:CreateFunction', 'lambda:InvokeFunction']"
+      }
+    },
+    {
+      "id": "REACH-ASSUME-ADMIN-76c308ab",
+      "rule": "REACH-ASSUME-ADMIN",
+      "title": "AssumeRole로 관리자 역할 도달(deployer)",
+      "tier": "CONFIRMED",
+      "severity": "critical",
+      "principal": "aws_iam_role.lowpriv",
+      "resources": [
+        "aws_iam_role.deployer"
+      ],
+      "actions": [
+        "sts:AssumeRole"
+      ],
+      "chokepoint": true,
+      "reason_potential": "",
+      "source_file": "iam.tf",
+      "source_line": 45,
+      "source_snippet": [
+        {
+          "line": 45,
+          "text": "resource \"aws_iam_role\" \"lowpriv\" {"
+        },
+        {
+          "line": 46,
+          "text": "  name = \"lowpriv\""
+        },
+        {
+          "line": 47,
+          "text": "  assume_role_policy = <<TRUST"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "sts:AssumeRole 보유",
+          "passed": true,
+          "detail": "Resource=*"
+        },
+        {
+          "check": "대상 역할이 관리자",
+          "passed": true,
+          "detail": "aws_iam_role.deployer 는 CONFIRMED 관리자"
+        },
+        {
+          "check": "경로",
+          "passed": true,
+          "detail": "aws_iam_role.lowpriv → (assume) → aws_iam_role.deployer"
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": true,
+          "detail": "없음"
+        }
+      ],
+      "evidence": {
+        "standard": "Attack Path (도달성)",
+        "technique": "AssumeRole 체인으로 관리자 도달",
+        "explain_ko": "이 주체는 sts:AssumeRole 로 관리자 권한 역할을 위임받아, 사실상 관리자 권한에 도달합니다(권한 상승 경로).",
+        "remediation_ko": "AssumeRole 대상을 최소 역할로 제한하고 관리자 역할의 신뢰 주체를 좁히세요.",
+        "suggested_fix": "# AssumeRole 대상을 최소 역할로 제한(Resource='*' 금지)\nstatement {\n  effect    = \"Allow\"\n  actions   = [\"sts:AssumeRole\"]\n  resources = [\"arn:aws:iam::<ACCOUNT>:role/read-only\"]  # 관리자 역할 제외\n}",
+        "refs": [],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "method": "NONE",
+        "detail": "부여 액션 기반 형식검증 대상 아님(그래프·신뢰 규칙)"
+      }
+    },
+    {
+      "id": "REACH-ASSUME-ADMIN-a7e1a841",
+      "rule": "REACH-ASSUME-ADMIN",
+      "title": "AssumeRole로 관리자 역할 도달(admin)",
+      "tier": "CONFIRMED",
+      "severity": "critical",
+      "principal": "aws_iam_role.lowpriv",
+      "resources": [
+        "aws_iam_role.admin"
+      ],
+      "actions": [
+        "sts:AssumeRole"
+      ],
+      "chokepoint": true,
+      "reason_potential": "",
+      "source_file": "iam.tf",
+      "source_line": 45,
+      "source_snippet": [
+        {
+          "line": 45,
+          "text": "resource \"aws_iam_role\" \"lowpriv\" {"
+        },
+        {
+          "line": 46,
+          "text": "  name = \"lowpriv\""
+        },
+        {
+          "line": 47,
+          "text": "  assume_role_policy = <<TRUST"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "sts:AssumeRole 보유",
+          "passed": true,
+          "detail": "Resource=*"
+        },
+        {
+          "check": "대상 역할이 관리자",
+          "passed": true,
+          "detail": "aws_iam_role.admin 는 CONFIRMED 관리자"
+        },
+        {
+          "check": "경로",
+          "passed": true,
+          "detail": "aws_iam_role.lowpriv → (assume) → aws_iam_role.admin"
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": true,
+          "detail": "없음"
+        }
+      ],
+      "evidence": {
+        "standard": "Attack Path (도달성)",
+        "technique": "AssumeRole 체인으로 관리자 도달",
+        "explain_ko": "이 주체는 sts:AssumeRole 로 관리자 권한 역할을 위임받아, 사실상 관리자 권한에 도달합니다(권한 상승 경로).",
+        "remediation_ko": "AssumeRole 대상을 최소 역할로 제한하고 관리자 역할의 신뢰 주체를 좁히세요.",
+        "suggested_fix": "# AssumeRole 대상을 최소 역할로 제한(Resource='*' 금지)\nstatement {\n  effect    = \"Allow\"\n  actions   = [\"sts:AssumeRole\"]\n  resources = [\"arn:aws:iam::<ACCOUNT>:role/read-only\"]  # 관리자 역할 제외\n}",
+        "refs": [],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "method": "NONE",
+        "detail": "부여 액션 기반 형식검증 대상 아님(그래프·신뢰 규칙)"
+      }
+    },
+    {
+      "id": "S3-PUBLIC-e1637ffd",
+      "rule": "S3-PUBLIC",
+      "title": "S3 버킷 공개 노출(익명 읽기)",
+      "tier": "CONFIRMED",
+      "severity": "high",
+      "principal": "aws_s3_bucket_policy.pub",
+      "resources": [
+        "arn:aws:s3:::data-bucket/*"
+      ],
+      "actions": [
+        "s3:GetObject"
+      ],
+      "chokepoint": false,
+      "reason_potential": "",
+      "source_file": "s3.tf",
+      "source_line": 2,
+      "source_snippet": [
+        {
+          "line": 2,
+          "text": "resource \"aws_s3_bucket_policy\" \"pub\" {"
+        },
+        {
+          "line": 3,
+          "text": "  bucket = \"data-bucket\""
+        },
+        {
+          "line": 4,
+          "text": "  policy = <<POLICY"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "Principal='*'(익명)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "객체 읽기 액션",
+          "passed": true,
+          "detail": "s3:GetObject"
+        },
+        {
+          "check": "Condition 제한",
+          "passed": true,
+          "detail": "없음"
+        }
+      ],
+      "evidence": {
+        "standard": "CIS AWS 2.1 / S3 Block Public Access",
+        "technique": "S3 버킷 공개 노출",
+        "explain_ko": "버킷 정책이 익명(Principal:*)에게 객체 읽기를 허용해 데이터가 공개될 수 있습니다.",
+        "remediation_ko": "S3 Block Public Access를 켜고 버킷 정책의 Principal 을 특정 주체로 제한하세요.",
+        "suggested_fix": "# 계정·버킷 수준 공개 차단을 켜기(정책보다 우선 적용)\nresource \"aws_s3_bucket_public_access_block\" \"this\" {\n  bucket                  = aws_s3_bucket.my_bucket.id\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls      = true\n  restrict_public_buckets = true\n}",
+        "refs": [],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "method": "NONE",
+        "detail": "부여 액션 기반 형식검증 대상 아님(그래프·신뢰 규칙)"
+      }
+    },
+    {
+      "id": "ADMIN-WILDCARD-1c2cbe33",
+      "rule": "ADMIN-WILDCARD",
+      "title": "전체 관리자 권한(Action:* Resource:*)",
+      "tier": "POTENTIAL",
+      "severity": "critical",
+      "principal": "aws_iam_role.cond",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "*"
+      ],
+      "chokepoint": true,
+      "reason_potential": "Condition이 존재하여 로컬 시뮬레이터로 판정 불가(3치)",
+      "source_file": "iam.tf",
+      "source_line": 60,
+      "source_snippet": [
+        {
+          "line": 60,
+          "text": "resource \"aws_iam_role\" \"cond\" {"
+        },
+        {
+          "line": 61,
+          "text": "  name = \"cond-admin\""
+        },
+        {
+          "line": 62,
+          "text": "  assume_role_policy = <<TRUST"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": "Sid=-"
+        },
+        {
+          "check": "Action에 '*' 포함",
+          "passed": true,
+          "detail": "전체 액션 허용"
+        },
+        {
+          "check": "Resource='*'",
+          "passed": true,
+          "detail": "전체 리소스"
+        },
+        {
+          "check": "Deny/Boundary로 축소되는가",
+          "passed": false,
+          "detail": "Condition이 존재하여 로컬 시뮬레이터로 판정 불가(3치)"
+        }
+      ],
+      "evidence": {
+        "standard": "CIS AWS 1.16 / AWS Well-Architected SEC03",
+        "technique": "Excessive Privilege (전체 관리자)",
+        "explain_ko": "이 주체는 Action:* / Resource:* 를 부여받아 계정의 모든 리소스를 제어할 수 있습니다. 최소 권한 원칙에 정면으로 위배됩니다.",
+        "remediation_ko": "권한을 실제 필요한 액션·리소스로 축소하고, 관리 작업은 별도 승인 경계(Permissions Boundary)로 제한하세요.",
+        "suggested_fix": "# 와일드카드(*) 대신 실제 필요한 액션·리소스만 허용\nstatement {\n  effect    = \"Allow\"\n  actions   = [\"s3:GetObject\", \"s3:PutObject\"]   # 예시 — 실제 사용 액션으로 교체\n  resources = [\"arn:aws:s3:::my-bucket/*\"]        # 특정 ARN으로 제한\n}",
+        "refs": [
+          "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+        ],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "Action:* · Resource:*"
+      }
+    }
+  ],
+  "verification_summary": {
+    "method": "CROSS_CHECK",
+    "verified": 3,
+    "disagreements": 0,
+    "unverified": 4,
+    "z3": false
+  },
+  "inventory": {
+    "aws_iam_role.admin": {
+      "roleName": "admin-role",
+      "services": [],
+      "allServices": true,
+      "actions": [
+        "*"
+      ],
+      "resources": [
+        "*"
+      ]
+    },
+    "aws_iam_role.cond": {
+      "roleName": "cond-admin",
+      "services": [],
+      "allServices": true,
+      "actions": [
+        "*"
+      ],
+      "resources": [
+        "*"
+      ]
+    },
+    "aws_iam_role.deployer": {
+      "roleName": "deployer",
+      "services": [
+        "iam",
+        "lambda"
+      ],
+      "allServices": false,
+      "actions": [
+        "iam:PassRole",
+        "lambda:CreateFunction",
+        "lambda:InvokeFunction"
+      ],
+      "resources": [
+        "*"
+      ]
+    },
+    "aws_iam_role.lowpriv": {
+      "roleName": "lowpriv",
+      "services": [
+        "sts"
+      ],
+      "allServices": false,
+      "actions": [
+        "sts:AssumeRole"
+      ],
+      "resources": [
+        "*"
+      ]
+    },
+    "aws_iam_user.ci": {
+      "roleName": "ci-user",
+      "services": [
+        "iam"
+      ],
+      "allServices": false,
+      "actions": [
+        "iam:CreateAccessKey"
+      ],
+      "resources": [
+        "*"
+      ]
+    }
+  },
+  "unused_permissions": [],
+  "usage_manifest": null
+}

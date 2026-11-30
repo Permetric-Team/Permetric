@@ -1,0 +1,367 @@
+{
+  "schema": "iacsec.report/v1",
+  "repo": "repo5-completeness",
+  "stats": {
+    "principals": 1,
+    "findings_total": 3,
+    "confirmed": 0,
+    "potential": 3,
+    "critical": 1,
+    "high": 2,
+    "chokepoints": [
+      "aws_iam_role.notaction"
+    ],
+    "catalog_version": "2026.07-pin1"
+  },
+  "ingestion_manifest": {
+    "detectedRoots": [
+      "."
+    ],
+    "analyzedRoot": ".",
+    "filesRead": [
+      {
+        "path": "iam.tf",
+        "type": "tf",
+        "bytes": 761
+      }
+    ],
+    "filesSkipped": [],
+    "unresolvedRefs": 0,
+    "secretsFlagged": [],
+    "unsupportedDetected": [],
+    "counts": {
+      "policy": 1,
+      "role": 1,
+      "s3_bucket_policy": 1
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "aws_iam_role.notaction",
+        "kind": "principal",
+        "label": "notaction",
+        "meta": {
+          "addr": "aws_iam_role.notaction"
+        }
+      },
+      {
+        "id": "aws_s3_bucket_policy.cond_pub",
+        "kind": "principal",
+        "label": "cond_pub",
+        "meta": {
+          "addr": "aws_s3_bucket_policy.cond_pub"
+        }
+      },
+      {
+        "id": "res:*",
+        "kind": "resource",
+        "label": "*",
+        "meta": {}
+      },
+      {
+        "id": "res:arn:aws:s3:::cond-bucket/*",
+        "kind": "resource",
+        "label": "arn:aws:s3:::cond-bucket/*",
+        "meta": {}
+      },
+      {
+        "id": "svc:cloudformation",
+        "kind": "service",
+        "label": "cloudformation",
+        "meta": {}
+      },
+      {
+        "id": "svc:ec2",
+        "kind": "service",
+        "label": "ec2",
+        "meta": {}
+      },
+      {
+        "id": "svc:s3",
+        "kind": "service",
+        "label": "s3",
+        "meta": {}
+      }
+    ],
+    "edges": [
+      {
+        "src": "aws_iam_role.notaction",
+        "dst": "res:*",
+        "kind": "ALLOWS",
+        "justification": "SERVICE-ADMIN:POTENTIAL"
+      },
+      {
+        "src": "aws_iam_role.notaction",
+        "dst": "res:*",
+        "kind": "ESCALATES_TO",
+        "justification": "PRIVESC-PASSROLE:POTENTIAL"
+      },
+      {
+        "src": "aws_s3_bucket_policy.cond_pub",
+        "dst": "res:arn:aws:s3:::cond-bucket/*",
+        "kind": "ALLOWS",
+        "justification": "S3-PUBLIC:POTENTIAL"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:cloudformation",
+        "kind": "ON",
+        "justification": "cloudformation"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:ec2",
+        "kind": "ON",
+        "justification": "ec2"
+      },
+      {
+        "src": "res:arn:aws:s3:::cond-bucket/*",
+        "dst": "svc:s3",
+        "kind": "ON",
+        "justification": "s3"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "PRIVESC-PASSROLE-f4b832b5",
+      "rule": "PRIVESC-PASSROLE",
+      "title": "PassRole+서비스 생성 권한상승",
+      "tier": "POTENTIAL",
+      "severity": "critical",
+      "principal": "aws_iam_role.notaction",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "cloudformation:CreateStack",
+        "codebuild:CreateProject",
+        "datapipeline:CreatePipeline",
+        "ec2:RunInstances",
+        "ecs:RunTask",
+        "glue:CreateDevEndpoint",
+        "glue:CreateJob",
+        "iam:PassRole",
+        "lambda:CreateFunction",
+        "lambda:InvokeFunction",
+        "lambda:UpdateFunctionCode",
+        "sagemaker:CreateNotebookInstance"
+      ],
+      "chokepoint": true,
+      "reason_potential": "관련 문장에 Condition/NotX 존재",
+      "source_file": "iam.tf",
+      "source_line": 1,
+      "source_snippet": [
+        {
+          "line": 1,
+          "text": "resource \"aws_iam_role\" \"notaction\" {"
+        },
+        {
+          "line": 2,
+          "text": "  name = \"notaction-role\""
+        },
+        {
+          "line": 3,
+          "text": "  assume_role_policy = <<TRUST"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "iam:PassRole 보유",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "서비스 생성 액션 보유",
+          "passed": true,
+          "detail": "cloudformation:CreateStack,codebuild:CreateProject,datapipeline:CreatePipeline,ec2:RunInstances,ecs:RunTask,glue:CreateDevEndpoint,glue:CreateJob,lambda:CreateFunction,lambda:InvokeFunction,lambda:UpdateFunctionCode,sagemaker:CreateNotebookInstance"
+        },
+        {
+          "check": "전달 역할로 권한 승계 가능",
+          "passed": true,
+          "detail": "생성 리소스가 PassRole 대상 역할로 실행"
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": false,
+          "detail": "관련 문장에 Condition/NotX 존재"
+        }
+      ],
+      "evidence": {
+        "standard": "MITRE ATT&CK T1548 / Rhino iam_passrole",
+        "technique": "PassRole + 서비스 생성 권한상승",
+        "explain_ko": "iam:PassRole 과 리소스 생성 권한(lambda/ec2 등)을 함께 가지면, 더 높은 권한의 역할을 새 리소스에 부여해 그 권한으로 코드를 실행할 수 있습니다.",
+        "remediation_ko": "PassRole 대상 역할을 특정 ARN으로 제한하고, iam:PassRole 에 서비스 조건(iam:PassedToService)을 부여하세요.",
+        "suggested_fix": "# PassRole 대상을 특정 역할로 좁히고 전달 서비스를 조건으로 못박기\nstatement {\n  effect    = \"Allow\"\n  actions   = [\"iam:PassRole\"]\n  resources = [\"arn:aws:iam::<ACCOUNT>:role/lambda-exec-role\"]  # * 금지\n  condition {\n    test     = \"StringEquals\"\n    variable = \"iam:PassedToService\"\n    values   = [\"lambda.amazonaws.com\"]\n  }\n}",
+        "refs": [
+          "https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/"
+        ],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "iam:PassRole=False·서비스생성[]"
+      }
+    },
+    {
+      "id": "S3-PUBLIC-9583ded4",
+      "rule": "S3-PUBLIC",
+      "title": "S3 버킷 공개 노출(익명 읽기)",
+      "tier": "POTENTIAL",
+      "severity": "high",
+      "principal": "aws_s3_bucket_policy.cond_pub",
+      "resources": [
+        "arn:aws:s3:::cond-bucket/*"
+      ],
+      "actions": [
+        "s3:GetObject"
+      ],
+      "chokepoint": false,
+      "reason_potential": "Condition(예: aws:SourceIp)으로 제한될 수 있음(판정 불가)",
+      "source_file": "iam.tf",
+      "source_line": 14,
+      "source_snippet": [
+        {
+          "line": 14,
+          "text": "resource \"aws_s3_bucket_policy\" \"cond_pub\" {"
+        },
+        {
+          "line": 15,
+          "text": "  bucket = \"cond-bucket\""
+        },
+        {
+          "line": 16,
+          "text": "  policy = <<POLICY"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "Principal='*'(익명)",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "객체 읽기 액션",
+          "passed": true,
+          "detail": "s3:GetObject"
+        },
+        {
+          "check": "Condition 제한",
+          "passed": false,
+          "detail": "Condition(예: aws:SourceIp)으로 제한될 수 있음(판정 불가)"
+        }
+      ],
+      "evidence": {
+        "standard": "CIS AWS 2.1 / S3 Block Public Access",
+        "technique": "S3 버킷 공개 노출",
+        "explain_ko": "버킷 정책이 익명(Principal:*)에게 객체 읽기를 허용해 데이터가 공개될 수 있습니다.",
+        "remediation_ko": "S3 Block Public Access를 켜고 버킷 정책의 Principal 을 특정 주체로 제한하세요.",
+        "suggested_fix": "# 계정·버킷 수준 공개 차단을 켜기(정책보다 우선 적용)\nresource \"aws_s3_bucket_public_access_block\" \"this\" {\n  bucket                  = aws_s3_bucket.my_bucket.id\n  block_public_acls       = true\n  block_public_policy     = true\n  ignore_public_acls      = true\n  restrict_public_buckets = true\n}",
+        "refs": [],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "method": "NONE",
+        "detail": "부여 액션 기반 형식검증 대상 아님(그래프·신뢰 규칙)"
+      }
+    },
+    {
+      "id": "SERVICE-ADMIN-779c31eb",
+      "rule": "SERVICE-ADMIN",
+      "title": "서비스 관리자 권한(ec2:*,iam:*,lambda:*,s3:*,sts:*)",
+      "tier": "POTENTIAL",
+      "severity": "high",
+      "principal": "aws_iam_role.notaction",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "ec2:*",
+        "iam:*",
+        "lambda:*",
+        "s3:*",
+        "sts:*"
+      ],
+      "chokepoint": false,
+      "reason_potential": "NotAction은 여집합 허용이라 정확 판정 불가",
+      "source_file": "iam.tf",
+      "source_line": 1,
+      "source_snippet": [
+        {
+          "line": 1,
+          "text": "resource \"aws_iam_role\" \"notaction\" {"
+        },
+        {
+          "line": 2,
+          "text": "  name = \"notaction-role\""
+        },
+        {
+          "line": 3,
+          "text": "  assume_role_policy = <<TRUST"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "서비스 와일드카드 액션",
+          "passed": true,
+          "detail": "ec2:*,iam:*,lambda:*,s3:*,sts:*"
+        },
+        {
+          "check": "Resource='*'",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": false,
+          "detail": "NotAction은 여집합 허용이라 정확 판정 불가"
+        }
+      ],
+      "evidence": {
+        "standard": "AWS Well-Architected SEC03",
+        "technique": "Service-wide Admin (서비스 전체 관리자)",
+        "explain_ko": "특정 서비스 전체(iam:* 등)에 대한 관리 권한은 권한 상승·자원 조작의 발판이 됩니다.",
+        "remediation_ko": "와일드카드 액션을 구체 액션 목록으로 대체하고 리소스 ARN을 명시하세요.",
+        "suggested_fix": "# iam:* 같은 서비스 전체 와일드카드를 구체 액션으로 대체\nactions = [\n  \"iam:GetRole\", \"iam:ListRolePolicies\"   # 예시 — 필요한 읽기 액션만\n]\n# 쓰기·정책변경 액션은 별도 관리자 역할로 분리",
+        "refs": [],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "서비스 관리자 액션 []"
+      }
+    }
+  ],
+  "verification_summary": {
+    "method": "CROSS_CHECK",
+    "verified": 0,
+    "disagreements": 0,
+    "unverified": 3,
+    "z3": false
+  },
+  "inventory": {
+    "aws_iam_role.notaction": {
+      "roleName": "notaction-role",
+      "services": [],
+      "allServices": false,
+      "actions": [],
+      "resources": []
+    }
+  },
+  "unused_permissions": [],
+  "usage_manifest": null
+}

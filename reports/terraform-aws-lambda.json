@@ -1,0 +1,153 @@
+{
+  "schema": "iacsec.report/v1",
+  "repo": "terraform-aws-lambda",
+  "stats": {
+    "principals": 2,
+    "findings_total": 0,
+    "confirmed": 0,
+    "potential": 0,
+    "critical": 0,
+    "high": 0,
+    "chokepoints": [],
+    "catalog_version": "2026.07-pin1"
+  },
+  "ingestion_manifest": {
+    "files": [
+      "examples\\alias\\main.tf",
+      "examples\\alias\\outputs.tf",
+      "examples\\alias\\variables.tf",
+      "examples\\alias\\versions.tf",
+      "examples\\async\\main.tf",
+      "examples\\async\\outputs.tf",
+      "examples\\async\\variables.tf",
+      "examples\\async\\versions.tf",
+      "examples\\build-package\\main.tf",
+      "examples\\build-package\\outputs.tf",
+      "examples\\build-package\\variables.tf",
+      "examples\\build-package\\versions.tf",
+      "examples\\code-signing\\main.tf",
+      "examples\\code-signing\\outputs.tf",
+      "examples\\code-signing\\variables.tf",
+      "examples\\code-signing\\versions.tf",
+      "examples\\complete\\main.tf",
+      "examples\\complete\\outputs.tf",
+      "examples\\complete\\variables.tf",
+      "examples\\complete\\versions.tf",
+      "examples\\container-image\\main.tf",
+      "examples\\container-image\\outputs.tf",
+      "examples\\container-image\\variables.tf",
+      "examples\\container-image\\versions.tf",
+      "examples\\deploy\\main.tf",
+      "examples\\deploy\\outputs.tf",
+      "examples\\deploy\\variables.tf",
+      "examples\\deploy\\versions.tf",
+      "examples\\event-source-mapping\\main.tf",
+      "examples\\event-source-mapping\\outputs.tf",
+      "examples\\event-source-mapping\\variables.tf",
+      "examples\\event-source-mapping\\versions.tf",
+      "examples\\multiple-regions\\main.tf",
+      "examples\\multiple-regions\\outputs.tf",
+      "examples\\multiple-regions\\variables.tf",
+      "examples\\multiple-regions\\versions.tf",
+      "examples\\runtimes\\checks.tf",
+      "examples\\runtimes\\main.tf",
+      "examples\\runtimes\\outputs.tf",
+      "examples\\runtimes\\variables.tf",
+      "examples\\runtimes\\versions.tf",
+      "examples\\simple-cicd\\main.tf",
+      "examples\\simple-cicd\\outputs.tf",
+      "examples\\simple-cicd\\variables.tf",
+      "examples\\simple-cicd\\versions.tf",
+      "examples\\simple\\main.tf",
+      "examples\\simple\\outputs.tf",
+      "examples\\simple\\variables.tf",
+      "examples\\simple\\versions.tf",
+      "examples\\triggers\\main.tf",
+      "examples\\triggers\\outputs.tf",
+      "examples\\triggers\\variables.tf",
+      "examples\\triggers\\versions.tf",
+      "examples\\with-efs\\main.tf",
+      "examples\\with-efs\\outputs.tf",
+      "examples\\with-efs\\variables.tf",
+      "examples\\with-efs\\versions.tf",
+      "examples\\with-vpc-s3-endpoint\\outputs.tf",
+      "examples\\with-vpc-s3-endpoint\\variables.tf",
+      "examples\\with-vpc-s3-endpoint\\versions.tf",
+      "examples\\with-vpc\\main.tf",
+      "examples\\with-vpc\\outputs.tf",
+      "examples\\with-vpc\\variables.tf",
+      "examples\\with-vpc\\versions.tf",
+      "iam.tf",
+      "main.tf",
+      "modules\\alias\\main.tf",
+      "modules\\alias\\outputs.tf",
+      "modules\\alias\\variables.tf",
+      "modules\\alias\\versions.tf",
+      "modules\\deploy\\outputs.tf",
+      "modules\\deploy\\variables.tf",
+      "modules\\deploy\\versions.tf",
+      "modules\\docker-build\\main.tf",
+      "modules\\docker-build\\outputs.tf",
+      "modules\\docker-build\\variables.tf",
+      "modules\\docker-build\\versions.tf",
+      "outputs.tf",
+      "package.tf",
+      "variables.tf",
+      "versions.tf",
+      "wrappers\\alias\\main.tf",
+      "wrappers\\alias\\outputs.tf",
+      "wrappers\\alias\\variables.tf",
+      "wrappers\\alias\\versions.tf",
+      "wrappers\\deploy\\main.tf",
+      "wrappers\\deploy\\outputs.tf",
+      "wrappers\\deploy\\variables.tf",
+      "wrappers\\deploy\\versions.tf",
+      "wrappers\\docker-build\\main.tf",
+      "wrappers\\docker-build\\outputs.tf",
+      "wrappers\\docker-build\\variables.tf",
+      "wrappers\\docker-build\\versions.tf",
+      "wrappers\\main.tf",
+      "wrappers\\outputs.tf",
+      "wrappers\\variables.tf",
+      "wrappers\\versions.tf"
+    ],
+    "excluded": [],
+    "parse_errors": [
+      {
+        "file": "examples\\with-vpc-s3-endpoint\\main.tf",
+        "error": "UnexpectedToken"
+      },
+      {
+        "file": "modules\\deploy\\main.tf",
+        "error": "UnexpectedToken"
+      }
+    ],
+    "counts": {
+      "attachment": 2,
+      "policy": 8,
+      "role": 1
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "aws_iam_role.lambda",
+        "kind": "principal",
+        "label": "lambda",
+        "meta": {
+          "addr": "aws_iam_role.lambda"
+        }
+      },
+      {
+        "id": "aws_iam_role.lambda[0]",
+        "kind": "principal",
+        "label": "lambda[0]",
+        "meta": {
+          "addr": "aws_iam_role.lambda[0]"
+        }
+      }
+    ],
+    "edges": []
+  },
+  "findings": []
+}

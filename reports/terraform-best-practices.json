@@ -1,0 +1,40 @@
+{
+  "schema": "iacsec.report/v1",
+  "repo": "terraform-best-practices",
+  "stats": {
+    "principals": 1,
+    "findings_total": 0,
+    "confirmed": 0,
+    "potential": 0,
+    "critical": 0,
+    "high": 0,
+    "chokepoints": [],
+    "catalog_version": "2026.07-pin1"
+  },
+  "ingestion_manifest": {
+    "files": [
+      "lambda\\lambda.tf",
+      "s3-backend\\main.tf",
+      "s3-backend\\outputs.tf"
+    ],
+    "excluded": [],
+    "parse_errors": [],
+    "counts": {
+      "role": 1
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "aws_iam_role.lambda",
+        "kind": "principal",
+        "label": "lambda",
+        "meta": {
+          "addr": "aws_iam_role.lambda"
+        }
+      }
+    ],
+    "edges": []
+  },
+  "findings": []
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@iacsec/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./generated/api-types.ts",
+  "exports": {
+    ".": "./generated/api-types.ts",
+    "./api-types": "./generated/api-types.ts"
+  },
+  "scripts": {
+    "generate": "openapi-typescript openapi.yaml -o generated/api-types.ts",
+    "lint": "echo 'contracts: generated code, skip lint'",
+    "type-check": "tsc --noEmit",
+    "test": "echo 'contracts: no tests'"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.6.1",
+    "typescript": "^5.7.3"
+  }
+}

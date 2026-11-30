@@ -1,0 +1,13 @@
+﻿control_id,coverage_level,status,explanation_ko,validation_passed,validation_violations,hallucination,factual_consistency,groundedness,completeness,conciseness,style_consistency,actionability,review_comment
+2.5.1,REFERENCE_ONLY,INSUFFICIENT_EVIDENCE,"이 항목은 자동 판정 대상이 아니며, 관련 참고 위험 신호 1건이 확인되었습니다. 자격증명 탈취 가능(iam:CreateAccessKey) 등은 참고 신호이며 이 항목의 판정 근거는 아닙니다. 담당자 검토가 필요합니다.",True,,False,,,,,,,
+2.5.5,FULL,NEEDS_REVIEW,자동 점검 결과 위반 1건이 확인되어 조치가 필요합니다. 서비스 관리자 권한(s3:*)(high)가 확인되었습니다. 세부 내용은 발견 항목과 권고 조치를 확인하시기 바랍니다.,True,,False,,,,,,,
+2.6.1,PARTIAL,NEEDS_REVIEW,"자동 점검 범위에서 위반 1건이 확인되어 조치가 필요합니다. 다만 자동 점검은 네트워크 접근 관련 IAM 관점 자동 점검에 한정되며, 나머지 영역은 담당자 검토가 필요합니다.",True,,False,,,,,,,
+2.6.2,PARTIAL,INSUFFICIENT_EVIDENCE,"자동 점검 범위에서는 위반이 발견되지 않았으나, 항목 전체를 충족으로 판정하지 않았습니다. 자동 확인은 정보시스템 접근 관련 IAM 관점 자동 점검에 한정되며, 나머지 영역은 담당자 검토가 필요합니다.",True,,False,,,,,,,
+2.6.3,FULL,SATISFIED,자동 점검 결과 관련 위반이 발견되지 않았습니다. 응용프로그램 접근 관련 IAM 관점 자동 점검에서 검사를 수행했으며 위반 사항은 없습니다.,True,,False,,,,,,,
+2.6.4,REFERENCE_ONLY,INSUFFICIENT_EVIDENCE,"이 항목은 자동 판정 대상이 아니며, 관련 참고 위험 신호 3건이 확인되었습니다. S3 버킷 공개 노출(익명 읽기) 등은 참고 신호이며 이 항목의 판정 근거는 아닙니다. 담당자 검토가 필요합니다.",True,,False,,,,,,,
+2.6.6,REFERENCE_ONLY,INSUFFICIENT_EVIDENCE,"이 항목은 자동 판정 대상이 아니며, 관련 참고 위험 신호도 확인되지 않았습니다. 항목 판정은 담당자 검토가 필요합니다.",True,,False,,,,,,,
+2.6.7,REFERENCE_ONLY,INSUFFICIENT_EVIDENCE,"이 항목은 자동 판정 대상이 아니며, 관련 참고 위험 신호 3건이 확인되었습니다. S3 버킷 공개 노출(익명 읽기) 등은 참고 신호이며 이 항목의 판정 근거는 아닙니다. 담당자 검토가 필요합니다.",True,,False,,,,,,,
+2.10.2,PARTIAL,NEEDS_REVIEW,"자동 점검 범위에서 위반 4건이 확인되어 조치가 필요합니다. 다만 자동 점검은 클라우드 보안 관련 IAM 관점 자동 점검에 한정되며, 나머지 영역은 담당자 검토가 필요합니다.",True,,False,,,,,,,
+2.10.3,PARTIAL,NEEDS_REVIEW,"자동 점검 범위에서 위반 3건이 확인되어 조치가 필요합니다. 다만 자동 점검은 공개서버 보안 관련 IAM 관점 자동 점검에 한정되며, 나머지 영역은 담당자 검토가 필요합니다.",True,,False,,,,,,,
+2.11.2,REFERENCE_ONLY,INSUFFICIENT_EVIDENCE,"이 항목은 자동 판정 대상이 아니며, 관련 참고 위험 신호 5건이 확인되었습니다. 자격증명 탈취 가능(iam:CreateAccessKey) 등은 참고 신호이며 이 항목의 판정 근거는 아닙니다. 담당자 검토가 필요합니다.",True,,False,,,,,,,
+3.3.1,REFERENCE_ONLY,INSUFFICIENT_EVIDENCE,"이 항목은 자동 판정 대상이 아니며, 관련 참고 위험 신호 3건이 확인되었습니다. S3 버킷 공개 노출(익명 읽기) 등은 참고 신호이며 이 항목의 판정 근거는 아닙니다. 담당자 검토가 필요합니다.",True,,False,,,,,,,

@@ -1,0 +1,7 @@
+{
+  "$comment": "개인 오버라이드 예시. 복사 → settings.local.json (gitignore). 시크릿은 여기에 두지 말고 시스템 환경변수(${VAR})로.",
+  "env": {
+    "AWS_PROFILE": "security-dev",
+    "AWS_REGION": "ap-northeast-2"
+  }
+}

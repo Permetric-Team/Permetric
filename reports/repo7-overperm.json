@@ -1,0 +1,631 @@
+{
+  "schema": "iacsec.report/v1",
+  "repo": "repo7-overperm",
+  "stats": {
+    "principals": 3,
+    "findings_total": 6,
+    "confirmed": 6,
+    "potential": 0,
+    "critical": 3,
+    "high": 3,
+    "chokepoints": [
+      "aws_iam_role.data_pipeline",
+      "aws_iam_role.monitoring"
+    ],
+    "catalog_version": "2026.07-pin1"
+  },
+  "ingestion_manifest": {
+    "detectedRoots": [
+      "."
+    ],
+    "analyzedRoot": ".",
+    "filesRead": [
+      {
+        "path": "iam.tf",
+        "type": "tf",
+        "bytes": 1571
+      }
+    ],
+    "filesSkipped": [],
+    "unresolvedRefs": 0,
+    "secretsFlagged": [],
+    "unsupportedDetected": [],
+    "counts": {
+      "policy": 3,
+      "role": 2,
+      "user": 1
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "aws_iam_role.data_pipeline",
+        "kind": "principal",
+        "label": "data_pipeline",
+        "meta": {
+          "addr": "aws_iam_role.data_pipeline"
+        }
+      },
+      {
+        "id": "aws_iam_role.monitoring",
+        "kind": "principal",
+        "label": "monitoring",
+        "meta": {
+          "addr": "aws_iam_role.monitoring"
+        }
+      },
+      {
+        "id": "aws_iam_user.analyst",
+        "kind": "principal",
+        "label": "analyst",
+        "meta": {
+          "addr": "aws_iam_user.analyst"
+        }
+      },
+      {
+        "id": "res:*",
+        "kind": "resource",
+        "label": "*",
+        "meta": {}
+      },
+      {
+        "id": "svc:*",
+        "kind": "service",
+        "label": "*",
+        "meta": {}
+      },
+      {
+        "id": "svc:glue",
+        "kind": "service",
+        "label": "glue",
+        "meta": {}
+      },
+      {
+        "id": "svc:iam",
+        "kind": "service",
+        "label": "iam",
+        "meta": {}
+      },
+      {
+        "id": "svc:lambda",
+        "kind": "service",
+        "label": "lambda",
+        "meta": {}
+      },
+      {
+        "id": "svc:s3",
+        "kind": "service",
+        "label": "s3",
+        "meta": {}
+      }
+    ],
+    "edges": [
+      {
+        "src": "aws_iam_role.data_pipeline",
+        "dst": "res:*",
+        "kind": "ALLOWS",
+        "justification": "SERVICE-ADMIN:CONFIRMED"
+      },
+      {
+        "src": "aws_iam_role.data_pipeline",
+        "dst": "res:*",
+        "kind": "ESCALATES_TO",
+        "justification": "PRIVESC-PASSROLE:CONFIRMED"
+      },
+      {
+        "src": "aws_iam_role.monitoring",
+        "dst": "res:*",
+        "kind": "ESCALATES_TO",
+        "justification": "ADMIN-WILDCARD:CONFIRMED"
+      },
+      {
+        "src": "aws_iam_user.analyst",
+        "dst": "res:*",
+        "kind": "ALLOWS",
+        "justification": "CRED-THEFT:CONFIRMED"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:*",
+        "kind": "ON",
+        "justification": "*"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:glue",
+        "kind": "ON",
+        "justification": "glue"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:iam",
+        "kind": "ON",
+        "justification": "iam"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:lambda",
+        "kind": "ON",
+        "justification": "lambda"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:s3",
+        "kind": "ON",
+        "justification": "s3"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "ADMIN-WILDCARD-e8f6e55c",
+      "rule": "ADMIN-WILDCARD",
+      "title": "전체 관리자 권한(Action:* Resource:*)",
+      "tier": "CONFIRMED",
+      "severity": "critical",
+      "principal": "aws_iam_role.monitoring",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "*"
+      ],
+      "chokepoint": true,
+      "reason_potential": "",
+      "source_file": "iam.tf",
+      "source_line": 35,
+      "source_snippet": [
+        {
+          "line": 35,
+          "text": "resource \"aws_iam_role\" \"monitoring\" {"
+        },
+        {
+          "line": 36,
+          "text": "  name = \"monitoring-role\""
+        },
+        {
+          "line": 37,
+          "text": "  assume_role_policy = <<TRUST"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": "Sid=-"
+        },
+        {
+          "check": "Action에 '*' 포함",
+          "passed": true,
+          "detail": "전체 액션 허용"
+        },
+        {
+          "check": "Resource='*'",
+          "passed": true,
+          "detail": "전체 리소스"
+        },
+        {
+          "check": "Deny/Boundary로 축소되는가",
+          "passed": true,
+          "detail": "축소 없음"
+        }
+      ],
+      "evidence": {
+        "standard": "CIS AWS 1.16 / AWS Well-Architected SEC03",
+        "technique": "Excessive Privilege (전체 관리자)",
+        "explain_ko": "이 주체는 Action:* / Resource:* 를 부여받아 계정의 모든 리소스를 제어할 수 있습니다. 최소 권한 원칙에 정면으로 위배됩니다.",
+        "remediation_ko": "권한을 실제 필요한 액션·리소스로 축소하고, 관리 작업은 별도 승인 경계(Permissions Boundary)로 제한하세요.",
+        "suggested_fix": "# 와일드카드(*) 대신 실제 필요한 액션·리소스만 허용\nstatement {\n  effect    = \"Allow\"\n  actions   = [\"s3:GetObject\", \"s3:PutObject\"]   # 예시 — 실제 사용 액션으로 교체\n  resources = [\"arn:aws:s3:::my-bucket/*\"]        # 특정 ARN으로 제한\n}",
+        "refs": [
+          "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+        ],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "Action:* · Resource:*"
+      }
+    },
+    {
+      "id": "CRED-THEFT-3e7c974b",
+      "rule": "CRED-THEFT",
+      "title": "자격증명 탈취 가능(iam:CreateAccessKey)",
+      "tier": "CONFIRMED",
+      "severity": "critical",
+      "principal": "aws_iam_user.analyst",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "iam:CreateAccessKey"
+      ],
+      "chokepoint": false,
+      "reason_potential": "",
+      "source_file": "iam.tf",
+      "source_line": 21,
+      "source_snippet": [
+        {
+          "line": 21,
+          "text": "resource \"aws_iam_user\" \"analyst\" {"
+        },
+        {
+          "line": 22,
+          "text": "  name = \"analyst-user\""
+        },
+        {
+          "line": 23,
+          "text": "}"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "자격증명 생성/변경 액션",
+          "passed": true,
+          "detail": "iam:CreateAccessKey"
+        },
+        {
+          "check": "Resource 범위",
+          "passed": true,
+          "detail": "*"
+        }
+      ],
+      "evidence": {
+        "standard": "MITRE ATT&CK T1098 / Rhino iam_createkey",
+        "technique": "자격증명 생성·탈취",
+        "explain_ko": "다른 사용자의 액세스 키/로그인 프로필을 생성·변경할 수 있어 타 사용자 계정을 탈취할 수 있습니다.",
+        "remediation_ko": "자격증명 생성 액션을 self(계정 소유 리소스)로만 제한하세요.",
+        "suggested_fix": "# 액세스 키 관리는 '자기 자신'으로만 제한(${aws:username} 변수 사용)\nstatement {\n  effect    = \"Allow\"\n  actions   = [\"iam:CreateAccessKey\", \"iam:DeleteAccessKey\"]\n  resources = [\"arn:aws:iam::<ACCOUNT>:user/$${aws:username}\"]  # 타 사용자 대상 차단\n}",
+        "refs": [],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "자격증명 생성 액션 ['iam:CreateAccessKey']"
+      }
+    },
+    {
+      "id": "PRIVESC-PASSROLE-d6b49827",
+      "rule": "PRIVESC-PASSROLE",
+      "title": "PassRole+서비스 생성 권한상승",
+      "tier": "CONFIRMED",
+      "severity": "critical",
+      "principal": "aws_iam_role.data_pipeline",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "glue:CreateDevEndpoint",
+        "glue:CreateJob",
+        "iam:PassRole",
+        "lambda:CreateFunction",
+        "lambda:InvokeFunction",
+        "lambda:UpdateFunctionCode"
+      ],
+      "chokepoint": true,
+      "reason_potential": "",
+      "source_file": "iam.tf",
+      "source_line": 2,
+      "source_snippet": [
+        {
+          "line": 2,
+          "text": "resource \"aws_iam_role\" \"data_pipeline\" {"
+        },
+        {
+          "line": 3,
+          "text": "  name = \"data-pipeline\""
+        },
+        {
+          "line": 4,
+          "text": "  assume_role_policy = <<TRUST"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "iam:PassRole 보유",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "서비스 생성 액션 보유",
+          "passed": true,
+          "detail": "glue:CreateDevEndpoint,glue:CreateJob,lambda:CreateFunction,lambda:InvokeFunction,lambda:UpdateFunctionCode"
+        },
+        {
+          "check": "전달 역할로 권한 승계 가능",
+          "passed": true,
+          "detail": "생성 리소스가 PassRole 대상 역할로 실행"
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": true,
+          "detail": "없음"
+        }
+      ],
+      "evidence": {
+        "standard": "MITRE ATT&CK T1548 / Rhino iam_passrole",
+        "technique": "PassRole + 서비스 생성 권한상승",
+        "explain_ko": "iam:PassRole 과 리소스 생성 권한(lambda/ec2 등)을 함께 가지면, 더 높은 권한의 역할을 새 리소스에 부여해 그 권한으로 코드를 실행할 수 있습니다.",
+        "remediation_ko": "PassRole 대상 역할을 특정 ARN으로 제한하고, iam:PassRole 에 서비스 조건(iam:PassedToService)을 부여하세요.",
+        "suggested_fix": "# PassRole 대상을 특정 역할로 좁히고 전달 서비스를 조건으로 못박기\nstatement {\n  effect    = \"Allow\"\n  actions   = [\"iam:PassRole\"]\n  resources = [\"arn:aws:iam::<ACCOUNT>:role/lambda-exec-role\"]  # * 금지\n  condition {\n    test     = \"StringEquals\"\n    variable = \"iam:PassedToService\"\n    values   = [\"lambda.amazonaws.com\"]\n  }\n}",
+        "refs": [
+          "https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/"
+        ],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "iam:PassRole=True·서비스생성['lambda:CreateFunction', 'lambda:InvokeFunction', 'lambda:UpdateFunctionCode']"
+      }
+    },
+    {
+      "id": "SERVICE-ADMIN-49ef2e16",
+      "rule": "SERVICE-ADMIN",
+      "title": "서비스 관리자 권한(lambda:*)",
+      "tier": "CONFIRMED",
+      "severity": "high",
+      "principal": "aws_iam_role.data_pipeline",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "lambda:*"
+      ],
+      "chokepoint": false,
+      "reason_potential": "",
+      "source_file": "iam.tf",
+      "source_line": 2,
+      "source_snippet": [
+        {
+          "line": 2,
+          "text": "resource \"aws_iam_role\" \"data_pipeline\" {"
+        },
+        {
+          "line": 3,
+          "text": "  name = \"data-pipeline\""
+        },
+        {
+          "line": 4,
+          "text": "  assume_role_policy = <<TRUST"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "서비스 와일드카드 액션",
+          "passed": true,
+          "detail": "lambda:*"
+        },
+        {
+          "check": "Resource='*'",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "evidence": {
+        "standard": "AWS Well-Architected SEC03",
+        "technique": "Service-wide Admin (서비스 전체 관리자)",
+        "explain_ko": "특정 서비스 전체(iam:* 등)에 대한 관리 권한은 권한 상승·자원 조작의 발판이 됩니다.",
+        "remediation_ko": "와일드카드 액션을 구체 액션 목록으로 대체하고 리소스 ARN을 명시하세요.",
+        "suggested_fix": "# iam:* 같은 서비스 전체 와일드카드를 구체 액션으로 대체\nactions = [\n  \"iam:GetRole\", \"iam:ListRolePolicies\"   # 예시 — 필요한 읽기 액션만\n]\n# 쓰기·정책변경 액션은 별도 관리자 역할로 분리",
+        "refs": [],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "서비스 관리자 액션 ['glue:*', 'lambda:*', 's3:*']"
+      }
+    },
+    {
+      "id": "SERVICE-ADMIN-7984432f",
+      "rule": "SERVICE-ADMIN",
+      "title": "서비스 관리자 권한(s3:*)",
+      "tier": "CONFIRMED",
+      "severity": "high",
+      "principal": "aws_iam_role.data_pipeline",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "s3:*"
+      ],
+      "chokepoint": false,
+      "reason_potential": "",
+      "source_file": "iam.tf",
+      "source_line": 2,
+      "source_snippet": [
+        {
+          "line": 2,
+          "text": "resource \"aws_iam_role\" \"data_pipeline\" {"
+        },
+        {
+          "line": 3,
+          "text": "  name = \"data-pipeline\""
+        },
+        {
+          "line": 4,
+          "text": "  assume_role_policy = <<TRUST"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "서비스 와일드카드 액션",
+          "passed": true,
+          "detail": "s3:*"
+        },
+        {
+          "check": "Resource='*'",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "evidence": {
+        "standard": "AWS Well-Architected SEC03",
+        "technique": "Service-wide Admin (서비스 전체 관리자)",
+        "explain_ko": "특정 서비스 전체(iam:* 등)에 대한 관리 권한은 권한 상승·자원 조작의 발판이 됩니다.",
+        "remediation_ko": "와일드카드 액션을 구체 액션 목록으로 대체하고 리소스 ARN을 명시하세요.",
+        "suggested_fix": "# iam:* 같은 서비스 전체 와일드카드를 구체 액션으로 대체\nactions = [\n  \"iam:GetRole\", \"iam:ListRolePolicies\"   # 예시 — 필요한 읽기 액션만\n]\n# 쓰기·정책변경 액션은 별도 관리자 역할로 분리",
+        "refs": [],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "서비스 관리자 액션 ['glue:*', 'lambda:*', 's3:*']"
+      }
+    },
+    {
+      "id": "SERVICE-ADMIN-80c10024",
+      "rule": "SERVICE-ADMIN",
+      "title": "서비스 관리자 권한(s3:*)",
+      "tier": "CONFIRMED",
+      "severity": "high",
+      "principal": "aws_iam_user.analyst",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "s3:*"
+      ],
+      "chokepoint": false,
+      "reason_potential": "",
+      "source_file": "iam.tf",
+      "source_line": 21,
+      "source_snippet": [
+        {
+          "line": 21,
+          "text": "resource \"aws_iam_user\" \"analyst\" {"
+        },
+        {
+          "line": 22,
+          "text": "  name = \"analyst-user\""
+        },
+        {
+          "line": 23,
+          "text": "}"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "서비스 와일드카드 액션",
+          "passed": true,
+          "detail": "s3:*"
+        },
+        {
+          "check": "Resource='*'",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "evidence": {
+        "standard": "AWS Well-Architected SEC03",
+        "technique": "Service-wide Admin (서비스 전체 관리자)",
+        "explain_ko": "특정 서비스 전체(iam:* 등)에 대한 관리 권한은 권한 상승·자원 조작의 발판이 됩니다.",
+        "remediation_ko": "와일드카드 액션을 구체 액션 목록으로 대체하고 리소스 ARN을 명시하세요.",
+        "suggested_fix": "# iam:* 같은 서비스 전체 와일드카드를 구체 액션으로 대체\nactions = [\n  \"iam:GetRole\", \"iam:ListRolePolicies\"   # 예시 — 필요한 읽기 액션만\n]\n# 쓰기·정책변경 액션은 별도 관리자 역할로 분리",
+        "refs": [],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "서비스 관리자 액션 ['s3:*']"
+      }
+    }
+  ],
+  "verification_summary": {
+    "method": "CROSS_CHECK",
+    "verified": 6,
+    "disagreements": 0,
+    "unverified": 0,
+    "z3": false
+  },
+  "inventory": {
+    "aws_iam_role.data_pipeline": {
+      "roleName": "data-pipeline",
+      "services": [
+        "glue",
+        "iam",
+        "lambda",
+        "s3"
+      ],
+      "allServices": false,
+      "actions": [
+        "glue:*",
+        "iam:PassRole",
+        "lambda:*",
+        "s3:*"
+      ],
+      "resources": [
+        "*"
+      ]
+    },
+    "aws_iam_role.monitoring": {
+      "roleName": "monitoring-role",
+      "services": [],
+      "allServices": true,
+      "actions": [
+        "*"
+      ],
+      "resources": [
+        "*"
+      ]
+    },
+    "aws_iam_user.analyst": {
+      "roleName": "analyst-user",
+      "services": [
+        "iam",
+        "s3"
+      ],
+      "allServices": false,
+      "actions": [
+        "iam:CreateAccessKey",
+        "iam:DeleteAccessKey",
+        "iam:ListAccessKeys",
+        "s3:*"
+      ],
+      "resources": [
+        "*"
+      ]
+    }
+  },
+  "unused_permissions": [],
+  "usage_manifest": null
+}

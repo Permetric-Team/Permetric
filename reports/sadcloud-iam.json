@@ -1,0 +1,606 @@
+{
+  "schema": "iacsec.report/v1",
+  "repo": "sadcloud-iam",
+  "stats": {
+    "principals": 7,
+    "findings_total": 8,
+    "confirmed": 0,
+    "potential": 8,
+    "critical": 3,
+    "high": 5,
+    "chokepoints": [
+      "aws_iam_group.inline_group[0]",
+      "aws_iam_role.inline_role[0]",
+      "aws_iam_user.inline_user[0]"
+    ],
+    "catalog_version": "2026.07-pin1"
+  },
+  "ingestion_manifest": {
+    "files": [
+      "main.tf",
+      "outputs.tf",
+      "variables.tf"
+    ],
+    "excluded": [],
+    "parse_errors": [],
+    "counts": {
+      "policy": 5,
+      "role": 3,
+      "user": 1
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "aws_iam_group.inline_group[0]",
+        "kind": "principal",
+        "label": "inline_group[0]",
+        "meta": {
+          "addr": "aws_iam_group.inline_group[0]"
+        }
+      },
+      {
+        "id": "aws_iam_role.allow_all",
+        "kind": "principal",
+        "label": "allow_all",
+        "meta": {
+          "addr": "aws_iam_role.allow_all"
+        }
+      },
+      {
+        "id": "aws_iam_role.allow_all_and_no_mfa",
+        "kind": "principal",
+        "label": "allow_all_and_no_mfa",
+        "meta": {
+          "addr": "aws_iam_role.allow_all_and_no_mfa"
+        }
+      },
+      {
+        "id": "aws_iam_role.inline_role",
+        "kind": "principal",
+        "label": "inline_role",
+        "meta": {
+          "addr": "aws_iam_role.inline_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.inline_role[0]",
+        "kind": "principal",
+        "label": "inline_role[0]",
+        "meta": {
+          "addr": "aws_iam_role.inline_role[0]"
+        }
+      },
+      {
+        "id": "aws_iam_user.inline_user",
+        "kind": "principal",
+        "label": "inline_user",
+        "meta": {
+          "addr": "aws_iam_user.inline_user"
+        }
+      },
+      {
+        "id": "aws_iam_user.inline_user[0]",
+        "kind": "principal",
+        "label": "inline_user[0]",
+        "meta": {
+          "addr": "aws_iam_user.inline_user[0]"
+        }
+      },
+      {
+        "id": "res:*",
+        "kind": "resource",
+        "label": "*",
+        "meta": {}
+      },
+      {
+        "id": "svc:cloudformation",
+        "kind": "service",
+        "label": "cloudformation",
+        "meta": {}
+      },
+      {
+        "id": "svc:ec2",
+        "kind": "service",
+        "label": "ec2",
+        "meta": {}
+      },
+      {
+        "id": "svc:iam",
+        "kind": "service",
+        "label": "iam",
+        "meta": {}
+      },
+      {
+        "id": "svc:sts",
+        "kind": "service",
+        "label": "sts",
+        "meta": {}
+      }
+    ],
+    "edges": [
+      {
+        "src": "aws_iam_group.inline_group[0]",
+        "dst": "res:*",
+        "kind": "ALLOWS",
+        "justification": "SERVICE-ADMIN:POTENTIAL"
+      },
+      {
+        "src": "aws_iam_group.inline_group[0]",
+        "dst": "res:*",
+        "kind": "ESCALATES_TO",
+        "justification": "PRIVESC-PASSROLE:POTENTIAL"
+      },
+      {
+        "src": "aws_iam_role.allow_all",
+        "dst": "res:*",
+        "kind": "ALLOWS",
+        "justification": "TRUST-PUBLIC:POTENTIAL"
+      },
+      {
+        "src": "aws_iam_role.allow_all_and_no_mfa",
+        "dst": "res:*",
+        "kind": "ALLOWS",
+        "justification": "TRUST-PUBLIC:POTENTIAL"
+      },
+      {
+        "src": "aws_iam_role.inline_role[0]",
+        "dst": "res:*",
+        "kind": "ALLOWS",
+        "justification": "SERVICE-ADMIN:POTENTIAL"
+      },
+      {
+        "src": "aws_iam_role.inline_role[0]",
+        "dst": "res:*",
+        "kind": "ESCALATES_TO",
+        "justification": "PRIVESC-PASSROLE:POTENTIAL"
+      },
+      {
+        "src": "aws_iam_user.inline_user[0]",
+        "dst": "res:*",
+        "kind": "ALLOWS",
+        "justification": "SERVICE-ADMIN:POTENTIAL"
+      },
+      {
+        "src": "aws_iam_user.inline_user[0]",
+        "dst": "res:*",
+        "kind": "ESCALATES_TO",
+        "justification": "PRIVESC-PASSROLE:POTENTIAL"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:cloudformation",
+        "kind": "ON",
+        "justification": "cloudformation"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:ec2",
+        "kind": "ON",
+        "justification": "ec2"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:iam",
+        "kind": "ON",
+        "justification": "iam"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:sts",
+        "kind": "ON",
+        "justification": "sts"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "PRIVESC-PASSROLE-1737aaeb",
+      "rule": "PRIVESC-PASSROLE",
+      "title": "PassRole+서비스 생성 권한상승",
+      "tier": "POTENTIAL",
+      "severity": "critical",
+      "principal": "aws_iam_group.inline_group[0]",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "cloudformation:CreateStack",
+        "codebuild:CreateProject",
+        "datapipeline:CreatePipeline",
+        "ec2:RunInstances",
+        "ecs:RunTask",
+        "glue:CreateDevEndpoint",
+        "glue:CreateJob",
+        "iam:PassRole",
+        "lambda:CreateFunction",
+        "lambda:InvokeFunction",
+        "lambda:UpdateFunctionCode",
+        "sagemaker:CreateNotebookInstance"
+      ],
+      "chokepoint": true,
+      "reason_potential": "관련 문장에 Condition/NotX 존재",
+      "decision_trace": [
+        {
+          "check": "iam:PassRole 보유",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "서비스 생성 액션 보유",
+          "passed": true,
+          "detail": "cloudformation:CreateStack,codebuild:CreateProject,datapipeline:CreatePipeline,ec2:RunInstances,ecs:RunTask,glue:CreateDevEndpoint,glue:CreateJob,lambda:CreateFunction,lambda:InvokeFunction,lambda:UpdateFunctionCode,sagemaker:CreateNotebookInstance"
+        },
+        {
+          "check": "전달 역할로 권한 승계 가능",
+          "passed": true,
+          "detail": "생성 리소스가 PassRole 대상 역할로 실행"
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": false,
+          "detail": "관련 문장에 Condition/NotX 존재"
+        }
+      ],
+      "evidence": {
+        "standard": "MITRE ATT&CK T1548 / Rhino iam_passrole",
+        "technique": "PassRole + 서비스 생성 권한상승",
+        "explain_ko": "iam:PassRole 과 리소스 생성 권한(lambda/ec2 등)을 함께 가지면, 더 높은 권한의 역할을 새 리소스에 부여해 그 권한으로 코드를 실행할 수 있습니다.",
+        "remediation_ko": "PassRole 대상 역할을 특정 ARN으로 제한하고, iam:PassRole 에 서비스 조건(iam:PassedToService)을 부여하세요.",
+        "refs": [
+          "https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/"
+        ],
+        "source": "static-kb"
+      }
+    },
+    {
+      "id": "PRIVESC-PASSROLE-c5d34608",
+      "rule": "PRIVESC-PASSROLE",
+      "title": "PassRole+서비스 생성 권한상승",
+      "tier": "POTENTIAL",
+      "severity": "critical",
+      "principal": "aws_iam_role.inline_role[0]",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "cloudformation:CreateStack",
+        "codebuild:CreateProject",
+        "datapipeline:CreatePipeline",
+        "ec2:RunInstances",
+        "ecs:RunTask",
+        "glue:CreateDevEndpoint",
+        "glue:CreateJob",
+        "iam:PassRole",
+        "lambda:CreateFunction",
+        "lambda:InvokeFunction",
+        "lambda:UpdateFunctionCode",
+        "sagemaker:CreateNotebookInstance"
+      ],
+      "chokepoint": true,
+      "reason_potential": "관련 문장에 Condition/NotX 존재",
+      "decision_trace": [
+        {
+          "check": "iam:PassRole 보유",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "서비스 생성 액션 보유",
+          "passed": true,
+          "detail": "cloudformation:CreateStack,codebuild:CreateProject,datapipeline:CreatePipeline,ec2:RunInstances,ecs:RunTask,glue:CreateDevEndpoint,glue:CreateJob,lambda:CreateFunction,lambda:InvokeFunction,lambda:UpdateFunctionCode,sagemaker:CreateNotebookInstance"
+        },
+        {
+          "check": "전달 역할로 권한 승계 가능",
+          "passed": true,
+          "detail": "생성 리소스가 PassRole 대상 역할로 실행"
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": false,
+          "detail": "관련 문장에 Condition/NotX 존재"
+        }
+      ],
+      "evidence": {
+        "standard": "MITRE ATT&CK T1548 / Rhino iam_passrole",
+        "technique": "PassRole + 서비스 생성 권한상승",
+        "explain_ko": "iam:PassRole 과 리소스 생성 권한(lambda/ec2 등)을 함께 가지면, 더 높은 권한의 역할을 새 리소스에 부여해 그 권한으로 코드를 실행할 수 있습니다.",
+        "remediation_ko": "PassRole 대상 역할을 특정 ARN으로 제한하고, iam:PassRole 에 서비스 조건(iam:PassedToService)을 부여하세요.",
+        "refs": [
+          "https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/"
+        ],
+        "source": "static-kb"
+      }
+    },
+    {
+      "id": "PRIVESC-PASSROLE-eca2346a",
+      "rule": "PRIVESC-PASSROLE",
+      "title": "PassRole+서비스 생성 권한상승",
+      "tier": "POTENTIAL",
+      "severity": "critical",
+      "principal": "aws_iam_user.inline_user[0]",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "cloudformation:CreateStack",
+        "codebuild:CreateProject",
+        "datapipeline:CreatePipeline",
+        "ec2:RunInstances",
+        "ecs:RunTask",
+        "glue:CreateDevEndpoint",
+        "glue:CreateJob",
+        "iam:PassRole",
+        "lambda:CreateFunction",
+        "lambda:InvokeFunction",
+        "lambda:UpdateFunctionCode",
+        "sagemaker:CreateNotebookInstance"
+      ],
+      "chokepoint": true,
+      "reason_potential": "관련 문장에 Condition/NotX 존재",
+      "decision_trace": [
+        {
+          "check": "iam:PassRole 보유",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "서비스 생성 액션 보유",
+          "passed": true,
+          "detail": "cloudformation:CreateStack,codebuild:CreateProject,datapipeline:CreatePipeline,ec2:RunInstances,ecs:RunTask,glue:CreateDevEndpoint,glue:CreateJob,lambda:CreateFunction,lambda:InvokeFunction,lambda:UpdateFunctionCode,sagemaker:CreateNotebookInstance"
+        },
+        {
+          "check": "전달 역할로 권한 승계 가능",
+          "passed": true,
+          "detail": "생성 리소스가 PassRole 대상 역할로 실행"
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": false,
+          "detail": "관련 문장에 Condition/NotX 존재"
+        }
+      ],
+      "evidence": {
+        "standard": "MITRE ATT&CK T1548 / Rhino iam_passrole",
+        "technique": "PassRole + 서비스 생성 권한상승",
+        "explain_ko": "iam:PassRole 과 리소스 생성 권한(lambda/ec2 등)을 함께 가지면, 더 높은 권한의 역할을 새 리소스에 부여해 그 권한으로 코드를 실행할 수 있습니다.",
+        "remediation_ko": "PassRole 대상 역할을 특정 ARN으로 제한하고, iam:PassRole 에 서비스 조건(iam:PassedToService)을 부여하세요.",
+        "refs": [
+          "https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/"
+        ],
+        "source": "static-kb"
+      }
+    },
+    {
+      "id": "SERVICE-ADMIN-8385ccdb",
+      "rule": "SERVICE-ADMIN",
+      "title": "서비스 관리자 권한(iam:*,lambda:*,s3:*,sts:*)",
+      "tier": "POTENTIAL",
+      "severity": "high",
+      "principal": "aws_iam_group.inline_group[0]",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "iam:*",
+        "lambda:*",
+        "s3:*",
+        "sts:*"
+      ],
+      "chokepoint": false,
+      "reason_potential": "NotAction은 여집합 허용이라 정확 판정 불가",
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "서비스 와일드카드 액션",
+          "passed": true,
+          "detail": "iam:*,lambda:*,s3:*,sts:*"
+        },
+        {
+          "check": "Resource='*'",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": false,
+          "detail": "NotAction은 여집합 허용이라 정확 판정 불가"
+        }
+      ],
+      "evidence": {
+        "standard": "AWS Well-Architected SEC03",
+        "technique": "Service-wide Admin (서비스 전체 관리자)",
+        "explain_ko": "특정 서비스 전체(iam:* 등)에 대한 관리 권한은 권한 상승·자원 조작의 발판이 됩니다.",
+        "remediation_ko": "와일드카드 액션을 구체 액션 목록으로 대체하고 리소스 ARN을 명시하세요.",
+        "refs": [],
+        "source": "static-kb"
+      }
+    },
+    {
+      "id": "SERVICE-ADMIN-5069e480",
+      "rule": "SERVICE-ADMIN",
+      "title": "서비스 관리자 권한(ec2:*,iam:*,lambda:*,s3:*,sts:*)",
+      "tier": "POTENTIAL",
+      "severity": "high",
+      "principal": "aws_iam_role.inline_role[0]",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "ec2:*",
+        "iam:*",
+        "lambda:*",
+        "s3:*",
+        "sts:*"
+      ],
+      "chokepoint": false,
+      "reason_potential": "NotAction은 여집합 허용이라 정확 판정 불가",
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "서비스 와일드카드 액션",
+          "passed": true,
+          "detail": "ec2:*,iam:*,lambda:*,s3:*,sts:*"
+        },
+        {
+          "check": "Resource='*'",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": false,
+          "detail": "NotAction은 여집합 허용이라 정확 판정 불가"
+        }
+      ],
+      "evidence": {
+        "standard": "AWS Well-Architected SEC03",
+        "technique": "Service-wide Admin (서비스 전체 관리자)",
+        "explain_ko": "특정 서비스 전체(iam:* 등)에 대한 관리 권한은 권한 상승·자원 조작의 발판이 됩니다.",
+        "remediation_ko": "와일드카드 액션을 구체 액션 목록으로 대체하고 리소스 ARN을 명시하세요.",
+        "refs": [],
+        "source": "static-kb"
+      }
+    },
+    {
+      "id": "SERVICE-ADMIN-7bd21b93",
+      "rule": "SERVICE-ADMIN",
+      "title": "서비스 관리자 권한(ec2:*,iam:*,lambda:*,s3:*,sts:*)",
+      "tier": "POTENTIAL",
+      "severity": "high",
+      "principal": "aws_iam_user.inline_user[0]",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "ec2:*",
+        "iam:*",
+        "lambda:*",
+        "s3:*",
+        "sts:*"
+      ],
+      "chokepoint": false,
+      "reason_potential": "NotAction은 여집합 허용이라 정확 판정 불가",
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "서비스 와일드카드 액션",
+          "passed": true,
+          "detail": "ec2:*,iam:*,lambda:*,s3:*,sts:*"
+        },
+        {
+          "check": "Resource='*'",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": false,
+          "detail": "NotAction은 여집합 허용이라 정확 판정 불가"
+        }
+      ],
+      "evidence": {
+        "standard": "AWS Well-Architected SEC03",
+        "technique": "Service-wide Admin (서비스 전체 관리자)",
+        "explain_ko": "특정 서비스 전체(iam:* 등)에 대한 관리 권한은 권한 상승·자원 조작의 발판이 됩니다.",
+        "remediation_ko": "와일드카드 액션을 구체 액션 목록으로 대체하고 리소스 ARN을 명시하세요.",
+        "refs": [],
+        "source": "static-kb"
+      }
+    },
+    {
+      "id": "TRUST-PUBLIC-5199da74",
+      "rule": "TRUST-PUBLIC",
+      "title": "신뢰정책 공개(임의 주체가 역할 위임 가능)",
+      "tier": "POTENTIAL",
+      "severity": "high",
+      "principal": "aws_iam_role.allow_all",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "sts:AssumeRole"
+      ],
+      "chokepoint": false,
+      "reason_potential": "Condition으로 제한될 수 있음(판정 불가)",
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "Principal 공개(*/root 와일드카드)",
+          "passed": true,
+          "detail": "*"
+        },
+        {
+          "check": "Condition 제한",
+          "passed": false,
+          "detail": "Condition으로 제한될 수 있음(판정 불가)"
+        }
+      ],
+      "evidence": {
+        "standard": "CIS AWS / Confused Deputy",
+        "technique": "공개 신뢰정책(과대 위임)",
+        "explain_ko": "신뢰정책 Principal 이 '*' 또는 임의 계정으로 열려 있어, 외부 주체가 이 역할을 위임받을 수 있습니다.",
+        "remediation_ko": "신뢰 주체를 특정 계정/역할로 좁히고 sts:ExternalId 조건을 추가하세요.",
+        "refs": [],
+        "source": "static-kb"
+      }
+    },
+    {
+      "id": "TRUST-PUBLIC-5154df4b",
+      "rule": "TRUST-PUBLIC",
+      "title": "신뢰정책 공개(임의 주체가 역할 위임 가능)",
+      "tier": "POTENTIAL",
+      "severity": "high",
+      "principal": "aws_iam_role.allow_all_and_no_mfa",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "sts:AssumeRole"
+      ],
+      "chokepoint": false,
+      "reason_potential": "Condition으로 제한될 수 있음(판정 불가)",
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "Principal 공개(*/root 와일드카드)",
+          "passed": true,
+          "detail": "*"
+        },
+        {
+          "check": "Condition 제한",
+          "passed": false,
+          "detail": "Condition으로 제한될 수 있음(판정 불가)"
+        }
+      ],
+      "evidence": {
+        "standard": "CIS AWS / Confused Deputy",
+        "technique": "공개 신뢰정책(과대 위임)",
+        "explain_ko": "신뢰정책 Principal 이 '*' 또는 임의 계정으로 열려 있어, 외부 주체가 이 역할을 위임받을 수 있습니다.",
+        "remediation_ko": "신뢰 주체를 특정 계정/역할로 좁히고 sts:ExternalId 조건을 추가하세요.",
+        "refs": [],
+        "source": "static-kb"
+      }
+    }
+  ]
+}

@@ -1,0 +1,405 @@
+{
+  "schema": "iacsec.report/v1",
+  "repo": "repo11-managed-hcl",
+  "stats": {
+    "principals": 5,
+    "findings_total": 3,
+    "confirmed": 3,
+    "potential": 0,
+    "critical": 3,
+    "high": 0,
+    "chokepoints": [
+      "aws_iam_role.admin_managed",
+      "aws_iam_role.je_role"
+    ],
+    "catalog_version": "2026.07-pin1"
+  },
+  "ingestion_manifest": {
+    "detectedRoots": [
+      "."
+    ],
+    "analyzedRoot": ".",
+    "filesRead": [
+      {
+        "path": "main.tf",
+        "type": "tf",
+        "bytes": 2669
+      }
+    ],
+    "filesSkipped": [],
+    "unresolvedRefs": 1,
+    "secretsFlagged": [],
+    "unsupportedDetected": [
+      "jsonencode() 정책 본문(변수·동적 요소)"
+    ],
+    "counts": {
+      "attachment": 2,
+      "policy": 4,
+      "role": 5
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "aws_iam_role.admin_managed",
+        "kind": "principal",
+        "label": "admin_managed",
+        "meta": {
+          "addr": "aws_iam_role.admin_managed"
+        }
+      },
+      {
+        "id": "aws_iam_role.doc_role",
+        "kind": "principal",
+        "label": "doc_role",
+        "meta": {
+          "addr": "aws_iam_role.doc_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.je_role",
+        "kind": "principal",
+        "label": "je_role",
+        "meta": {
+          "addr": "aws_iam_role.je_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.unknown_managed",
+        "kind": "principal",
+        "label": "unknown_managed",
+        "meta": {
+          "addr": "aws_iam_role.unknown_managed"
+        }
+      },
+      {
+        "id": "aws_iam_role.var_role",
+        "kind": "principal",
+        "label": "var_role",
+        "meta": {
+          "addr": "aws_iam_role.var_role"
+        }
+      },
+      {
+        "id": "res:*",
+        "kind": "resource",
+        "label": "*",
+        "meta": {}
+      },
+      {
+        "id": "svc:*",
+        "kind": "service",
+        "label": "*",
+        "meta": {}
+      },
+      {
+        "id": "svc:iam",
+        "kind": "service",
+        "label": "iam",
+        "meta": {}
+      }
+    ],
+    "edges": [
+      {
+        "src": "aws_iam_role.admin_managed",
+        "dst": "res:*",
+        "kind": "ESCALATES_TO",
+        "justification": "ADMIN-WILDCARD:CONFIRMED"
+      },
+      {
+        "src": "aws_iam_role.doc_role",
+        "dst": "res:*",
+        "kind": "ALLOWS",
+        "justification": "CRED-THEFT:CONFIRMED"
+      },
+      {
+        "src": "aws_iam_role.je_role",
+        "dst": "res:*",
+        "kind": "ESCALATES_TO",
+        "justification": "PRIVESC-PASSROLE:CONFIRMED"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:*",
+        "kind": "ON",
+        "justification": "*"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:iam",
+        "kind": "ON",
+        "justification": "iam"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "ADMIN-WILDCARD-9a76bad3",
+      "rule": "ADMIN-WILDCARD",
+      "title": "전체 관리자 권한(Action:* Resource:*)",
+      "tier": "CONFIRMED",
+      "severity": "critical",
+      "principal": "aws_iam_role.admin_managed",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "*"
+      ],
+      "chokepoint": true,
+      "reason_potential": "",
+      "source_file": "main.tf",
+      "source_line": 2,
+      "source_snippet": [
+        {
+          "line": 2,
+          "text": "resource \"aws_iam_role\" \"admin_managed\" {"
+        },
+        {
+          "line": 3,
+          "text": "  name = \"admin-managed\""
+        },
+        {
+          "line": 4,
+          "text": "  assume_role_policy = <<TRUST"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": "Sid=-"
+        },
+        {
+          "check": "Action에 '*' 포함",
+          "passed": true,
+          "detail": "전체 액션 허용"
+        },
+        {
+          "check": "Resource='*'",
+          "passed": true,
+          "detail": "전체 리소스"
+        },
+        {
+          "check": "Deny/Boundary로 축소되는가",
+          "passed": true,
+          "detail": "축소 없음"
+        }
+      ],
+      "evidence": {
+        "standard": "CIS AWS 1.16 / AWS Well-Architected SEC03",
+        "technique": "Excessive Privilege (전체 관리자)",
+        "explain_ko": "이 주체는 Action:* / Resource:* 를 부여받아 계정의 모든 리소스를 제어할 수 있습니다. 최소 권한 원칙에 정면으로 위배됩니다.",
+        "remediation_ko": "권한을 실제 필요한 액션·리소스로 축소하고, 관리 작업은 별도 승인 경계(Permissions Boundary)로 제한하세요.",
+        "suggested_fix": "# 와일드카드(*) 대신 실제 필요한 액션·리소스만 허용\nstatement {\n  effect    = \"Allow\"\n  actions   = [\"s3:GetObject\", \"s3:PutObject\"]   # 예시 — 실제 사용 액션으로 교체\n  resources = [\"arn:aws:s3:::my-bucket/*\"]        # 특정 ARN으로 제한\n}",
+        "refs": [
+          "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+        ],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "Action:* · Resource:*"
+      }
+    },
+    {
+      "id": "CRED-THEFT-e7705832",
+      "rule": "CRED-THEFT",
+      "title": "자격증명 탈취 가능(iam:CreateAccessKey)",
+      "tier": "CONFIRMED",
+      "severity": "critical",
+      "principal": "aws_iam_role.doc_role",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "iam:CreateAccessKey"
+      ],
+      "chokepoint": false,
+      "reason_potential": "",
+      "source_file": "main.tf",
+      "source_line": 53,
+      "source_snippet": [
+        {
+          "line": 53,
+          "text": "resource \"aws_iam_role\" \"doc_role\" {"
+        },
+        {
+          "line": 54,
+          "text": "  name = \"doc-role\""
+        },
+        {
+          "line": 55,
+          "text": "  assume_role_policy = <<TRUST"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "자격증명 생성/변경 액션",
+          "passed": true,
+          "detail": "iam:CreateAccessKey"
+        },
+        {
+          "check": "Resource 범위",
+          "passed": true,
+          "detail": "*"
+        }
+      ],
+      "evidence": {
+        "standard": "MITRE ATT&CK T1098 / Rhino iam_createkey",
+        "technique": "자격증명 생성·탈취",
+        "explain_ko": "다른 사용자의 액세스 키/로그인 프로필을 생성·변경할 수 있어 타 사용자 계정을 탈취할 수 있습니다.",
+        "remediation_ko": "자격증명 생성 액션을 self(계정 소유 리소스)로만 제한하세요.",
+        "suggested_fix": "# 액세스 키 관리는 '자기 자신'으로만 제한(${aws:username} 변수 사용)\nstatement {\n  effect    = \"Allow\"\n  actions   = [\"iam:CreateAccessKey\", \"iam:DeleteAccessKey\"]\n  resources = [\"arn:aws:iam::<ACCOUNT>:user/$${aws:username}\"]  # 타 사용자 대상 차단\n}",
+        "refs": [],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "자격증명 생성 액션 ['iam:CreateAccessKey']"
+      }
+    },
+    {
+      "id": "PRIVESC-PASSROLE-aab40fe4",
+      "rule": "PRIVESC-PASSROLE",
+      "title": "PassRole+서비스 생성 권한상승",
+      "tier": "CONFIRMED",
+      "severity": "critical",
+      "principal": "aws_iam_role.je_role",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "iam:PassRole",
+        "lambda:CreateFunction"
+      ],
+      "chokepoint": true,
+      "reason_potential": "",
+      "source_file": "main.tf",
+      "source_line": 26,
+      "source_snippet": [
+        {
+          "line": 26,
+          "text": "resource \"aws_iam_role\" \"je_role\" {"
+        },
+        {
+          "line": 27,
+          "text": "  name = \"je-role\""
+        },
+        {
+          "line": 28,
+          "text": "  assume_role_policy = <<TRUST"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "iam:PassRole 보유",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "서비스 생성 액션 보유",
+          "passed": true,
+          "detail": "lambda:CreateFunction"
+        },
+        {
+          "check": "전달 역할로 권한 승계 가능",
+          "passed": true,
+          "detail": "생성 리소스가 PassRole 대상 역할로 실행"
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": true,
+          "detail": "없음"
+        }
+      ],
+      "evidence": {
+        "standard": "MITRE ATT&CK T1548 / Rhino iam_passrole",
+        "technique": "PassRole + 서비스 생성 권한상승",
+        "explain_ko": "iam:PassRole 과 리소스 생성 권한(lambda/ec2 등)을 함께 가지면, 더 높은 권한의 역할을 새 리소스에 부여해 그 권한으로 코드를 실행할 수 있습니다.",
+        "remediation_ko": "PassRole 대상 역할을 특정 ARN으로 제한하고, iam:PassRole 에 서비스 조건(iam:PassedToService)을 부여하세요.",
+        "suggested_fix": "# PassRole 대상을 특정 역할로 좁히고 전달 서비스를 조건으로 못박기\nstatement {\n  effect    = \"Allow\"\n  actions   = [\"iam:PassRole\"]\n  resources = [\"arn:aws:iam::<ACCOUNT>:role/lambda-exec-role\"]  # * 금지\n  condition {\n    test     = \"StringEquals\"\n    variable = \"iam:PassedToService\"\n    values   = [\"lambda.amazonaws.com\"]\n  }\n}",
+        "refs": [
+          "https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/"
+        ],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "iam:PassRole=True·서비스생성['lambda:CreateFunction']"
+      }
+    }
+  ],
+  "verification_summary": {
+    "method": "CROSS_CHECK",
+    "verified": 3,
+    "disagreements": 0,
+    "unverified": 0,
+    "z3": false
+  },
+  "inventory": {
+    "aws_iam_role.admin_managed": {
+      "roleName": "admin-managed",
+      "services": [],
+      "allServices": true,
+      "actions": [
+        "*"
+      ],
+      "resources": [
+        "*"
+      ]
+    },
+    "aws_iam_role.doc_role": {
+      "roleName": "doc-role",
+      "services": [
+        "iam"
+      ],
+      "allServices": false,
+      "actions": [
+        "iam:CreateAccessKey"
+      ],
+      "resources": [
+        "*"
+      ]
+    },
+    "aws_iam_role.je_role": {
+      "roleName": "je-role",
+      "services": [
+        "iam",
+        "lambda"
+      ],
+      "allServices": false,
+      "actions": [
+        "iam:PassRole",
+        "lambda:CreateFunction"
+      ],
+      "resources": [
+        "*"
+      ]
+    },
+    "aws_iam_role.unknown_managed": {
+      "roleName": "unknown-managed",
+      "services": [],
+      "allServices": false,
+      "actions": [],
+      "resources": []
+    },
+    "aws_iam_role.var_role": {
+      "roleName": "var-role",
+      "services": [],
+      "allServices": false,
+      "actions": [],
+      "resources": []
+    }
+  },
+  "unused_permissions": [],
+  "usage_manifest": null
+}

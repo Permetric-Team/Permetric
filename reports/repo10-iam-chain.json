@@ -1,0 +1,700 @@
+{
+  "schema": "iacsec.report/v1",
+  "repo": "repo10-iam-chain",
+  "stats": {
+    "principals": 4,
+    "findings_total": 7,
+    "confirmed": 5,
+    "potential": 2,
+    "critical": 6,
+    "high": 1,
+    "chokepoints": [
+      "aws_iam_role.god_mode",
+      "aws_iam_role.jump_box",
+      "aws_iam_role.worker",
+      "aws_iam_user.readonly"
+    ],
+    "catalog_version": "2026.07-pin1"
+  },
+  "ingestion_manifest": {
+    "detectedRoots": [
+      "."
+    ],
+    "analyzedRoot": ".",
+    "filesRead": [
+      {
+        "path": "iam.tf",
+        "type": "tf",
+        "bytes": 1938
+      }
+    ],
+    "filesSkipped": [],
+    "unresolvedRefs": 0,
+    "secretsFlagged": [],
+    "unsupportedDetected": [],
+    "counts": {
+      "policy": 4,
+      "role": 3,
+      "user": 1
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "aws_iam_role.god_mode",
+        "kind": "principal",
+        "label": "god_mode",
+        "meta": {
+          "addr": "aws_iam_role.god_mode"
+        }
+      },
+      {
+        "id": "aws_iam_role.jump_box",
+        "kind": "principal",
+        "label": "jump_box",
+        "meta": {
+          "addr": "aws_iam_role.jump_box"
+        }
+      },
+      {
+        "id": "aws_iam_role.worker",
+        "kind": "principal",
+        "label": "worker",
+        "meta": {
+          "addr": "aws_iam_role.worker"
+        }
+      },
+      {
+        "id": "aws_iam_user.readonly",
+        "kind": "principal",
+        "label": "readonly",
+        "meta": {
+          "addr": "aws_iam_user.readonly"
+        }
+      },
+      {
+        "id": "res:*",
+        "kind": "resource",
+        "label": "*",
+        "meta": {}
+      },
+      {
+        "id": "svc:*",
+        "kind": "service",
+        "label": "*",
+        "meta": {}
+      },
+      {
+        "id": "svc:iam",
+        "kind": "service",
+        "label": "iam",
+        "meta": {}
+      },
+      {
+        "id": "svc:sts",
+        "kind": "service",
+        "label": "sts",
+        "meta": {}
+      }
+    ],
+    "edges": [
+      {
+        "src": "aws_iam_role.god_mode",
+        "dst": "res:*",
+        "kind": "ALLOWS",
+        "justification": "TRUST-PUBLIC:CONFIRMED"
+      },
+      {
+        "src": "aws_iam_role.god_mode",
+        "dst": "res:*",
+        "kind": "ESCALATES_TO",
+        "justification": "ADMIN-WILDCARD:CONFIRMED"
+      },
+      {
+        "src": "aws_iam_role.jump_box",
+        "dst": "aws_iam_role.god_mode",
+        "kind": "CAN_ASSUME",
+        "justification": "sts:AssumeRole → 관리자 역할 도달"
+      },
+      {
+        "src": "aws_iam_role.jump_box",
+        "dst": "aws_iam_role.worker",
+        "kind": "CAN_ASSUME",
+        "justification": "sts:AssumeRole → 관리자 역할 도달"
+      },
+      {
+        "src": "aws_iam_role.worker",
+        "dst": "res:*",
+        "kind": "ESCALATES_TO",
+        "justification": "PRIVESC-POLICY:CONFIRMED"
+      },
+      {
+        "src": "aws_iam_user.readonly",
+        "dst": "aws_iam_role.god_mode",
+        "kind": "CAN_ASSUME",
+        "justification": "sts:AssumeRole → 관리자 역할 도달:POTENTIAL"
+      },
+      {
+        "src": "aws_iam_user.readonly",
+        "dst": "aws_iam_role.worker",
+        "kind": "CAN_ASSUME",
+        "justification": "sts:AssumeRole → 관리자 역할 도달:POTENTIAL"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:*",
+        "kind": "ON",
+        "justification": "*"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:iam",
+        "kind": "ON",
+        "justification": "iam"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:sts",
+        "kind": "ON",
+        "justification": "sts"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "ADMIN-WILDCARD-0b505244",
+      "rule": "ADMIN-WILDCARD",
+      "title": "전체 관리자 권한(Action:* Resource:*)",
+      "tier": "CONFIRMED",
+      "severity": "critical",
+      "principal": "aws_iam_role.god_mode",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "*"
+      ],
+      "chokepoint": true,
+      "reason_potential": "",
+      "source_file": "iam.tf",
+      "source_line": 2,
+      "source_snippet": [
+        {
+          "line": 2,
+          "text": "resource \"aws_iam_role\" \"god_mode\" {"
+        },
+        {
+          "line": 3,
+          "text": "  name = \"god-mode-role\""
+        },
+        {
+          "line": 4,
+          "text": "  assume_role_policy = <<TRUST"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": "Sid=-"
+        },
+        {
+          "check": "Action에 '*' 포함",
+          "passed": true,
+          "detail": "전체 액션 허용"
+        },
+        {
+          "check": "Resource='*'",
+          "passed": true,
+          "detail": "전체 리소스"
+        },
+        {
+          "check": "Deny/Boundary로 축소되는가",
+          "passed": true,
+          "detail": "축소 없음"
+        }
+      ],
+      "evidence": {
+        "standard": "CIS AWS 1.16 / AWS Well-Architected SEC03",
+        "technique": "Excessive Privilege (전체 관리자)",
+        "explain_ko": "이 주체는 Action:* / Resource:* 를 부여받아 계정의 모든 리소스를 제어할 수 있습니다. 최소 권한 원칙에 정면으로 위배됩니다.",
+        "remediation_ko": "권한을 실제 필요한 액션·리소스로 축소하고, 관리 작업은 별도 승인 경계(Permissions Boundary)로 제한하세요.",
+        "suggested_fix": "# 와일드카드(*) 대신 실제 필요한 액션·리소스만 허용\nstatement {\n  effect    = \"Allow\"\n  actions   = [\"s3:GetObject\", \"s3:PutObject\"]   # 예시 — 실제 사용 액션으로 교체\n  resources = [\"arn:aws:s3:::my-bucket/*\"]        # 특정 ARN으로 제한\n}",
+        "refs": [
+          "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+        ],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "Action:* · Resource:*"
+      }
+    },
+    {
+      "id": "PRIVESC-POLICY-dce1d6d0",
+      "rule": "PRIVESC-POLICY",
+      "title": "정책 조작 권한상승(iam:AttachUserPolicy,iam:PutUserPolicy)",
+      "tier": "CONFIRMED",
+      "severity": "critical",
+      "principal": "aws_iam_role.worker",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "iam:AttachUserPolicy",
+        "iam:PutUserPolicy"
+      ],
+      "chokepoint": true,
+      "reason_potential": "",
+      "source_file": "iam.tf",
+      "source_line": 33,
+      "source_snippet": [
+        {
+          "line": 33,
+          "text": "resource \"aws_iam_role\" \"worker\" {"
+        },
+        {
+          "line": 34,
+          "text": "  name = \"worker-role\""
+        },
+        {
+          "line": 35,
+          "text": "  assume_role_policy = <<TRUST"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "정책 연결/수정 액션",
+          "passed": true,
+          "detail": "iam:AttachUserPolicy,iam:PutUserPolicy"
+        },
+        {
+          "check": "자기 권한 상승 경로",
+          "passed": true,
+          "detail": "관리자 정책을 자신/역할에 부착 가능"
+        }
+      ],
+      "evidence": {
+        "standard": "Rhino iam_attach / iam_put_policy",
+        "technique": "정책 조작 자기-권한상승",
+        "explain_ko": "정책 부착/수정 권한으로 관리자 정책을 자신 또는 자신이 통제하는 역할에 붙여 권한을 스스로 승격할 수 있습니다.",
+        "remediation_ko": "정책 부착/버전 관리 액션을 관리자에게만 허용하고, 대상 리소스를 제한하세요.",
+        "suggested_fix": "# 정책 부착/수정 액션은 대상 리소스를 제한(자기 자신 부착 차단)\nstatement {\n  effect    = \"Allow\"\n  actions   = [\"iam:AttachRolePolicy\"]\n  resources = [\"arn:aws:iam::<ACCOUNT>:role/app-*\"]  # 관리 대상만, 자기 역할 제외\n  condition {\n    test     = \"ArnEquals\"\n    variable = \"iam:PolicyARN\"\n    values   = [\"arn:aws:iam::<ACCOUNT>:policy/app-scoped\"]  # 관리자 정책 부착 차단\n  }\n}",
+        "refs": [],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "method": "CROSS_CHECK",
+        "detail": "정책 조작 액션 ['iam:AttachUserPolicy', 'iam:PutUserPolicy']"
+      }
+    },
+    {
+      "id": "REACH-ASSUME-ADMIN-9d0c2373",
+      "rule": "REACH-ASSUME-ADMIN",
+      "title": "AssumeRole로 관리자 역할 도달(worker)",
+      "tier": "CONFIRMED",
+      "severity": "critical",
+      "principal": "aws_iam_role.jump_box",
+      "resources": [
+        "aws_iam_role.worker"
+      ],
+      "actions": [
+        "sts:AssumeRole"
+      ],
+      "chokepoint": true,
+      "reason_potential": "",
+      "source_file": "iam.tf",
+      "source_line": 16,
+      "source_snippet": [
+        {
+          "line": 16,
+          "text": "resource \"aws_iam_role\" \"jump_box\" {"
+        },
+        {
+          "line": 17,
+          "text": "  name = \"jump-box\""
+        },
+        {
+          "line": 18,
+          "text": "  assume_role_policy = <<TRUST"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "sts:AssumeRole 보유",
+          "passed": true,
+          "detail": "Resource=*"
+        },
+        {
+          "check": "대상 역할이 관리자",
+          "passed": true,
+          "detail": "aws_iam_role.worker 는 CONFIRMED 관리자"
+        },
+        {
+          "check": "경로",
+          "passed": true,
+          "detail": "aws_iam_role.jump_box → (assume) → aws_iam_role.worker"
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": true,
+          "detail": "없음"
+        }
+      ],
+      "evidence": {
+        "standard": "Attack Path (도달성)",
+        "technique": "AssumeRole 체인으로 관리자 도달",
+        "explain_ko": "이 주체는 sts:AssumeRole 로 관리자 권한 역할을 위임받아, 사실상 관리자 권한에 도달합니다(권한 상승 경로).",
+        "remediation_ko": "AssumeRole 대상을 최소 역할로 제한하고 관리자 역할의 신뢰 주체를 좁히세요.",
+        "suggested_fix": "# AssumeRole 대상을 최소 역할로 제한(Resource='*' 금지)\nstatement {\n  effect    = \"Allow\"\n  actions   = [\"sts:AssumeRole\"]\n  resources = [\"arn:aws:iam::<ACCOUNT>:role/read-only\"]  # 관리자 역할 제외\n}",
+        "refs": [],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "method": "NONE",
+        "detail": "부여 액션 기반 형식검증 대상 아님(그래프·신뢰 규칙)"
+      }
+    },
+    {
+      "id": "REACH-ASSUME-ADMIN-da9a64dc",
+      "rule": "REACH-ASSUME-ADMIN",
+      "title": "AssumeRole로 관리자 역할 도달(god_mode)",
+      "tier": "CONFIRMED",
+      "severity": "critical",
+      "principal": "aws_iam_role.jump_box",
+      "resources": [
+        "aws_iam_role.god_mode"
+      ],
+      "actions": [
+        "sts:AssumeRole"
+      ],
+      "chokepoint": true,
+      "reason_potential": "",
+      "source_file": "iam.tf",
+      "source_line": 16,
+      "source_snippet": [
+        {
+          "line": 16,
+          "text": "resource \"aws_iam_role\" \"jump_box\" {"
+        },
+        {
+          "line": 17,
+          "text": "  name = \"jump-box\""
+        },
+        {
+          "line": 18,
+          "text": "  assume_role_policy = <<TRUST"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "sts:AssumeRole 보유",
+          "passed": true,
+          "detail": "Resource=*"
+        },
+        {
+          "check": "대상 역할이 관리자",
+          "passed": true,
+          "detail": "aws_iam_role.god_mode 는 CONFIRMED 관리자"
+        },
+        {
+          "check": "경로",
+          "passed": true,
+          "detail": "aws_iam_role.jump_box → (assume) → aws_iam_role.god_mode"
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": true,
+          "detail": "없음"
+        }
+      ],
+      "evidence": {
+        "standard": "Attack Path (도달성)",
+        "technique": "AssumeRole 체인으로 관리자 도달",
+        "explain_ko": "이 주체는 sts:AssumeRole 로 관리자 권한 역할을 위임받아, 사실상 관리자 권한에 도달합니다(권한 상승 경로).",
+        "remediation_ko": "AssumeRole 대상을 최소 역할로 제한하고 관리자 역할의 신뢰 주체를 좁히세요.",
+        "suggested_fix": "# AssumeRole 대상을 최소 역할로 제한(Resource='*' 금지)\nstatement {\n  effect    = \"Allow\"\n  actions   = [\"sts:AssumeRole\"]\n  resources = [\"arn:aws:iam::<ACCOUNT>:role/read-only\"]  # 관리자 역할 제외\n}",
+        "refs": [],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "method": "NONE",
+        "detail": "부여 액션 기반 형식검증 대상 아님(그래프·신뢰 규칙)"
+      }
+    },
+    {
+      "id": "TRUST-PUBLIC-34dd82dc",
+      "rule": "TRUST-PUBLIC",
+      "title": "신뢰정책 공개(임의 주체가 역할 위임 가능)",
+      "tier": "CONFIRMED",
+      "severity": "high",
+      "principal": "aws_iam_role.god_mode",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "sts:AssumeRole"
+      ],
+      "chokepoint": false,
+      "reason_potential": "",
+      "source_file": "iam.tf",
+      "source_line": 2,
+      "source_snippet": [
+        {
+          "line": 2,
+          "text": "resource \"aws_iam_role\" \"god_mode\" {"
+        },
+        {
+          "line": 3,
+          "text": "  name = \"god-mode-role\""
+        },
+        {
+          "line": 4,
+          "text": "  assume_role_policy = <<TRUST"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "Principal 공개(*/root 와일드카드)",
+          "passed": true,
+          "detail": "*"
+        },
+        {
+          "check": "Condition 제한",
+          "passed": true,
+          "detail": "없음"
+        }
+      ],
+      "evidence": {
+        "standard": "CIS AWS / Confused Deputy",
+        "technique": "공개 신뢰정책(과대 위임)",
+        "explain_ko": "신뢰정책 Principal 이 '*' 또는 임의 계정으로 열려 있어, 외부 주체가 이 역할을 위임받을 수 있습니다.",
+        "remediation_ko": "신뢰 주체를 특정 계정/역할로 좁히고 sts:ExternalId 조건을 추가하세요.",
+        "suggested_fix": "# 신뢰 주체를 특정 계정/역할로 좁히고 ExternalId로 혼동된 대리인 방지\nassume_role_policy = jsonencode({\n  Version = \"2012-10-17\"\n  Statement = [{\n    Effect    = \"Allow\"\n    Principal = { AWS = \"arn:aws:iam::<TRUSTED_ACCOUNT>:root\" }  # * 금지\n    Action    = \"sts:AssumeRole\"\n    Condition = { StringEquals = { \"sts:ExternalId\" = \"<UNIQUE_ID>\" } }\n  }]\n})",
+        "refs": [],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "method": "NONE",
+        "detail": "부여 액션 기반 형식검증 대상 아님(그래프·신뢰 규칙)"
+      }
+    },
+    {
+      "id": "REACH-ASSUME-ADMIN-0955cd45",
+      "rule": "REACH-ASSUME-ADMIN",
+      "title": "AssumeRole로 관리자 역할 도달(worker)",
+      "tier": "POTENTIAL",
+      "severity": "critical",
+      "principal": "aws_iam_user.readonly",
+      "resources": [
+        "aws_iam_role.worker"
+      ],
+      "actions": [
+        "sts:AssumeRole"
+      ],
+      "chokepoint": true,
+      "reason_potential": "AssumeRole에 Condition 존재(판정 불가)",
+      "source_file": "iam.tf",
+      "source_line": 50,
+      "source_snippet": [
+        {
+          "line": 50,
+          "text": "resource \"aws_iam_user\" \"readonly\" {"
+        },
+        {
+          "line": 51,
+          "text": "  name = \"readonly-user\""
+        },
+        {
+          "line": 52,
+          "text": "}"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "sts:AssumeRole 보유",
+          "passed": true,
+          "detail": "Resource=*"
+        },
+        {
+          "check": "대상 역할이 관리자",
+          "passed": true,
+          "detail": "aws_iam_role.worker 는 CONFIRMED 관리자"
+        },
+        {
+          "check": "경로",
+          "passed": true,
+          "detail": "aws_iam_user.readonly → (assume) → aws_iam_role.worker"
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": false,
+          "detail": "AssumeRole에 Condition 존재(판정 불가)"
+        }
+      ],
+      "evidence": {
+        "standard": "Attack Path (도달성)",
+        "technique": "AssumeRole 체인으로 관리자 도달",
+        "explain_ko": "이 주체는 sts:AssumeRole 로 관리자 권한 역할을 위임받아, 사실상 관리자 권한에 도달합니다(권한 상승 경로).",
+        "remediation_ko": "AssumeRole 대상을 최소 역할로 제한하고 관리자 역할의 신뢰 주체를 좁히세요.",
+        "suggested_fix": "# AssumeRole 대상을 최소 역할로 제한(Resource='*' 금지)\nstatement {\n  effect    = \"Allow\"\n  actions   = [\"sts:AssumeRole\"]\n  resources = [\"arn:aws:iam::<ACCOUNT>:role/read-only\"]  # 관리자 역할 제외\n}",
+        "refs": [],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "method": "NONE",
+        "detail": "부여 액션 기반 형식검증 대상 아님(그래프·신뢰 규칙)"
+      }
+    },
+    {
+      "id": "REACH-ASSUME-ADMIN-a7b33cd1",
+      "rule": "REACH-ASSUME-ADMIN",
+      "title": "AssumeRole로 관리자 역할 도달(god_mode)",
+      "tier": "POTENTIAL",
+      "severity": "critical",
+      "principal": "aws_iam_user.readonly",
+      "resources": [
+        "aws_iam_role.god_mode"
+      ],
+      "actions": [
+        "sts:AssumeRole"
+      ],
+      "chokepoint": true,
+      "reason_potential": "AssumeRole에 Condition 존재(판정 불가)",
+      "source_file": "iam.tf",
+      "source_line": 50,
+      "source_snippet": [
+        {
+          "line": 50,
+          "text": "resource \"aws_iam_user\" \"readonly\" {"
+        },
+        {
+          "line": 51,
+          "text": "  name = \"readonly-user\""
+        },
+        {
+          "line": 52,
+          "text": "}"
+        }
+      ],
+      "decision_trace": [
+        {
+          "check": "sts:AssumeRole 보유",
+          "passed": true,
+          "detail": "Resource=*"
+        },
+        {
+          "check": "대상 역할이 관리자",
+          "passed": true,
+          "detail": "aws_iam_role.god_mode 는 CONFIRMED 관리자"
+        },
+        {
+          "check": "경로",
+          "passed": true,
+          "detail": "aws_iam_user.readonly → (assume) → aws_iam_role.god_mode"
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": false,
+          "detail": "AssumeRole에 Condition 존재(판정 불가)"
+        }
+      ],
+      "evidence": {
+        "standard": "Attack Path (도달성)",
+        "technique": "AssumeRole 체인으로 관리자 도달",
+        "explain_ko": "이 주체는 sts:AssumeRole 로 관리자 권한 역할을 위임받아, 사실상 관리자 권한에 도달합니다(권한 상승 경로).",
+        "remediation_ko": "AssumeRole 대상을 최소 역할로 제한하고 관리자 역할의 신뢰 주체를 좁히세요.",
+        "suggested_fix": "# AssumeRole 대상을 최소 역할로 제한(Resource='*' 금지)\nstatement {\n  effect    = \"Allow\"\n  actions   = [\"sts:AssumeRole\"]\n  resources = [\"arn:aws:iam::<ACCOUNT>:role/read-only\"]  # 관리자 역할 제외\n}",
+        "refs": [],
+        "source": "static-kb"
+      },
+      "verification": {
+        "status": "UNVERIFIED",
+        "method": "NONE",
+        "detail": "부여 액션 기반 형식검증 대상 아님(그래프·신뢰 규칙)"
+      }
+    }
+  ],
+  "verification_summary": {
+    "method": "CROSS_CHECK",
+    "verified": 2,
+    "disagreements": 0,
+    "unverified": 5,
+    "z3": false
+  },
+  "inventory": {
+    "aws_iam_role.god_mode": {
+      "roleName": "god-mode-role",
+      "services": [],
+      "allServices": true,
+      "actions": [
+        "*"
+      ],
+      "resources": [
+        "*"
+      ]
+    },
+    "aws_iam_role.jump_box": {
+      "roleName": "jump-box",
+      "services": [
+        "ec2",
+        "sts"
+      ],
+      "allServices": false,
+      "actions": [
+        "ec2:DescribeInstances",
+        "sts:AssumeRole"
+      ],
+      "resources": [
+        "*"
+      ]
+    },
+    "aws_iam_role.worker": {
+      "roleName": "worker-role",
+      "services": [
+        "iam",
+        "sts"
+      ],
+      "allServices": false,
+      "actions": [
+        "iam:AttachUserPolicy",
+        "iam:PutUserPolicy",
+        "sts:AssumeRole"
+      ],
+      "resources": [
+        "*"
+      ]
+    },
+    "aws_iam_user.readonly": {
+      "roleName": "readonly-user",
+      "services": [
+        "sts"
+      ],
+      "allServices": false,
+      "actions": [
+        "sts:AssumeRole"
+      ],
+      "resources": [
+        "*"
+      ]
+    }
+  },
+  "unused_permissions": [],
+  "usage_manifest": null
+}

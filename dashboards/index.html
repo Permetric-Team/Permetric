@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>IaC 보안 분석 — 개요</title>
+<style>
+body{font-family:'Malgun Gothic','Segoe UI',system-ui,sans-serif;background:#f1f5f9;color:#0f172a;margin:0;padding:28px}
+h1{font-size:20px;margin:0 0 4px} .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+.kpi{display:inline-block;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 18px;margin-right:10px;text-align:center}
+.kpi b{display:block;font-size:22px} .kpi span{font-size:11px;color:#64748b}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:20px}
+.repo{display:block;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;text-decoration:none;color:inherit;transition:.12s}
+.repo:hover{box-shadow:0 6px 20px rgba(15,23,42,.1);transform:translateY(-2px);border-color:#4f46e5}
+.rn{font-weight:700;font-size:15px;margin-bottom:8px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.b{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px}
+.b.tot{background:#f1f5f9;color:#334155} .b.c{background:#dcfce7;color:#065f46}
+.b.p{background:#fef3c7;color:#92400e} .b.crit{background:#b91c1c;color:#fff}
+.rules{font-size:11px;color:#64748b;line-height:1.5}
+</style></head><body>
+<h1>Permetric — 분석 개요</h1>
+<div class="sub">결정론 판정 엔진 + 정적 KB 근거 · 32개 레포 분석 · 각 카드를 클릭하면 상세 대시보드</div>
+<div>
+  <div class="kpi"><b>32</b><span>분석 레포</span></div>
+  <div class="kpi"><b>70</b><span>총 findings</span></div>
+  <div class="kpi"><b style="color:#065f46">48</b><span>CONFIRMED</span></div>
+  <div class="kpi"><b style="color:#b45309">22</b><span>POTENTIAL</span></div>
+</div>
+<div class="grid">
+  <a class="repo" href="PurpleCloud.html">
+    <div class="rn">PurpleCloud</div>
+    <div class="badges">
+      <span class="b tot">0 findings</span>
+      <span class="b c">0 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      
+    </div>
+    <div class="rules">탐지 없음(안전)</div>
+  </a>
+  <a class="repo" href="aws-firewall-factory.html">
+    <div class="rn">aws-firewall-factory</div>
+    <div class="badges">
+      <span class="b tot">0 findings</span>
+      <span class="b c">0 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      
+    </div>
+    <div class="rules">탐지 없음(안전)</div>
+  </a>
+  <a class="repo" href="cfngoat.html">
+    <div class="rn">cfngoat</div>
+    <div class="badges">
+      <span class="b tot">0 findings</span>
+      <span class="b c">0 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      
+    </div>
+    <div class="rules">탐지 없음(안전)</div>
+  </a>
+  <a class="repo" href="cg-rds_snapshot.html">
+    <div class="rn">cg-rds_snapshot</div>
+    <div class="badges">
+      <span class="b tot">1 findings</span>
+      <span class="b c">1 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      
+    </div>
+    <div class="rules">SERVICE-ADMIN</div>
+  </a>
+  <a class="repo" href="cloudgoat.html">
+    <div class="rn">cloudgoat</div>
+    <div class="badges">
+      <span class="b tot">1 findings</span>
+      <span class="b c">1 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      
+    </div>
+    <div class="rules">SERVICE-ADMIN</div>
+  </a>
+  <a class="repo" href="repo1-mixed.html">
+    <div class="rn">repo1-mixed</div>
+    <div class="badges">
+      <span class="b tot">7 findings</span>
+      <span class="b c">6 CONFIRMED</span>
+      <span class="b p">1 POTENTIAL</span>
+      <span class="b crit">6 critical</span>
+    </div>
+    <div class="rules">ADMIN-WILDCARD · CRED-THEFT · PRIVESC-PASSROLE · REACH-ASSUME-ADMIN · S3-PUBLIC</div>
+  </a>
+  <a class="repo" href="repo10-iam-chain.html">
+    <div class="rn">repo10-iam-chain</div>
+    <div class="badges">
+      <span class="b tot">7 findings</span>
+      <span class="b c">5 CONFIRMED</span>
+      <span class="b p">2 POTENTIAL</span>
+      <span class="b crit">6 critical</span>
+    </div>
+    <div class="rules">ADMIN-WILDCARD · PRIVESC-POLICY · REACH-ASSUME-ADMIN · TRUST-PUBLIC</div>
+  </a>
+  <a class="repo" href="repo11-managed-hcl.html">
+    <div class="rn">repo11-managed-hcl</div>
+    <div class="badges">
+      <span class="b tot">3 findings</span>
+      <span class="b c">3 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      <span class="b crit">3 critical</span>
+    </div>
+    <div class="rules">ADMIN-WILDCARD · CRED-THEFT · PRIVESC-PASSROLE</div>
+  </a>
+  <a class="repo" href="repo12-groups-inline.html">
+    <div class="rn">repo12-groups-inline</div>
+    <div class="badges">
+      <span class="b tot">3 findings</span>
+      <span class="b c">3 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      <span class="b crit">2 critical</span>
+    </div>
+    <div class="rules">ADMIN-WILDCARD · SERVICE-ADMIN</div>
+  </a>
+  <a class="repo" href="repo2-clean.html">
+    <div class="rn">repo2-clean</div>
+    <div class="badges">
+      <span class="b tot">0 findings</span>
+      <span class="b c">0 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      
+    </div>
+    <div class="rules">탐지 없음(안전)</div>
+  </a>
+  <a class="repo" href="repo3-trust.html">
+    <div class="rn">repo3-trust</div>
+    <div class="badges">
+      <span class="b tot">2 findings</span>
+      <span class="b c">2 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      <span class="b crit">1 critical</span>
+    </div>
+    <div class="rules">PRIVESC-POLICY · TRUST-PUBLIC</div>
+  </a>
+  <a class="repo" href="repo4-managed.html">
+    <div class="rn">repo4-managed</div>
+    <div class="badges">
+      <span class="b tot">1 findings</span>
+      <span class="b c">1 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      <span class="b crit">1 critical</span>
+    </div>
+    <div class="rules">ADMIN-WILDCARD</div>
+  </a>
+  <a class="repo" href="repo5-completeness.html">
+    <div class="rn">repo5-completeness</div>
+    <div class="badges">
+      <span class="b tot">3 findings</span>
+      <span class="b c">0 CONFIRMED</span>
+      <span class="b p">3 POTENTIAL</span>
+      <span class="b crit">1 critical</span>
+    </div>
+    <div class="rules">PRIVESC-PASSROLE · S3-PUBLIC · SERVICE-ADMIN</div>
+  </a>
+  <a class="repo" href="repo6-scale.html">
+    <div class="rn">repo6-scale</div>
+    <div class="badges">
+      <span class="b tot">2 findings</span>
+      <span class="b c">2 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      <span class="b crit">1 critical</span>
+    </div>
+    <div class="rules">REACH-ASSUME-ADMIN · SERVICE-ADMIN</div>
+  </a>
+  <a class="repo" href="repo7-overperm.html">
+    <div class="rn">repo7-overperm</div>
+    <div class="badges">
+      <span class="b tot">6 findings</span>
+      <span class="b c">6 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      <span class="b crit">3 critical</span>
+    </div>
+    <div class="rules">ADMIN-WILDCARD · CRED-THEFT · PRIVESC-PASSROLE · SERVICE-ADMIN</div>
+  </a>
+  <a class="repo" href="repo8-multi-escalation.html">
+    <div class="rn">repo8-multi-escalation</div>
+    <div class="badges">
+      <span class="b tot">9 findings</span>
+      <span class="b c">9 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      <span class="b crit">8 critical</span>
+    </div>
+    <div class="rules">ADMIN-WILDCARD · CRED-THEFT · PRIVESC-PASSROLE · PRIVESC-POLICY · REACH-ASSUME-ADMIN · SERVICE-ADMIN</div>
+  </a>
+  <a class="repo" href="repo9-s3-exposure.html">
+    <div class="rn">repo9-s3-exposure</div>
+    <div class="badges">
+      <span class="b tot">5 findings</span>
+      <span class="b c">5 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      <span class="b crit">1 critical</span>
+    </div>
+    <div class="rules">CRED-THEFT · S3-PUBLIC · SERVICE-ADMIN</div>
+  </a>
+  <a class="repo" href="sadcloud-cloudformation.html">
+    <div class="rn">sadcloud-cloudformation</div>
+    <div class="badges">
+      <span class="b tot">1 findings</span>
+      <span class="b c">1 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      
+    </div>
+    <div class="rules">SERVICE-ADMIN</div>
+  </a>
+  <a class="repo" href="sadcloud-iam.html">
+    <div class="rn">sadcloud-iam</div>
+    <div class="badges">
+      <span class="b tot">8 findings</span>
+      <span class="b c">0 CONFIRMED</span>
+      <span class="b p">8 POTENTIAL</span>
+      <span class="b crit">3 critical</span>
+    </div>
+    <div class="rules">PRIVESC-PASSROLE · SERVICE-ADMIN · TRUST-PUBLIC</div>
+  </a>
+  <a class="repo" href="sadcloud.html">
+    <div class="rn">sadcloud</div>
+    <div class="badges">
+      <span class="b tot">9 findings</span>
+      <span class="b c">1 CONFIRMED</span>
+      <span class="b p">8 POTENTIAL</span>
+      <span class="b crit">3 critical</span>
+    </div>
+    <div class="rules">PRIVESC-PASSROLE · SERVICE-ADMIN · TRUST-PUBLIC</div>
+  </a>
+  <a class="repo" href="terraform-aws-eks.html">
+    <div class="rn">terraform-aws-eks</div>
+    <div class="badges">
+      <span class="b tot">0 findings</span>
+      <span class="b c">0 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      
+    </div>
+    <div class="rules">탐지 없음(안전)</div>
+  </a>
+  <a class="repo" href="terraform-aws-iam-policy.html">
+    <div class="rn">terraform-aws-iam-policy</div>
+    <div class="badges">
+      <span class="b tot">0 findings</span>
+      <span class="b c">0 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      
+    </div>
+    <div class="rules">탐지 없음(안전)</div>
+  </a>
+  <a class="repo" href="terraform-aws-iam-role.html">
+    <div class="rn">terraform-aws-iam-role</div>
+    <div class="badges">
+      <span class="b tot">0 findings</span>
+      <span class="b c">0 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      
+    </div>
+    <div class="rules">탐지 없음(안전)</div>
+  </a>
+  <a class="repo" href="terraform-aws-iam.html">
+    <div class="rn">terraform-aws-iam</div>
+    <div class="badges">
+      <span class="b tot">0 findings</span>
+      <span class="b c">0 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      
+    </div>
+    <div class="rules">탐지 없음(안전)</div>
+  </a>
+  <a class="repo" href="terraform-aws-lambda.html">
+    <div class="rn">terraform-aws-lambda</div>
+    <div class="badges">
+      <span class="b tot">0 findings</span>
+      <span class="b c">0 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      
+    </div>
+    <div class="rules">탐지 없음(안전)</div>
+  </a>
+  <a class="repo" href="terraform-aws-rds.html">
+    <div class="rn">terraform-aws-rds</div>
+    <div class="badges">
+      <span class="b tot">0 findings</span>
+      <span class="b c">0 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      
+    </div>
+    <div class="rules">탐지 없음(안전)</div>
+  </a>
+  <a class="repo" href="terraform-aws-s3-bucket.html">
+    <div class="rn">terraform-aws-s3-bucket</div>
+    <div class="badges">
+      <span class="b tot">0 findings</span>
+      <span class="b c">0 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      
+    </div>
+    <div class="rules">탐지 없음(안전)</div>
+  </a>
+  <a class="repo" href="terraform-aws-secure-baseline.html">
+    <div class="rn">terraform-aws-secure-baseline</div>
+    <div class="badges">
+      <span class="b tot">0 findings</span>
+      <span class="b c">0 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      
+    </div>
+    <div class="rules">탐지 없음(안전)</div>
+  </a>
+  <a class="repo" href="terraform-aws-vpc.html">
+    <div class="rn">terraform-aws-vpc</div>
+    <div class="badges">
+      <span class="b tot">0 findings</span>
+      <span class="b c">0 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      
+    </div>
+    <div class="rules">탐지 없음(안전)</div>
+  </a>
+  <a class="repo" href="terraform-best-practices.html">
+    <div class="rn">terraform-best-practices</div>
+    <div class="badges">
+      <span class="b tot">0 findings</span>
+      <span class="b c">0 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      
+    </div>
+    <div class="rules">탐지 없음(안전)</div>
+  </a>
+  <a class="repo" href="terragoat.html">
+    <div class="rn">terragoat</div>
+    <div class="badges">
+      <span class="b tot">2 findings</span>
+      <span class="b c">2 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      
+    </div>
+    <div class="rules">SERVICE-ADMIN</div>
+  </a>
+  <a class="repo" href="wrongsecrets-ctf-party.html">
+    <div class="rn">wrongsecrets-ctf-party</div>
+    <div class="badges">
+      <span class="b tot">0 findings</span>
+      <span class="b c">0 CONFIRMED</span>
+      <span class="b p">0 POTENTIAL</span>
+      
+    </div>
+    <div class="rules">탐지 없음(안전)</div>
+  </a></div>
+</body></html>

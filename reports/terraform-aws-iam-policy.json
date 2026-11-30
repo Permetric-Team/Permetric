@@ -1,0 +1,58 @@
+{
+  "schema": "iacsec.report/v1",
+  "repo": "terraform-aws-iam-policy",
+  "stats": {
+    "principals": 2,
+    "findings_total": 0,
+    "confirmed": 0,
+    "potential": 0,
+    "critical": 0,
+    "high": 0,
+    "chokepoints": [],
+    "catalog_version": "2026.07-pin1"
+  },
+  "ingestion_manifest": {
+    "files": [
+      "context.tf",
+      "examples\\complete\\context.tf",
+      "examples\\complete\\main.tf",
+      "examples\\complete\\outputs.tf",
+      "examples\\complete\\variables.tf",
+      "examples\\complete\\versions.tf",
+      "main.tf",
+      "outputs.tf",
+      "variables-deprecated.tf",
+      "variables.tf",
+      "versions.tf"
+    ],
+    "excluded": [],
+    "parse_errors": [],
+    "counts": {
+      "attachment": 1,
+      "policy": 2,
+      "role": 1
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "aws_iam_role.default",
+        "kind": "principal",
+        "label": "default",
+        "meta": {
+          "addr": "aws_iam_role.default"
+        }
+      },
+      {
+        "id": "each.value",
+        "kind": "principal",
+        "label": "value",
+        "meta": {
+          "addr": "each.value"
+        }
+      }
+    ],
+    "edges": []
+  },
+  "findings": []
+}

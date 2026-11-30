@@ -1,0 +1,11 @@
+{
+  "entities": [
+    {
+      "arn": "arn:aws:iam::123456789012:role/data-engineer",
+      "servicesLastAccessed": [
+        { "ServiceName": "Amazon S3", "ServiceNamespace": "s3", "LastAuthenticated": "2026-07-08T00:00:00Z", "LastAuthenticatedRegion": "ap-northeast-2", "TotalAuthenticatedEntities": 1 },
+        { "ServiceName": "AWS Identity and Access Management", "ServiceNamespace": "iam", "TotalAuthenticatedEntities": 0 }
+      ]
+    }
+  ]
+}

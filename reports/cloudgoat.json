@@ -1,0 +1,1105 @@
+{
+  "schema": "iacsec.report/v1",
+  "repo": "cloudgoat",
+  "stats": {
+    "principals": 92,
+    "findings_total": 1,
+    "confirmed": 1,
+    "potential": 0,
+    "critical": 0,
+    "high": 1,
+    "chokepoints": [],
+    "catalog_version": "2026.07-pin1"
+  },
+  "ingestion_manifest": {
+    "files": [
+      "cloudgoat\\scenarios\\aws\\agentcore_identity_confusion\\terraform\\bedrock.tf",
+      "cloudgoat\\scenarios\\aws\\agentcore_identity_confusion\\terraform\\data_sources.tf",
+      "cloudgoat\\scenarios\\aws\\agentcore_identity_confusion\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\agentcore_identity_confusion\\terraform\\opensearch.tf",
+      "cloudgoat\\scenarios\\aws\\agentcore_identity_confusion\\terraform\\output.tf",
+      "cloudgoat\\scenarios\\aws\\agentcore_identity_confusion\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\agentcore_identity_confusion\\terraform\\s3.tf",
+      "cloudgoat\\scenarios\\aws\\agentcore_identity_confusion\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\beanstalk_secrets\\terraform\\ec2.tf",
+      "cloudgoat\\scenarios\\aws\\beanstalk_secrets\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\beanstalk_secrets\\terraform\\output.tf",
+      "cloudgoat\\scenarios\\aws\\beanstalk_secrets\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\beanstalk_secrets\\terraform\\secrets.tf",
+      "cloudgoat\\scenarios\\aws\\beanstalk_secrets\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\beanstalk_secrets\\terraform\\vpc.tf",
+      "cloudgoat\\scenarios\\aws\\bedrock_agent_hijacking\\terraform\\bedrock.tf",
+      "cloudgoat\\scenarios\\aws\\bedrock_agent_hijacking\\terraform\\data_sources.tf",
+      "cloudgoat\\scenarios\\aws\\bedrock_agent_hijacking\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\bedrock_agent_hijacking\\terraform\\lambda.tf",
+      "cloudgoat\\scenarios\\aws\\bedrock_agent_hijacking\\terraform\\output.tf",
+      "cloudgoat\\scenarios\\aws\\bedrock_agent_hijacking\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\bedrock_agent_hijacking\\terraform\\s3.tf",
+      "cloudgoat\\scenarios\\aws\\bedrock_agent_hijacking\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\cloud_breach_s3\\terraform\\data_sources.tf",
+      "cloudgoat\\scenarios\\aws\\cloud_breach_s3\\terraform\\ec2.tf",
+      "cloudgoat\\scenarios\\aws\\cloud_breach_s3\\terraform\\locals.tf",
+      "cloudgoat\\scenarios\\aws\\cloud_breach_s3\\terraform\\outputs.tf",
+      "cloudgoat\\scenarios\\aws\\cloud_breach_s3\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\cloud_breach_s3\\terraform\\s3.tf",
+      "cloudgoat\\scenarios\\aws\\cloud_breach_s3\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\cloud_breach_s3\\terraform\\vpc.tf",
+      "cloudgoat\\scenarios\\aws\\codebuild_secrets\\terraform\\codebuild.tf",
+      "cloudgoat\\scenarios\\aws\\codebuild_secrets\\terraform\\data_sources.tf",
+      "cloudgoat\\scenarios\\aws\\codebuild_secrets\\terraform\\ec2.tf",
+      "cloudgoat\\scenarios\\aws\\codebuild_secrets\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\codebuild_secrets\\terraform\\lambda.tf",
+      "cloudgoat\\scenarios\\aws\\codebuild_secrets\\terraform\\outputs.tf",
+      "cloudgoat\\scenarios\\aws\\codebuild_secrets\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\codebuild_secrets\\terraform\\rds.tf",
+      "cloudgoat\\scenarios\\aws\\codebuild_secrets\\terraform\\ssm-parameters.tf",
+      "cloudgoat\\scenarios\\aws\\codebuild_secrets\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\codebuild_secrets\\terraform\\vpc.tf",
+      "cloudgoat\\scenarios\\aws\\data_secrets\\terraform\\ec2.tf",
+      "cloudgoat\\scenarios\\aws\\data_secrets\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\data_secrets\\terraform\\lambda.tf",
+      "cloudgoat\\scenarios\\aws\\data_secrets\\terraform\\output.tf",
+      "cloudgoat\\scenarios\\aws\\data_secrets\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\data_secrets\\terraform\\secrets.tf",
+      "cloudgoat\\scenarios\\aws\\data_secrets\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\data_secrets\\terraform\\vpc.tf",
+      "cloudgoat\\scenarios\\aws\\detection_evasion\\solution\\data_sources.tf",
+      "cloudgoat\\scenarios\\aws\\detection_evasion\\solution\\exploit.tf",
+      "cloudgoat\\scenarios\\aws\\detection_evasion\\solution\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\detection_evasion\\solution\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\detection_evasion\\terraform\\cloudtrail.tf",
+      "cloudgoat\\scenarios\\aws\\detection_evasion\\terraform\\cloudwatch.tf",
+      "cloudgoat\\scenarios\\aws\\detection_evasion\\terraform\\data_sources.tf",
+      "cloudgoat\\scenarios\\aws\\detection_evasion\\terraform\\ec2.tf",
+      "cloudgoat\\scenarios\\aws\\detection_evasion\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\detection_evasion\\terraform\\outputs.tf",
+      "cloudgoat\\scenarios\\aws\\detection_evasion\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\detection_evasion\\terraform\\secrets_manager.tf",
+      "cloudgoat\\scenarios\\aws\\detection_evasion\\terraform\\sns.tf",
+      "cloudgoat\\scenarios\\aws\\detection_evasion\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\detection_evasion\\terraform\\vpc.tf",
+      "cloudgoat\\scenarios\\aws\\ec2_ssrf\\terraform\\data.tf",
+      "cloudgoat\\scenarios\\aws\\ec2_ssrf\\terraform\\ec2.tf",
+      "cloudgoat\\scenarios\\aws\\ec2_ssrf\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\ec2_ssrf\\terraform\\lambda.tf",
+      "cloudgoat\\scenarios\\aws\\ec2_ssrf\\terraform\\outputs.tf",
+      "cloudgoat\\scenarios\\aws\\ec2_ssrf\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\ec2_ssrf\\terraform\\s3.tf",
+      "cloudgoat\\scenarios\\aws\\ec2_ssrf\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\ec2_ssrf\\terraform\\vpc.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_efs_attack\\terraform\\data_sources.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_efs_attack\\terraform\\ec2.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_efs_attack\\terraform\\ecs.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_efs_attack\\terraform\\efs.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_efs_attack\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_efs_attack\\terraform\\lambda.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_efs_attack\\terraform\\outputs.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_efs_attack\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_efs_attack\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_efs_attack\\terraform\\vpc.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_privesc_evade_protection\\terraform\\cloudtrail.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_privesc_evade_protection\\terraform\\cloudwatch.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_privesc_evade_protection\\terraform\\data_sources.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_privesc_evade_protection\\terraform\\ecr.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_privesc_evade_protection\\terraform\\ecs.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_privesc_evade_protection\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_privesc_evade_protection\\terraform\\lambda.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_privesc_evade_protection\\terraform\\outputs.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_privesc_evade_protection\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_privesc_evade_protection\\terraform\\s3.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_privesc_evade_protection\\terraform\\ses.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_privesc_evade_protection\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_privesc_evade_protection\\terraform\\vpc.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_takeover\\terraform\\ec2.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_takeover\\terraform\\ecs.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_takeover\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_takeover\\terraform\\outputs.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_takeover\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_takeover\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\ecs_takeover\\terraform\\vpc.tf",
+      "cloudgoat\\scenarios\\aws\\federated_console_takeover\\terraform\\ec2.tf",
+      "cloudgoat\\scenarios\\aws\\federated_console_takeover\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\federated_console_takeover\\terraform\\outputs.tf",
+      "cloudgoat\\scenarios\\aws\\federated_console_takeover\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\federated_console_takeover\\terraform\\ssm.tf",
+      "cloudgoat\\scenarios\\aws\\federated_console_takeover\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\federated_console_takeover\\terraform\\vpc.tf",
+      "cloudgoat\\scenarios\\aws\\glue_privesc\\terraform\\data.tf",
+      "cloudgoat\\scenarios\\aws\\glue_privesc\\terraform\\ec2.tf",
+      "cloudgoat\\scenarios\\aws\\glue_privesc\\terraform\\glue.tf",
+      "cloudgoat\\scenarios\\aws\\glue_privesc\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\glue_privesc\\terraform\\lambda.tf",
+      "cloudgoat\\scenarios\\aws\\glue_privesc\\terraform\\outputs.tf",
+      "cloudgoat\\scenarios\\aws\\glue_privesc\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\glue_privesc\\terraform\\rds.tf",
+      "cloudgoat\\scenarios\\aws\\glue_privesc\\terraform\\s3.tf",
+      "cloudgoat\\scenarios\\aws\\glue_privesc\\terraform\\security_groups.tf",
+      "cloudgoat\\scenarios\\aws\\glue_privesc\\terraform\\ssm_parameter.tf",
+      "cloudgoat\\scenarios\\aws\\glue_privesc\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\glue_privesc\\terraform\\vpc.tf",
+      "cloudgoat\\scenarios\\aws\\iam_enum_basics\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\iam_enum_basics\\terraform\\output.tf",
+      "cloudgoat\\scenarios\\aws\\iam_enum_basics\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\iam_enum_basics\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_attachment\\terraform\\data_sources.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_attachment\\terraform\\ec2.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_attachment\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_attachment\\terraform\\iam_meek.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_attachment\\terraform\\iam_mighty.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_attachment\\terraform\\outputs.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_attachment\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_attachment\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_attachment\\terraform\\vpc.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_ec2\\terraform\\data.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_ec2\\terraform\\ec2.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_ec2\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_ec2\\terraform\\outputs.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_ec2\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_ec2\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_ec2\\terraform\\vpc.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_key_rotation\\terraform\\data.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_key_rotation\\terraform\\iam_admin.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_key_rotation\\terraform\\iam_developer.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_key_rotation\\terraform\\iam_manager.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_key_rotation\\terraform\\outputs.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_key_rotation\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_key_rotation\\terraform\\secrets.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_key_rotation\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_rollback\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_rollback\\terraform\\null_resource.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_rollback\\terraform\\outputs.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_rollback\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\iam_privesc_by_rollback\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\lambda_privesc\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\lambda_privesc\\terraform\\outputs.tf",
+      "cloudgoat\\scenarios\\aws\\lambda_privesc\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\lambda_privesc\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\rce_web_app\\terraform\\data.tf",
+      "cloudgoat\\scenarios\\aws\\rce_web_app\\terraform\\ec2.tf",
+      "cloudgoat\\scenarios\\aws\\rce_web_app\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\rce_web_app\\terraform\\lb.tf",
+      "cloudgoat\\scenarios\\aws\\rce_web_app\\terraform\\locals.tf",
+      "cloudgoat\\scenarios\\aws\\rce_web_app\\terraform\\outputs.tf",
+      "cloudgoat\\scenarios\\aws\\rce_web_app\\terraform\\rds.tf",
+      "cloudgoat\\scenarios\\aws\\rce_web_app\\terraform\\s3.tf",
+      "cloudgoat\\scenarios\\aws\\rce_web_app\\terraform\\settings.tf",
+      "cloudgoat\\scenarios\\aws\\rce_web_app\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\rce_web_app\\terraform\\vpc.tf",
+      "cloudgoat\\scenarios\\aws\\rds_snapshot\\terraform\\data_sources.tf",
+      "cloudgoat\\scenarios\\aws\\rds_snapshot\\terraform\\ec2.tf",
+      "cloudgoat\\scenarios\\aws\\rds_snapshot\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\rds_snapshot\\terraform\\output.tf",
+      "cloudgoat\\scenarios\\aws\\rds_snapshot\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\rds_snapshot\\terraform\\rds.tf",
+      "cloudgoat\\scenarios\\aws\\rds_snapshot\\terraform\\s3.tf",
+      "cloudgoat\\scenarios\\aws\\rds_snapshot\\terraform\\variable.tf",
+      "cloudgoat\\scenarios\\aws\\rds_snapshot\\terraform\\vpc.tf",
+      "cloudgoat\\scenarios\\aws\\s3_version_rollback_via_cfn\\terraform\\data.tf",
+      "cloudgoat\\scenarios\\aws\\s3_version_rollback_via_cfn\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\s3_version_rollback_via_cfn\\terraform\\output.tf",
+      "cloudgoat\\scenarios\\aws\\s3_version_rollback_via_cfn\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\s3_version_rollback_via_cfn\\terraform\\s3.tf",
+      "cloudgoat\\scenarios\\aws\\s3_version_rollback_via_cfn\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\scenario_template\\terraform\\ec2.tf",
+      "cloudgoat\\scenarios\\aws\\scenario_template\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\scenario_template\\terraform\\output.tf",
+      "cloudgoat\\scenarios\\aws\\scenario_template\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\scenario_template\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\scenario_template\\terraform\\vpc.tf",
+      "cloudgoat\\scenarios\\aws\\secrets_in_the_cloud\\terraform\\data.tf",
+      "cloudgoat\\scenarios\\aws\\secrets_in_the_cloud\\terraform\\dynamodb.tf",
+      "cloudgoat\\scenarios\\aws\\secrets_in_the_cloud\\terraform\\ec2_instance.tf",
+      "cloudgoat\\scenarios\\aws\\secrets_in_the_cloud\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\secrets_in_the_cloud\\terraform\\lambda_function.tf",
+      "cloudgoat\\scenarios\\aws\\secrets_in_the_cloud\\terraform\\locals.tf",
+      "cloudgoat\\scenarios\\aws\\secrets_in_the_cloud\\terraform\\outputs.tf",
+      "cloudgoat\\scenarios\\aws\\secrets_in_the_cloud\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\secrets_in_the_cloud\\terraform\\s3_bucket.tf",
+      "cloudgoat\\scenarios\\aws\\secrets_in_the_cloud\\terraform\\secrets_manager.tf",
+      "cloudgoat\\scenarios\\aws\\secrets_in_the_cloud\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\secrets_in_the_cloud\\terraform\\vpc.tf",
+      "cloudgoat\\scenarios\\aws\\sns_secrets\\terraform\\api_gateway.tf",
+      "cloudgoat\\scenarios\\aws\\sns_secrets\\terraform\\data.tf",
+      "cloudgoat\\scenarios\\aws\\sns_secrets\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\sns_secrets\\terraform\\lambda.tf",
+      "cloudgoat\\scenarios\\aws\\sns_secrets\\terraform\\output.tf",
+      "cloudgoat\\scenarios\\aws\\sns_secrets\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\sns_secrets\\terraform\\sns.tf",
+      "cloudgoat\\scenarios\\aws\\sns_secrets\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\sqs_flag_shop\\terraform\\data.tf",
+      "cloudgoat\\scenarios\\aws\\sqs_flag_shop\\terraform\\ec2.tf",
+      "cloudgoat\\scenarios\\aws\\sqs_flag_shop\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\sqs_flag_shop\\terraform\\lambda.tf",
+      "cloudgoat\\scenarios\\aws\\sqs_flag_shop\\terraform\\output.tf",
+      "cloudgoat\\scenarios\\aws\\sqs_flag_shop\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\sqs_flag_shop\\terraform\\rds.tf",
+      "cloudgoat\\scenarios\\aws\\sqs_flag_shop\\terraform\\security_groups.tf",
+      "cloudgoat\\scenarios\\aws\\sqs_flag_shop\\terraform\\sqs.tf",
+      "cloudgoat\\scenarios\\aws\\sqs_flag_shop\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\sqs_flag_shop\\terraform\\vpc.tf",
+      "cloudgoat\\scenarios\\aws\\static\\terraform\\ec2.tf",
+      "cloudgoat\\scenarios\\aws\\static\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\static\\terraform\\output.tf",
+      "cloudgoat\\scenarios\\aws\\static\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\static\\terraform\\s3.tf",
+      "cloudgoat\\scenarios\\aws\\static\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\static\\terraform\\vpc.tf",
+      "cloudgoat\\scenarios\\aws\\vpc_peering_overexposed\\terraform\\ec2.tf",
+      "cloudgoat\\scenarios\\aws\\vpc_peering_overexposed\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\vpc_peering_overexposed\\terraform\\output.tf",
+      "cloudgoat\\scenarios\\aws\\vpc_peering_overexposed\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\vpc_peering_overexposed\\terraform\\rds.tf",
+      "cloudgoat\\scenarios\\aws\\vpc_peering_overexposed\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\vpc_peering_overexposed\\terraform\\vpc.tf",
+      "cloudgoat\\scenarios\\aws\\vulnerable_cognito\\terraform\\apig.tf",
+      "cloudgoat\\scenarios\\aws\\vulnerable_cognito\\terraform\\cognito.tf",
+      "cloudgoat\\scenarios\\aws\\vulnerable_cognito\\terraform\\data_sources.tf",
+      "cloudgoat\\scenarios\\aws\\vulnerable_cognito\\terraform\\lambda.tf",
+      "cloudgoat\\scenarios\\aws\\vulnerable_cognito\\terraform\\outputs.tf",
+      "cloudgoat\\scenarios\\aws\\vulnerable_cognito\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\vulnerable_cognito\\terraform\\s3.tf",
+      "cloudgoat\\scenarios\\aws\\vulnerable_cognito\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\aws\\vulnerable_lambda\\terraform\\data_sources.tf",
+      "cloudgoat\\scenarios\\aws\\vulnerable_lambda\\terraform\\iam.tf",
+      "cloudgoat\\scenarios\\aws\\vulnerable_lambda\\terraform\\lambda.tf",
+      "cloudgoat\\scenarios\\aws\\vulnerable_lambda\\terraform\\outputs.tf",
+      "cloudgoat\\scenarios\\aws\\vulnerable_lambda\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\aws\\vulnerable_lambda\\terraform\\secretsmanager.tf",
+      "cloudgoat\\scenarios\\aws\\vulnerable_lambda\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\azure\\azure_test\\terraform\\main.tf",
+      "cloudgoat\\scenarios\\azure\\azure_test\\terraform\\output.tf",
+      "cloudgoat\\scenarios\\azure\\azure_test\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\azure\\azure_test\\terraform\\variables.tf",
+      "cloudgoat\\scenarios\\azure\\datafactory_secret_theft\\terraform\\keyvault.tf",
+      "cloudgoat\\scenarios\\azure\\datafactory_secret_theft\\terraform\\main.tf",
+      "cloudgoat\\scenarios\\azure\\datafactory_secret_theft\\terraform\\outputs.tf",
+      "cloudgoat\\scenarios\\azure\\datafactory_secret_theft\\terraform\\provider.tf",
+      "cloudgoat\\scenarios\\azure\\datafactory_secret_theft\\terraform\\roles.tf",
+      "cloudgoat\\scenarios\\azure\\datafactory_secret_theft\\terraform\\users.tf",
+      "cloudgoat\\scenarios\\azure\\datafactory_secret_theft\\terraform\\variables.tf"
+    ],
+    "excluded": [],
+    "parse_errors": [],
+    "counts": {
+      "attachment": 43,
+      "policy": 79,
+      "role": 61,
+      "s3_bucket_policy": 8,
+      "user": 40
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "aws_iam_group.developers",
+        "kind": "principal",
+        "label": "developers",
+        "meta": {
+          "addr": "aws_iam_group.developers"
+        }
+      },
+      {
+        "id": "aws_iam_role.agent_runtime_role",
+        "kind": "principal",
+        "label": "agent_runtime_role",
+        "meta": {
+          "addr": "aws_iam_role.agent_runtime_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.authenticated",
+        "kind": "principal",
+        "label": "authenticated",
+        "meta": {
+          "addr": "aws_iam_role.authenticated"
+        }
+      },
+      {
+        "id": "aws_iam_role.bedrock_agent_role",
+        "kind": "principal",
+        "label": "bedrock_agent_role",
+        "meta": {
+          "addr": "aws_iam_role.bedrock_agent_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.cg-banking-WAF-Role",
+        "kind": "principal",
+        "label": "cg-banking-WAF-Role",
+        "meta": {
+          "addr": "aws_iam_role.cg-banking-WAF-Role"
+        }
+      },
+      {
+        "id": "aws_iam_role.cg-codebuild-role",
+        "kind": "principal",
+        "label": "cg-codebuild-role",
+        "meta": {
+          "addr": "aws_iam_role.cg-codebuild-role"
+        }
+      },
+      {
+        "id": "aws_iam_role.cg-ec2-admin-role",
+        "kind": "principal",
+        "label": "cg-ec2-admin-role",
+        "meta": {
+          "addr": "aws_iam_role.cg-ec2-admin-role"
+        }
+      },
+      {
+        "id": "aws_iam_role.cg-ec2-role",
+        "kind": "principal",
+        "label": "cg-ec2-role",
+        "meta": {
+          "addr": "aws_iam_role.cg-ec2-role"
+        }
+      },
+      {
+        "id": "aws_iam_role.cg-ec2-ruse-role",
+        "kind": "principal",
+        "label": "cg-ec2-ruse-role",
+        "meta": {
+          "addr": "aws_iam_role.cg-ec2-ruse-role"
+        }
+      },
+      {
+        "id": "aws_iam_role.cg-ecs-role",
+        "kind": "principal",
+        "label": "cg-ecs-role",
+        "meta": {
+          "addr": "aws_iam_role.cg-ecs-role"
+        }
+      },
+      {
+        "id": "aws_iam_role.cg-efs-admin-role",
+        "kind": "principal",
+        "label": "cg-efs-admin-role",
+        "meta": {
+          "addr": "aws_iam_role.cg-efs-admin-role"
+        }
+      },
+      {
+        "id": "aws_iam_role.cg-lambda-invoker",
+        "kind": "principal",
+        "label": "cg-lambda-invoker",
+        "meta": {
+          "addr": "aws_iam_role.cg-lambda-invoker"
+        }
+      },
+      {
+        "id": "aws_iam_role.cg-lambda-role",
+        "kind": "principal",
+        "label": "cg-lambda-role",
+        "meta": {
+          "addr": "aws_iam_role.cg-lambda-role"
+        }
+      },
+      {
+        "id": "aws_iam_role.cloudformation_role",
+        "kind": "principal",
+        "label": "cloudformation_role",
+        "meta": {
+          "addr": "aws_iam_role.cloudformation_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.cloudtrail_role",
+        "kind": "principal",
+        "label": "cloudtrail_role",
+        "meta": {
+          "addr": "aws_iam_role.cloudtrail_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.code_interpreter_role",
+        "kind": "principal",
+        "label": "code_interpreter_role",
+        "meta": {
+          "addr": "aws_iam_role.code_interpreter_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.debug_role",
+        "kind": "principal",
+        "label": "debug_role",
+        "meta": {
+          "addr": "aws_iam_role.debug_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.dev_ec2_role",
+        "kind": "principal",
+        "label": "dev_ec2_role",
+        "meta": {
+          "addr": "aws_iam_role.dev_ec2_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.dynamodb_role",
+        "kind": "principal",
+        "label": "dynamodb_role",
+        "meta": {
+          "addr": "aws_iam_role.dynamodb_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.eb_instance_role",
+        "kind": "principal",
+        "label": "eb_instance_role",
+        "meta": {
+          "addr": "aws_iam_role.eb_instance_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.eb_service_role",
+        "kind": "principal",
+        "label": "eb_service_role",
+        "meta": {
+          "addr": "aws_iam_role.eb_service_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.ec2",
+        "kind": "principal",
+        "label": "ec2",
+        "meta": {
+          "addr": "aws_iam_role.ec2"
+        }
+      },
+      {
+        "id": "aws_iam_role.ec2_admin_role",
+        "kind": "principal",
+        "label": "ec2_admin_role",
+        "meta": {
+          "addr": "aws_iam_role.ec2_admin_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.ec2_instance_profile_role",
+        "kind": "principal",
+        "label": "ec2_instance_profile_role",
+        "meta": {
+          "addr": "aws_iam_role.ec2_instance_profile_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.ec2_instance_profile_role_easy_path",
+        "kind": "principal",
+        "label": "ec2_instance_profile_role_easy_path",
+        "meta": {
+          "addr": "aws_iam_role.ec2_instance_profile_role_easy_path"
+        }
+      },
+      {
+        "id": "aws_iam_role.ec2_instance_profile_role_hard_path",
+        "kind": "principal",
+        "label": "ec2_instance_profile_role_hard_path",
+        "meta": {
+          "addr": "aws_iam_role.ec2_instance_profile_role_hard_path"
+        }
+      },
+      {
+        "id": "aws_iam_role.ec2_management_role",
+        "kind": "principal",
+        "label": "ec2_management_role",
+        "meta": {
+          "addr": "aws_iam_role.ec2_management_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.ec2_meek_role",
+        "kind": "principal",
+        "label": "ec2_meek_role",
+        "meta": {
+          "addr": "aws_iam_role.ec2_meek_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.ec2_mighty_role",
+        "kind": "principal",
+        "label": "ec2_mighty_role",
+        "meta": {
+          "addr": "aws_iam_role.ec2_mighty_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.ec2_role",
+        "kind": "principal",
+        "label": "ec2_role",
+        "meta": {
+          "addr": "aws_iam_role.ec2_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.ec2_role_sub",
+        "kind": "principal",
+        "label": "ec2_role_sub",
+        "meta": {
+          "addr": "aws_iam_role.ec2_role_sub"
+        }
+      },
+      {
+        "id": "aws_iam_role.ecs_agent",
+        "kind": "principal",
+        "label": "ecs_agent",
+        "meta": {
+          "addr": "aws_iam_role.ecs_agent"
+        }
+      },
+      {
+        "id": "aws_iam_role.flag4_role",
+        "kind": "principal",
+        "label": "flag4_role",
+        "meta": {
+          "addr": "aws_iam_role.flag4_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.glue_ETL_role",
+        "kind": "principal",
+        "label": "glue_ETL_role",
+        "meta": {
+          "addr": "aws_iam_role.glue_ETL_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.iam_for_lambda",
+        "kind": "principal",
+        "label": "iam_for_lambda",
+        "meta": {
+          "addr": "aws_iam_role.iam_for_lambda"
+        }
+      },
+      {
+        "id": "aws_iam_role.kb_role",
+        "kind": "principal",
+        "label": "kb_role",
+        "meta": {
+          "addr": "aws_iam_role.kb_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.lambda",
+        "kind": "principal",
+        "label": "lambda",
+        "meta": {
+          "addr": "aws_iam_role.lambda"
+        }
+      },
+      {
+        "id": "aws_iam_role.lambdaManager_role",
+        "kind": "principal",
+        "label": "lambdaManager_role",
+        "meta": {
+          "addr": "aws_iam_role.lambdaManager_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.lambda_exec_role",
+        "kind": "principal",
+        "label": "lambda_exec_role",
+        "meta": {
+          "addr": "aws_iam_role.lambda_exec_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.lambda_execution",
+        "kind": "principal",
+        "label": "lambda_execution",
+        "meta": {
+          "addr": "aws_iam_role.lambda_execution"
+        }
+      },
+      {
+        "id": "aws_iam_role.lambda_execution_role",
+        "kind": "principal",
+        "label": "lambda_execution_role",
+        "meta": {
+          "addr": "aws_iam_role.lambda_execution_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.lambda_putobject_role",
+        "kind": "principal",
+        "label": "lambda_putobject_role",
+        "meta": {
+          "addr": "aws_iam_role.lambda_putobject_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.lambda_role",
+        "kind": "principal",
+        "label": "lambda_role",
+        "meta": {
+          "addr": "aws_iam_role.lambda_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.policy_applier_lambda1",
+        "kind": "principal",
+        "label": "policy_applier_lambda1",
+        "meta": {
+          "addr": "aws_iam_role.policy_applier_lambda1"
+        }
+      },
+      {
+        "id": "aws_iam_role.privd",
+        "kind": "principal",
+        "label": "privd",
+        "meta": {
+          "addr": "aws_iam_role.privd"
+        }
+      },
+      {
+        "id": "aws_iam_role.prod_ec2_role",
+        "kind": "principal",
+        "label": "prod_ec2_role",
+        "meta": {
+          "addr": "aws_iam_role.prod_ec2_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.s3_access",
+        "kind": "principal",
+        "label": "s3_access",
+        "meta": {
+          "addr": "aws_iam_role.s3_access"
+        }
+      },
+      {
+        "id": "aws_iam_role.s3_api_gateyway_role",
+        "kind": "principal",
+        "label": "s3_api_gateyway_role",
+        "meta": {
+          "addr": "aws_iam_role.s3_api_gateyway_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.s3_to_gluecatalog_lambda_role",
+        "kind": "principal",
+        "label": "s3_to_gluecatalog_lambda_role",
+        "meta": {
+          "addr": "aws_iam_role.s3_to_gluecatalog_lambda_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.secrets_manager_role",
+        "kind": "principal",
+        "label": "secrets_manager_role",
+        "meta": {
+          "addr": "aws_iam_role.secrets_manager_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.secretsmanager_role",
+        "kind": "principal",
+        "label": "secretsmanager_role",
+        "meta": {
+          "addr": "aws_iam_role.secretsmanager_role"
+        }
+      },
+      {
+        "id": "aws_iam_role.sqs_lambda",
+        "kind": "principal",
+        "label": "sqs_lambda",
+        "meta": {
+          "addr": "aws_iam_role.sqs_lambda"
+        }
+      },
+      {
+        "id": "aws_iam_role.sqs_send_message",
+        "kind": "principal",
+        "label": "sqs_send_message",
+        "meta": {
+          "addr": "aws_iam_role.sqs_send_message"
+        }
+      },
+      {
+        "id": "aws_iam_role.ssm_parameter_role",
+        "kind": "principal",
+        "label": "ssm_parameter_role",
+        "meta": {
+          "addr": "aws_iam_role.ssm_parameter_role"
+        }
+      },
+      {
+        "id": "aws_iam_user.admin",
+        "kind": "principal",
+        "label": "admin",
+        "meta": {
+          "addr": "aws_iam_user.admin"
+        }
+      },
+      {
+        "id": "aws_iam_user.admin_user",
+        "kind": "principal",
+        "label": "admin_user",
+        "meta": {
+          "addr": "aws_iam_user.admin_user"
+        }
+      },
+      {
+        "id": "aws_iam_user.bilbo",
+        "kind": "principal",
+        "label": "bilbo",
+        "meta": {
+          "addr": "aws_iam_user.bilbo"
+        }
+      },
+      {
+        "id": "aws_iam_user.bob",
+        "kind": "principal",
+        "label": "bob",
+        "meta": {
+          "addr": "aws_iam_user.bob"
+        }
+      },
+      {
+        "id": "aws_iam_user.canarytoken_user",
+        "kind": "principal",
+        "label": "canarytoken_user",
+        "meta": {
+          "addr": "aws_iam_user.canarytoken_user"
+        }
+      },
+      {
+        "id": "aws_iam_user.cg-calrissian",
+        "kind": "principal",
+        "label": "cg-calrissian",
+        "meta": {
+          "addr": "aws_iam_user.cg-calrissian"
+        }
+      },
+      {
+        "id": "aws_iam_user.cg-david",
+        "kind": "principal",
+        "label": "cg-david",
+        "meta": {
+          "addr": "aws_iam_user.cg-david"
+        }
+      },
+      {
+        "id": "aws_iam_user.cg-solo",
+        "kind": "principal",
+        "label": "cg-solo",
+        "meta": {
+          "addr": "aws_iam_user.cg-solo"
+        }
+      },
+      {
+        "id": "aws_iam_user.chris",
+        "kind": "principal",
+        "label": "chris",
+        "meta": {
+          "addr": "aws_iam_user.chris"
+        }
+      },
+      {
+        "id": "aws_iam_user.dev_user",
+        "kind": "principal",
+        "label": "dev_user",
+        "meta": {
+          "addr": "aws_iam_user.dev_user"
+        }
+      },
+      {
+        "id": "aws_iam_user.developer",
+        "kind": "principal",
+        "label": "developer",
+        "meta": {
+          "addr": "aws_iam_user.developer"
+        }
+      },
+      {
+        "id": "aws_iam_user.glue_admin",
+        "kind": "principal",
+        "label": "glue_admin",
+        "meta": {
+          "addr": "aws_iam_user.glue_admin"
+        }
+      },
+      {
+        "id": "aws_iam_user.glue_web",
+        "kind": "principal",
+        "label": "glue_web",
+        "meta": {
+          "addr": "aws_iam_user.glue_web"
+        }
+      },
+      {
+        "id": "aws_iam_user.initial_user",
+        "kind": "principal",
+        "label": "initial_user",
+        "meta": {
+          "addr": "aws_iam_user.initial_user"
+        }
+      },
+      {
+        "id": "aws_iam_user.kerrigan",
+        "kind": "principal",
+        "label": "kerrigan",
+        "meta": {
+          "addr": "aws_iam_user.kerrigan"
+        }
+      },
+      {
+        "id": "aws_iam_user.lambda_user",
+        "kind": "principal",
+        "label": "lambda_user",
+        "meta": {
+          "addr": "aws_iam_user.lambda_user"
+        }
+      },
+      {
+        "id": "aws_iam_user.lara",
+        "kind": "principal",
+        "label": "lara",
+        "meta": {
+          "addr": "aws_iam_user.lara"
+        }
+      },
+      {
+        "id": "aws_iam_user.low_priv_user",
+        "kind": "principal",
+        "label": "low_priv_user",
+        "meta": {
+          "addr": "aws_iam_user.low_priv_user"
+        }
+      },
+      {
+        "id": "aws_iam_user.manager",
+        "kind": "principal",
+        "label": "manager",
+        "meta": {
+          "addr": "aws_iam_user.manager"
+        }
+      },
+      {
+        "id": "aws_iam_user.mcduck",
+        "kind": "principal",
+        "label": "mcduck",
+        "meta": {
+          "addr": "aws_iam_user.mcduck"
+        }
+      },
+      {
+        "id": "aws_iam_user.r_waterhouse",
+        "kind": "principal",
+        "label": "r_waterhouse",
+        "meta": {
+          "addr": "aws_iam_user.r_waterhouse"
+        }
+      },
+      {
+        "id": "aws_iam_user.raynor",
+        "kind": "principal",
+        "label": "raynor",
+        "meta": {
+          "addr": "aws_iam_user.raynor"
+        }
+      },
+      {
+        "id": "aws_iam_user.secondary_user",
+        "kind": "principal",
+        "label": "secondary_user",
+        "meta": {
+          "addr": "aws_iam_user.secondary_user"
+        }
+      },
+      {
+        "id": "aws_iam_user.secrets_manager_user",
+        "kind": "principal",
+        "label": "secrets_manager_user",
+        "meta": {
+          "addr": "aws_iam_user.secrets_manager_user"
+        }
+      },
+      {
+        "id": "aws_iam_user.shepard",
+        "kind": "principal",
+        "label": "shepard",
+        "meta": {
+          "addr": "aws_iam_user.shepard"
+        }
+      },
+      {
+        "id": "aws_iam_user.sns_user",
+        "kind": "principal",
+        "label": "sns_user",
+        "meta": {
+          "addr": "aws_iam_user.sns_user"
+        }
+      },
+      {
+        "id": "aws_iam_user.solus",
+        "kind": "principal",
+        "label": "solus",
+        "meta": {
+          "addr": "aws_iam_user.solus"
+        }
+      },
+      {
+        "id": "aws_iam_user.spacecrab_user",
+        "kind": "principal",
+        "label": "spacecrab_user",
+        "meta": {
+          "addr": "aws_iam_user.spacecrab_user"
+        }
+      },
+      {
+        "id": "aws_iam_user.spacesiren_user",
+        "kind": "principal",
+        "label": "spacesiren_user",
+        "meta": {
+          "addr": "aws_iam_user.spacesiren_user"
+        }
+      },
+      {
+        "id": "aws_iam_user.sqs",
+        "kind": "principal",
+        "label": "sqs",
+        "meta": {
+          "addr": "aws_iam_user.sqs"
+        }
+      },
+      {
+        "id": "aws_iam_user.start_user",
+        "kind": "principal",
+        "label": "start_user",
+        "meta": {
+          "addr": "aws_iam_user.start_user"
+        }
+      },
+      {
+        "id": "aws_iam_user.starting_user",
+        "kind": "principal",
+        "label": "starting_user",
+        "meta": {
+          "addr": "aws_iam_user.starting_user"
+        }
+      },
+      {
+        "id": "aws_iam_user.user1",
+        "kind": "principal",
+        "label": "user1",
+        "meta": {
+          "addr": "aws_iam_user.user1"
+        }
+      },
+      {
+        "id": "aws_iam_user.user2",
+        "kind": "principal",
+        "label": "user2",
+        "meta": {
+          "addr": "aws_iam_user.user2"
+        }
+      },
+      {
+        "id": "aws_iam_user.web_manager",
+        "kind": "principal",
+        "label": "web_manager",
+        "meta": {
+          "addr": "aws_iam_user.web_manager"
+        }
+      },
+      {
+        "id": "aws_iam_user.web_sqs_manager",
+        "kind": "principal",
+        "label": "web_sqs_manager",
+        "meta": {
+          "addr": "aws_iam_user.web_sqs_manager"
+        }
+      },
+      {
+        "id": "aws_iam_user.wrex",
+        "kind": "principal",
+        "label": "wrex",
+        "meta": {
+          "addr": "aws_iam_user.wrex"
+        }
+      },
+      {
+        "id": "cg_ec2_management_role_${var.cgid}",
+        "kind": "principal",
+        "label": "cgid}",
+        "meta": {
+          "addr": "cg_ec2_management_role_${var.cgid}"
+        }
+      },
+      {
+        "id": "res:*",
+        "kind": "resource",
+        "label": "*",
+        "meta": {}
+      },
+      {
+        "id": "svc:s3",
+        "kind": "service",
+        "label": "s3",
+        "meta": {}
+      }
+    ],
+    "edges": [
+      {
+        "src": "aws_iam_role.cg-ec2-admin-role",
+        "dst": "res:*",
+        "kind": "ALLOWS",
+        "justification": "SERVICE-ADMIN:CONFIRMED"
+      },
+      {
+        "src": "res:*",
+        "dst": "svc:s3",
+        "kind": "ON",
+        "justification": "s3"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "SERVICE-ADMIN-00ef9a6c",
+      "rule": "SERVICE-ADMIN",
+      "title": "서비스 관리자 권한(s3:*)",
+      "tier": "CONFIRMED",
+      "severity": "high",
+      "principal": "aws_iam_role.cg-ec2-admin-role",
+      "resources": [
+        "*"
+      ],
+      "actions": [
+        "s3:*"
+      ],
+      "chokepoint": false,
+      "reason_potential": "",
+      "decision_trace": [
+        {
+          "check": "Effect=Allow",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "서비스 와일드카드 액션",
+          "passed": true,
+          "detail": "s3:*"
+        },
+        {
+          "check": "Resource='*'",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "미결 요소 없음",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "evidence": {
+        "standard": "AWS Well-Architected SEC03",
+        "technique": "Service-wide Admin (서비스 전체 관리자)",
+        "explain_ko": "특정 서비스 전체(iam:* 등)에 대한 관리 권한은 권한 상승·자원 조작의 발판이 됩니다.",
+        "remediation_ko": "와일드카드 액션을 구체 액션 목록으로 대체하고 리소스 ARN을 명시하세요.",
+        "refs": [],
+        "source": "static-kb"
+      }
+    }
+  ]
+}

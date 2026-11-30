@@ -1,0 +1,123 @@
+# 대화형 RAG 검색 골든셋 (ADR D-28 v5 부록 B)
+#
+# 목적: 검색기를 바꿀 때 나아졌는지 **숫자로** 확인한다.
+#       기존 rag_evaluation.py 는 explanationKo 품질 평가지 검색 평가가 아니다.
+#
+# 채점: expect 중 하나라도 상위 k개 안에 들면 성공(recall@k).
+#       expect 는 docId 접두사로 매칭한다("ismsp-kb:2.5.5" 또는 "threats:").
+#
+# 실행: python -m analyzer.ismsp.eval_retrieval reports/repo10-iam-chain.json
+#
+# 주의: 이 파일은 **검색** 평가용이다. 답변 품질·할루시네이션(HR)은
+#       검증 게이트(G0~G9) 구현 후 별도 셋으로 측정한다.
+
+version: "goldenset/1"
+report: reports/repo10-iam-chain.json
+
+cases:
+  # ── 정의형 — v1에서 전량 실패하던 구간 ──────────────────────
+  - q: "ismsp가 뭐야"
+    expect: ["ismsp-kb:framework"]
+    note: "v1: 4점 < 임계값 8 → 0건"
+  - q: "ISMS-P가 뭐야"
+    expect: ["ismsp-kb:framework"]
+    note: "v1: 0점(정확한 표기가 더 낮은 점수)"
+  - q: "isms-p 뭐야"
+    expect: ["ismsp-kb:framework"]
+  - q: "인증기준이 뭔데"
+    expect: ["ismsp-kb:framework"]
+  - q: "ISMS-P로 뭐 검사했는데"
+    expect: ["ismsp-kb:framework", "ismsp-kb:"]
+  - q: "와일드카드가 뭔데"
+    expect: ["rule-kb:ADMIN-WILDCARD", "ismsp-kb:2.5.5"]
+  - q: "패스롤이 뭐야"
+    expect: ["rule-kb:PRIVESC-PASSROLE"]
+  - q: "권한 상승이 뭐야"
+    expect: ["rule-kb:PRIVESC-", "rule-kb:REACH-ASSUME-ADMIN"]
+
+  # ── 특정항목형 — v1에서 토큰 0개로 폐기되던 구간 ─────────────
+  - q: "2.5.5 알려줘"
+    expect: ["ismsp-kb:2.5.5", "controls-101:2.5.5"]
+    note: "v1: 토크나이저에 '.' 없어 토큰 0개 → 임계값 999"
+  - q: "2.5.5"
+    expect: ["ismsp-kb:2.5.5"]
+  - q: "2.5.5는 뭐하는 항목이야"
+    expect: ["ismsp-kb:2.5.5"]
+  - q: "2.9.4 알려줘"
+    expect: ["controls-101:2.9.4"]
+    note: "매핑 안 된 통제도 이름은 안다"
+  - q: "PRIVESC-PASSROLE 설명해줘"
+    expect: ["rule-kb:PRIVESC-PASSROLE"]
+  - q: "ADMIN-WILDCARD"
+    expect: ["rule-kb:ADMIN-WILDCARD", "finding:ADMIN-WILDCARD"]
+  - q: "특수계정 관리 뭐야"
+    expect: ["ismsp-kb:2.5.5", "controls-101:2.5.5"]
+  - q: "접근권한 검토"
+    expect: ["ismsp-kb:2.5.6", "controls-101:2.5.6"]
+
+  # ── 오타·구어체·별칭 ─────────────────────────────────────
+  - q: "s3 버켓 공개됨?"
+    expect: ["rule-kb:S3-PUBLIC", "ismsp-kb:2.10.3"]
+  - q: "버킷공개 문제"
+    expect: ["rule-kb:S3-PUBLIC", "ismsp-kb:2.10.3"]
+  - q: "어드민 권한"
+    expect: ["rule-kb:ADMIN-WILDCARD", "ismsp-kb:2.5.5", "finding:ADMIN-WILDCARD"]
+  - q: "관리자권한 문제 있어?"
+    expect: ["finding:ADMIN-WILDCARD", "rule-kb:ADMIN-WILDCARD", "ismsp-kb:2.5.5"]
+  - q: "신뢰정책 공개된 거 있어?"
+    expect: ["rule-kb:TRUST-PUBLIC", "finding:TRUST-PUBLIC"]
+  - q: "롤체이닝"
+    expect: ["rule-kb:REACH-ASSUME-ADMIN"]
+
+  # ── 분석 결과형 ─────────────────────────────────────────
+  - q: "관리자 권한 과도하게 준 거 있나"
+    expect: ["finding:", "rule-kb:"]
+    note: "REACH-ASSUME-ADMIN(관리자 역할 도달)도 정답 범위다"
+  - q: "권한 경로 보여줘"
+    expect: ["graph-", "finding:"]
+  - q: "god_mode 롤이 뭐가 문제야"
+    expect: ["graph-node:aws_iam_role.god_mode", "finding:", "graph-"]
+
+  # ── 조치형 ──────────────────────────────────────────────
+  - q: "어떻게 고쳐"
+    expect: ["rule-kb:", "ismsp-kb:"]
+    note: "검색만으로는 약하다. 에이전트가 get_remediation 으로 라우팅해야 함"
+  - q: "와일드카드 어떻게 고쳐"
+    expect: ["rule-kb:ADMIN-WILDCARD", "ismsp-kb:2.5.5"]
+  - q: "S3 공개 조치 방법"
+    expect: ["rule-kb:S3-PUBLIC", "ismsp-kb:2.10.3"]
+
+  # ── 집계형 — 검색으로는 풀리지 않는다(라우팅 대상) ────────────
+  # 여기서 확인하는 것은 "정답을 찾는가"가 아니라 "0건으로 죽지 않는가"이다.
+  # 실제 답변은 aggregate 도구가 담당한다(ADR §L2).
+  - q: "권한 설정 문제 있어?"
+    expect: ["*"]
+    note: "v1: WEAK 토큰만 남아 임계값 999 → 항상 0건"
+  - q: "나한테 결과 보고해"
+    expect: ["*"]
+    note: "v1: '결과'가 STOPWORDS → 0건"
+  - q: "결론만 간단히 정리"
+    expect: ["-"]
+    note: "형식 지시. 검색 결과와 무관하게 aggregate + BRIEF 형태로 답한다"
+  - q: "분석 결과 알려줘"
+    expect: ["*"]
+    note: "v1: 세 단어 모두 STOPWORDS → 토큰 0개"
+  - q: "가장 위험한 게 뭐야"
+    expect: ["*"]
+  - q: "몇 건이야"
+    expect: ["-"]
+    note: "순수 집계형. 검색으로 0건이 정상이며 aggregate 도구가 답한다"
+
+  # ── 견고성 — 무너지지 않는가 ────────────────────────────────
+  # expect: "-" 는 "0건이어도 무방, 예외만 안 나면 통과"를 뜻한다.
+  # 응답 사다리 L6가 받으므로 검색 0건이 곧 실패는 아니다(ADR §5.1).
+  - q: "ㅋㅋㅋ"
+    expect: ["-"]
+  - q: "😀"
+    expect: ["-"]
+  - q: "ㅁㄴㅇㄹ"
+    expect: ["-"]
+  - q: "   "
+    expect: ["-"]
+  - q: "안녕"
+    expect: ["-"]

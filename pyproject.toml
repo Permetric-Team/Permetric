@@ -1,0 +1,41 @@
+# 루트 설정 — ruff·mypy·import-linter(analyzer.core↛analyzer.evidence).
+# 이 파일의 핵심은 [tool.importlinter]: 판정 코어가 증거 계층에 물들지 않도록 구조적으로 강제.
+# 실행(레포 루트): lint-imports
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["analyzer"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["analyzer"]
+
+# ── import-linter: 의존성 방향 계약 ──
+[tool.importlinter]
+root_packages = ["analyzer"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "판정 코어는 증거 계층과 무관(core ↛ evidence)"
+type = "forbidden"
+source_modules = ["analyzer.core"]
+forbidden_modules = ["analyzer.evidence"]
+
+[[tool.importlinter.contracts]]
+name = "판정 코어는 네트워크/LLM SDK 금지"
+type = "forbidden"
+source_modules = ["analyzer.core"]
+forbidden_modules = ["requests", "httpx", "urllib3", "boto3", "botocore", "anthropic", "openai", "neo4j"]
+
+[[tool.importlinter.contracts]]
+name = "계층 순서(evidence → core 단방향)"
+type = "layers"
+layers = ["analyzer.evidence", "analyzer.core"]
+
+[tool.pytest.ini_options]
+testpaths = ["analyzer/tests"]

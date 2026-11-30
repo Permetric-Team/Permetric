@@ -1,0 +1,49 @@
+# cp terraform.tfvars.example terraform.tfvars 후 값을 채운다.
+#
+# ⚠ terraform.tfvars 는 절대 커밋하지 않는다(.gitignore 에 이미 있다).
+#   비밀값(클라이언트 시크릿·개인키·API 키)은 여기 넣지 않는다 — SSM 으로 따로 넣는다.
+
+# ── 배포 대상 계정 (가장 먼저 확인!) ─────────────────────────────────
+# 개인 계정과 비용지원 계정을 섞어 쓰면 사고가 난다. 프로필을 항상 명시한다.
+#   aws configure --profile haneum      ← 지원 계정 자격증명 등록
+#   aws sts get-caller-identity --profile haneum   ← 계정 ID 확인
+aws_profile = "haneum"
+
+# 위 명령으로 확인한 12자리 계정 ID. 다른 계정이면 apply 가 즉시 멈춘다.
+expected_account_id = "123456789012"
+
+region      = "ap-northeast-2"
+environment = "demo"
+
+# ── 도메인 ────────────────────────────────────────────────────────────
+# 유료로 산 도메인.
+permetric_domain = "permetric.example"
+
+# 무료 도메인. 한글 도메인이면 반드시 퓨니코드로 적는다.
+#   플로우데스크.한국  →  xn--...  (ACM 이 유니코드를 받지 않는다)
+flowdesk_domain = "flowdesk.example"
+
+# ── 접근 ──────────────────────────────────────────────────────────────
+# 본인 공인 IP 만. 확인:  curl ifconfig.me
+admin_cidr = "1.2.3.4/32"
+
+# 배포용 SSH 공개키. 없으면 "" 로 두고 SSM 으로만 접속.
+#   생성:  ssh-keygen -t ed25519 -C permetric-deploy -f ~/.ssh/permetric
+ssh_public_key = "ssh-ed25519 AAAA... permetric-deploy"
+
+# ── 인스턴스 ──────────────────────────────────────────────────────────
+# Node(API) + Python(분석) + RAG 워커가 함께 돈다. 2GB 는 빠듯하다.
+instance_type  = "t3.medium"
+root_volume_gb = 30
+
+# ── GitHub App (비밀 아님) ────────────────────────────────────────────
+github_app_id          = "123456"
+github_oauth_client_id = "YOUR_GITHUB_APP_CLIENT_ID"
+github_app_slug        = "your-github-app-slug"
+
+# ── 기타 ──────────────────────────────────────────────────────────────
+llm_model     = "gemini/gemini-3.5-flash"
+certbot_email = "you@example.com"
+
+monthly_budget_krw = 60000
+budget_alert_email = "you@example.com"

@@ -1,0 +1,132 @@
+{
+  "schema": "iacsec.report/v1",
+  "repo": "terraform-aws-vpc",
+  "stats": {
+    "principals": 3,
+    "findings_total": 0,
+    "confirmed": 0,
+    "potential": 0,
+    "critical": 0,
+    "high": 0,
+    "chokepoints": [],
+    "catalog_version": "2026.07-pin1"
+  },
+  "ingestion_manifest": {
+    "files": [
+      "examples\\block-public-access\\main.tf",
+      "examples\\block-public-access\\outputs.tf",
+      "examples\\block-public-access\\variables.tf",
+      "examples\\block-public-access\\versions.tf",
+      "examples\\complete\\main.tf",
+      "examples\\complete\\outputs.tf",
+      "examples\\complete\\variables.tf",
+      "examples\\complete\\versions.tf",
+      "examples\\flow-log\\main.tf",
+      "examples\\flow-log\\outputs.tf",
+      "examples\\flow-log\\variables.tf",
+      "examples\\flow-log\\versions.tf",
+      "examples\\ipam\\main.tf",
+      "examples\\ipam\\outputs.tf",
+      "examples\\ipam\\variables.tf",
+      "examples\\ipam\\versions.tf",
+      "examples\\ipv6-dualstack\\main.tf",
+      "examples\\ipv6-dualstack\\outputs.tf",
+      "examples\\ipv6-dualstack\\variables.tf",
+      "examples\\ipv6-dualstack\\versions.tf",
+      "examples\\ipv6-only\\main.tf",
+      "examples\\ipv6-only\\outputs.tf",
+      "examples\\ipv6-only\\variables.tf",
+      "examples\\ipv6-only\\versions.tf",
+      "examples\\issues\\main.tf",
+      "examples\\issues\\outputs.tf",
+      "examples\\issues\\variables.tf",
+      "examples\\issues\\versions.tf",
+      "examples\\manage-default-vpc\\main.tf",
+      "examples\\manage-default-vpc\\outputs.tf",
+      "examples\\manage-default-vpc\\variables.tf",
+      "examples\\manage-default-vpc\\versions.tf",
+      "examples\\network-acls\\main.tf",
+      "examples\\network-acls\\outputs.tf",
+      "examples\\network-acls\\variables.tf",
+      "examples\\network-acls\\versions.tf",
+      "examples\\outpost\\main.tf",
+      "examples\\outpost\\outputs.tf",
+      "examples\\outpost\\variables.tf",
+      "examples\\outpost\\versions.tf",
+      "examples\\secondary-cidr-blocks\\main.tf",
+      "examples\\secondary-cidr-blocks\\outputs.tf",
+      "examples\\secondary-cidr-blocks\\variables.tf",
+      "examples\\secondary-cidr-blocks\\versions.tf",
+      "examples\\separate-route-tables\\main.tf",
+      "examples\\separate-route-tables\\outputs.tf",
+      "examples\\separate-route-tables\\variables.tf",
+      "examples\\separate-route-tables\\versions.tf",
+      "examples\\simple\\main.tf",
+      "examples\\simple\\outputs.tf",
+      "examples\\simple\\variables.tf",
+      "examples\\simple\\versions.tf",
+      "main.tf",
+      "modules\\flow-log\\main.tf",
+      "modules\\flow-log\\outputs.tf",
+      "modules\\flow-log\\variables.tf",
+      "modules\\flow-log\\versions.tf",
+      "modules\\vpc-endpoints\\main.tf",
+      "modules\\vpc-endpoints\\outputs.tf",
+      "modules\\vpc-endpoints\\variables.tf",
+      "modules\\vpc-endpoints\\versions.tf",
+      "outputs.tf",
+      "variables.tf",
+      "versions.tf",
+      "vpc-flow-logs.tf",
+      "wrappers\\flow-log\\main.tf",
+      "wrappers\\flow-log\\outputs.tf",
+      "wrappers\\flow-log\\variables.tf",
+      "wrappers\\flow-log\\versions.tf",
+      "wrappers\\main.tf",
+      "wrappers\\outputs.tf",
+      "wrappers\\variables.tf",
+      "wrappers\\versions.tf",
+      "wrappers\\vpc-endpoints\\main.tf",
+      "wrappers\\vpc-endpoints\\outputs.tf",
+      "wrappers\\vpc-endpoints\\variables.tf",
+      "wrappers\\vpc-endpoints\\versions.tf"
+    ],
+    "excluded": [],
+    "parse_errors": [],
+    "counts": {
+      "attachment": 2,
+      "policy": 3,
+      "role": 3
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "aws_iam_role.flow_log_cloudwatch",
+        "kind": "principal",
+        "label": "flow_log_cloudwatch",
+        "meta": {
+          "addr": "aws_iam_role.flow_log_cloudwatch"
+        }
+      },
+      {
+        "id": "aws_iam_role.this",
+        "kind": "principal",
+        "label": "this",
+        "meta": {
+          "addr": "aws_iam_role.this"
+        }
+      },
+      {
+        "id": "aws_iam_role.vpc_flow_log_cloudwatch",
+        "kind": "principal",
+        "label": "vpc_flow_log_cloudwatch",
+        "meta": {
+          "addr": "aws_iam_role.vpc_flow_log_cloudwatch"
+        }
+      }
+    ],
+    "edges": []
+  },
+  "findings": []
+}

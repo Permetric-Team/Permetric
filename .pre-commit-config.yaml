@@ -1,0 +1,74 @@
+# 로컬 커밋 게이트 — 에디터/AI 도구와 무관한 강제 지점(진짜 원천 중 하나).
+# Claude Code 훅은 이 규칙을 "미러링"할 뿐, 최종 강제는 pre-commit + CI가 한다.
+# 설치: pipx install pre-commit && pre-commit install
+# 전체 실행: pre-commit run --all-files
+minimum_pre_commit_version: "3.5.0"
+fail_fast: false
+
+repos:
+  # ── 공유 검사 스크립트(단일 원천). pre-commit·CI·Claude 훅이 모두 이걸 호출 ──
+  - repo: local
+    hooks:
+      - id: check-secrets
+        name: 시크릿·상태 파일 차단(D-14 무보존)
+        entry: scripts/checks/check-secrets.sh
+        language: script
+        pass_filenames: true
+        require_serial: true
+
+      - id: check-determinism
+        name: 판정 코어 순수성(결정론) 검사
+        entry: scripts/checks/check-determinism.sh
+        language: script
+        files: ^analyzer/core/.*\.py$
+        pass_filenames: true
+        require_serial: true
+
+      - id: conventional-commit
+        name: 커밋 메시지 컨벤션(Conventional Commits) 검사
+        entry: scripts/checks/check-commit-msg.sh
+        language: script
+        stages: [commit-msg]
+
+  # ── 범용 위생 훅 ──
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: detect-private-key            # 개인키 하드코딩 차단(중복 방어선)
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-json
+
+  # ── Python: 판정/증거 계층 린트·타입·포맷 ──
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+        files: ^analyzer/.*\.py$
+      - id: ruff-format
+        files: ^analyzer/.*\.py$
+
+  # ── 의존성 방향 강제: core → evidence import 금지 ──
+  - repo: local
+    hooks:
+      - id: import-linter
+        name: 의존성 계약(core↛evidence) 검사
+        entry: lint-imports
+        language: system
+        files: ^analyzer/.*\.py$
+        pass_filenames: false
+
+  # ── JS/TS: 웹·API 린트(스테이지된 파일만) ──
+  - repo: local
+    hooks:
+      - id: eslint
+        name: ESLint(web·api)
+        entry: bash -c 'pnpm -w exec eslint --max-warnings=0 "$@"' --
+        language: system
+        files: ^(apps|packages)/.*\.(ts|tsx)$
+        pass_filenames: true
